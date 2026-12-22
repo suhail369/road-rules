@@ -15,6 +15,10 @@ export function Header({ region, tab }: { region: string | null; tab: string }) 
       <a className="skip" href="#main">{t(ui.skip)}</a>
       <div className="top-in">
         <Link className="brand" to={`/${search}`}><Mark /><b>{t(ui.app)}</b></Link>
+        <div className="seg" role="group" aria-label={t(ui.language)}>
+          <button type="button" lang="en" aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
+          <button type="button" lang="hi" aria-pressed={lang === "hi"} onClick={() => setLang("hi")}>हिन्दी</button>
+        </div>
         {region !== null && <label className="pick">
           <span className="sr">{t(ui.region)}</span>
           <select value={region} onChange={(e) => navigate(`/${e.target.value}/${tab}${search}`, { state: { focusHeading: true } })}>
@@ -25,10 +29,6 @@ export function Header({ region, tab }: { region: string | null; tab: string }) 
         <div className="seg" role="group" aria-label={t(ui.detail)}>
           <button type="button" aria-pressed={mode === "simple"} onClick={() => setMode("simple")}>{t(ui.simple)}</button>
           <button type="button" aria-pressed={mode === "full"} onClick={() => setMode("full")}>{t(ui.full)}</button>
-        </div>
-        <div className="seg" role="group" aria-label={t(ui.language)}>
-          <button type="button" lang="en" aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
-          <button type="button" lang="hi" aria-pressed={lang === "hi"} onClick={() => setLang("hi")}>हिन्दी</button>
         </div>
       </div>
     </header>

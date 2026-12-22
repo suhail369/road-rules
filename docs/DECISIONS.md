@@ -22,7 +22,7 @@ How it will work (implementation defaults, open to change):
 What it changes in the build:
 - **Schema:** every text field shown to users holds `{ en, hi }`. Each item gets a separate Hindi review status, because a verified rule can still have an unchecked translation.
 - **Validator:** a missing Hindi text is a warning and the card falls back to English with a visible note. The English 30-word and banned-word checks do not carry over; Hindi needs its own word list.
-- **Audio:** Hindi cards use an `hi-IN` voice, then any `hi-*` voice. If there is none, the Listen button is hidden rather than reading Hindi with an English voice.
+- **Audio:** Listen uses the best voice on the device: joke voices last, then online voices (they send the text away), then the plain "Rishi" voice, which the user asked to change on 2026-12-22. After that the region's accent decides. Hindi cards use an `hi-IN` voice, then any `hi-*` voice. If there is none, the Listen button is hidden rather than reading Hindi with an English voice.
 - **Font:** Devanagari from system fonts, or a self-hosted open-licence font.
 - **Layout:** Hindi must be included in the 320 px, 200% zoom, axe and screenshot checks.
 

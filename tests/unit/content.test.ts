@@ -141,6 +141,16 @@ describe("voice choice", () => {
     expect(pickVoice([v("en-US")], "en", "en-IN")?.lang).toBe("en-US");
     expect(pickVoice([v("hi_IN")], "hi", "en-IN")?.lang).toBe("hi_IN");
   });
+  it("skips joke and plain voices, and keeps the text on the device", () => {
+    const n = (name: string, lang: string, localService = true) => ({ name, lang, localService }) as SpeechSynthesisVoice;
+    const mac = [n("Karen", "en-AU"), n("Albert", "en-US"), n("Eddy (English (United States))", "en-US"), n("Rishi", "en-IN"), n("Samantha", "en-US"), n("Lekha", "hi-IN"), n("Google US English", "en-US", false)];
+    expect(pickVoice(mac, "en", "en-US")?.name).toBe("Samantha");
+    expect(pickVoice(mac, "en", "en-IN")?.name).toBe("Samantha");
+    expect(pickVoice(mac, "en", "en-AU")?.name).toBe("Karen");
+    expect(pickVoice(mac, "hi", "en-IN")?.name).toBe("Lekha");
+    expect(pickVoice([...mac, n("Rishi (Enhanced)", "en-IN")], "en", "en-IN")?.name).toBe("Rishi (Enhanced)");
+    expect(pickVoice([n("Rishi", "en-IN")], "en", "en-IN")?.name).toBe("Rishi");
+  });
   it("never reads Hindi with an English voice", () => expect(pickVoice([v("en-US"), v("en-IN")], "hi", "en-IN")).toBeNull());
 });
 

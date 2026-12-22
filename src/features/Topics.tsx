@@ -4,7 +4,7 @@ import { TAB_IDS } from "../content/constants";
 import { tabNames, ui } from "../i18n/ui";
 import { usePrefs } from "./prefs";
 
-/** Floating bar with the four topics. On narrow screens it scrolls sideways and keeps the current topic in view. */
+/** Floating bar with the four topics. On phones the four share the width; with very large text it scrolls sideways and keeps the current topic in view. */
 export function Topics({ base, tab }: { base: string; tab: string }) {
   const { t, lang, search } = usePrefs();
   const list = useRef<HTMLUListElement>(null);

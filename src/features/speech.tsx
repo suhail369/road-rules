@@ -3,11 +3,26 @@ import type { Lang } from "../content/schema";
 
 const synth = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
 
-/** Exact regional voice first, then any voice in the same language. Never another language. */
+/** Apple's joke and robot voices, which sit first in its list. */
+const JOKE = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)( \(.*)?)$/i;
+/** Low-quality regional voice. The user asked for a different one; its Enhanced version is still welcome. */
+const PLAIN = /^rishi$/i;
+const BETTER = /premium|enhanced|natural|neural/i;
+const CLEAR = ["samantha", "karen", "daniel", "tessa", "moira"];
+
+/**
+ * The best voice in this language, never another language. In order: not a joke voice, on the device (online voices send
+ * the text away), not a plain one, right accent, better quality, then a voice known to be clear.
+ */
 export function pickVoice(voices: SpeechSynthesisVoice[], lang: Lang, speechLang: string) {
   const want = (lang === "hi" ? "hi-IN" : speechLang).toLowerCase();
   const norm = (v: SpeechSynthesisVoice) => v.lang.replace("_", "-").toLowerCase();
-  return voices.find((v) => norm(v) === want) ?? voices.find((v) => norm(v).split("-")[0] === lang) ?? null;
+  const rank = (v: SpeechSynthesisVoice) => {
+    const name = v.name ?? "", clear = CLEAR.findIndex((c) => name.toLowerCase().startsWith(c));
+    return [JOKE.test(name), v.localService === false, PLAIN.test(name), norm(v) !== want, !BETTER.test(name), clear < 0 ? CLEAR.length : clear].map(Number);
+  };
+  const better = (a: number[], b: number[]) => { const i = a.findIndex((x, n) => x !== b[n]); return i < 0 ? 0 : a[i]! - b[i]!; };
+  return voices.filter((v) => norm(v).split("-")[0] === lang).map((v) => ({ v, r: rank(v) })).sort((a, b) => better(a.r, b.r))[0]?.v ?? null;
 }
 
 interface Speech { available: boolean; active: string | null; /** speechLang is the voice to prefer for English, such as en-IN. */ toggle(id: string, text: string, speechLang: string): void; stop(): void }

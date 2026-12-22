@@ -195,20 +195,38 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: 
 footer p { max-width: 44rem; }
 footer a { display: inline-flex; align-items: center; min-height: 24px; }
 
-@media (max-width: 860px) {
+/* Narrow, or a phone on its side: the header scrolls away so it does not take up the screen. */
+@media (max-width: 760px), (max-height: 500px) {
   .top { position: static; }
-  .top-in { flex-wrap: wrap; padding: 12px 16px; }
-  .brand { flex: 1 0 100%; }
   .tabs { top: 8px; }
   html { scroll-padding-top: 76px; }
+}
+@media (max-width: 860px) {
+  .top-in { gap: 8px 12px; padding: 8px 16px; }
+  .pick { width: 180px; }
+  .pick select { padding: 0 30px 0 14px; }
+  .pick::after { right: 14px; }
   .facts ul { gap: 2px 20px; font-size: .9375rem; }
 }
-@media (max-width: 480px) {
+@media (max-width: 760px) {
+  /* Row 1: name and language. Row 2: place and amount of detail. */
+  .top-in { flex-wrap: wrap; padding-block: 10px; }
+  .brand { flex: 1 1 calc(100% - 160px); min-width: min-content; margin-right: 0; }
+  .top-in > .pick { flex: 1 0 calc(100% - 200px); }
+}
+@media (max-width: 560px) {
   .top-in { gap: 8px; }
-  .pick { flex: 1 0 100%; }
-  .tabs ul { padding: 4px 6px; } .tabs a { padding: 0 12px; } .tabs a[aria-current="page"]::after { left: 12px; right: 12px; }
-  .seg button { padding: 0 11px; }
+  .brand { font-size: 1.125rem; gap: 8px; }
+  .top-in > .pick { flex: 1 1 164px; }
+  .seg button { padding: 0 10px; }
   .facts ul { justify-content: flex-start; }
+  .hero { padding-block: 36px 32px; }
+  .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+  .acts .btn { padding: 6px 12px; line-height: 1.25; text-wrap: balance; }
+  /* All four topics in view, on two lines where the words need it. */
+  .tabs ul { display: grid; grid-template-columns: repeat(4, minmax(min-content, 1fr)); gap: 0; width: 100%; padding: 4px 6px; border-radius: 28px; }
+  .tabs a { height: 100%; min-height: 48px; justify-content: center; padding: 4px 4px 9px; font-size: .875rem; line-height: 1.2; text-align: center; white-space: normal; }
+  .tabs a[aria-current="page"]::after { left: 14px; right: 14px; bottom: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
