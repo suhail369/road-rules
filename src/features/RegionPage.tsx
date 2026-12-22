@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { SUBCATEGORIES, TAB_IDS } from "../content/constants";
 import { regions } from "../content/registry";
-import type { ContentItem, RegionBundle, RegionConfig, SignFace, Subcategory, TabId } from "../content/schema";
+import type { ContentItem, RegionConfig, SignFace, Subcategory, TabId } from "../content/schema";
 import { heroTitle, showing, subNames, tabNames, ui } from "../i18n/ui";
 import { TokensContext } from "../render/shared";
 import { Sign } from "../render/Sign";
@@ -12,26 +12,20 @@ import { FactStrip, Footer, Header } from "./Header";
 import { store, usePrefs } from "./prefs";
 import { Reveal } from "./Reveal";
 import { SpeechProvider } from "./speech";
-
-const cache = new Map<string, RegionBundle>();
+import { Topics } from "./Topics";
+import { useRegion } from "./useRegion";
 
 export function RegionPage() {
   const { region = "", tab = "" } = useParams();
   const { t, lang, search } = usePrefs();
   const location = useLocation();
   const entry = regions.find((r) => r.id === region);
-  const [data, setData] = useState<RegionBundle | null>(() => cache.get(region) ?? null);
+  const data = useRegion(region);
   const [said, setSaid] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const validTab = (TAB_IDS as readonly string[]).includes(tab);
 
-  useEffect(() => {
-    let live = true;
-    setData(cache.get(region) ?? null);
-    entry?.load().then((d) => { cache.set(region, d); if (live) setData(d); });
-    if (entry) store.set("region", region);
-    return () => { live = false; };
-  }, [region, entry]);
+  useEffect(() => { if (entry) store.set("region", region); }, [region, entry]);
 
   const focusHeading = (location.state as { focusHeading?: boolean } | null)?.focusHeading;
   useEffect(() => {
@@ -50,19 +44,6 @@ export function RegionPage() {
     el.focus({ preventScroll: true });
   }, [location.key, Boolean(data)]);
 
-  // On narrow screens the pill bar scrolls sideways; keep the current topic in view.
-  const topics = useRef<HTMLUListElement>(null);
-  useEffect(() => {
-    const centre = () => {
-      const ul = topics.current, a = ul?.querySelector<HTMLElement>("[aria-current]");
-      if (ul && a) ul.scrollLeft += a.getBoundingClientRect().left - ul.getBoundingClientRect().left - (ul.clientWidth - a.offsetWidth) / 2;
-    };
-    centre();
-    // Words change width when the web font arrives, which can push the topic out of view again.
-    document.fonts.addEventListener("loadingdone", centre);
-    return () => document.fonts.removeEventListener("loadingdone", centre);
-  }, [tab, lang, Boolean(data)]);
-
   if (!entry) return <Navigate to={`/india/signs${search}`} replace />;
   if (!validTab) return <Navigate to={`/${region}/signs${search}`} replace />;
   const current = tab as TabId;
@@ -75,17 +56,15 @@ export function RegionPage() {
       <main id="main" tabIndex={-1}>
         {!config || !items ? <p className="hero" role="status">{t(ui.loading)}</p> : (
           <TokensContext.Provider value={config.tokens}>
-            <SpeechProvider lang={lang} speechLang={config.speechLang} resetKey={`${region}/${tab}`}>
+            <SpeechProvider lang={lang} resetKey={`${region}/${tab}`}>
               <div className="wrap hero">
                 <div className="lockup" aria-hidden="true">{lockup(items).map((f, i) => <svg key={i} viewBox="0 0 108 108"><Sign spec={{ faces: [f] }} /></svg>)}</div>
                 <h1 ref={heading} tabIndex={-1}>{heroTitle(t(config.name), lang)}</h1>
                 <p className="lead">{t(ui.heroLead)}</p>
                 {config.scopeNote && <p className="lead">{t(config.scopeNote)}</p>}
-                <div className="acts"><a className="btn solid" href="#topic">{t(ui.start)}</a><Link className="btn" to={`/${region}/rules${search}#street`}>{t(ui.tryStreet)}</Link><a className="btn" href="#sources">{t(ui.seeSources)}</a></div>
+                <div className="acts"><a className="btn solid" href="#topic">{t(ui.start)}</a><Link className="btn" to={`/${region}/rules${search}#street`}>{t(ui.tryStreet)}</Link><Link className="btn" to={`/compare/${region}${search}`}>{t(ui.compareWith)}</Link><a className="btn" href="#sources">{t(ui.seeSources)}</a></div>
               </div>
-              <nav className="tabs" aria-label={t(ui.topics)} id="topic"><ul ref={topics}>
-                {TAB_IDS.map((x) => <li key={x}><Link to={`/${region}/${x}${search}`} aria-current={x === tab ? "page" : undefined} preventScrollReset>{t(tabNames[x])}</Link></li>)}
-              </ul></nav>
+              <Topics base={`/${region}`} tab={tab} />
               <div className="wrap" key={tab}>
                 {data && current === "rules" && <Explore key={region} data={data} />}
                 {SUBCATEGORIES[current].map((sub) => <Section key={sub} sub={sub} items={items.filter((i) => i.tab === current && i.subcategory === sub)} config={config} />)}

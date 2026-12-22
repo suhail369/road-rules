@@ -16,7 +16,7 @@ Needs Node 20.19 or newer (`.nvmrc` says 22).
 | `npm run validate` | Check all content and rewrite the results section of `docs/CONTENT_REPORT.md` |
 | `npm test` | Unit tests |
 | `npm run test:e2e` | Build, then browser and accessibility tests |
-| `npx playwright test -c playwright.shots.ts` | Review screenshots of the last build, in `screenshots/`. Put `REGION=singapore,malaysia` in front for other regions (default is India) |
+| `npx playwright test -c playwright.shots.ts` | Review screenshots of the last build, in `screenshots/`. Put `REGION=singapore,malaysia` in front for other regions (default is India), and `PAIRS=india/us,europe/malaysia` for comparisons |
 
 `dist/` is a static site. The host must serve `index.html` for unknown paths such as `/india/lines`.
 
@@ -37,7 +37,7 @@ Needs Node 20.19 or newer (`.nvmrc` says 22).
 3. Write `src/content/scenes/<region>.ts` with 6 to 10 questions.
 4. Add its `load` line in `src/content/registry.ts`, and its name to the loops in `tests/`.
 
-Browser tests and screenshots cannot run at the same time: Vite allows one preview server per project.
+Vite allows one preview server per project. To run browser tests and screenshots at the same time, start `npx vite preview --port 4173 --strictPort` yourself and put `SERVER=running` in front of each command.
 
 ## Font
 

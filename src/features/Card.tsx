@@ -19,7 +19,7 @@ export function Source({ s }: { s: SourceRef }) {
   );
 }
 
-export function Card({ item, config, level }: { item: ContentItem; config: RegionConfig; level: 3 | 4 }) {
+export function Card({ item, config, level, place }: { item: ContentItem; config: RegionConfig; level: 3 | 4; /** Read out with the title when cards of two regions stand side by side. */ place?: string }) {
   const { t, lang, mode } = usePrefs();
   const speech = useSpeech();
   const [note, setNote] = useState(false);
@@ -35,7 +35,7 @@ export function Card({ item, config, level }: { item: ContentItem; config: Regio
       {animated ? <Roundabout config={config} alt={t(item.altText)} />
         : <div className={`pic ${item.visual.kind}`}><Visual visual={item.visual} alt={t(item.altText)} /></div>}
       <div className="body">
-        <H>{t(item.title)}</H>
+        <H>{t(item.title)}{place && <span className="sr">, {place}</span>}</H>
         <p className="tag">{t(item.colorPatternTag)}</p>
         {item.reviewStatus === "needs_review" && <p className="status"><Icon d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18" />{t(ui.checking)}</p>}
         <p className="simple" lang={missing ? "en" : undefined}>{t(item.simple.text)}</p>
@@ -53,7 +53,7 @@ export function Card({ item, config, level }: { item: ContentItem; config: Regio
         {(speech.available || item.localRulesVary) && (
           <div className="row">
             {speech.available && !missing && (
-              <button type="button" className="btn small" aria-pressed={playing} aria-label={`${t(ui.listen)}: ${t(item.title)}`} onClick={() => speech.toggle(item.id, t(item.simple.speechText ?? item.simple.text))}>
+              <button type="button" className="btn small" aria-pressed={playing} aria-label={`${t(ui.listen)}: ${t(item.title)}${place ? `, ${place}` : ""}`} onClick={() => speech.toggle(item.id, t(item.simple.speechText ?? item.simple.text), config.speechLang)}>
                 <Icon d={playing ? "M7 7h10v10H7z" : "M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"} />{t(playing ? ui.stop : ui.listen)}
               </button>
             )}

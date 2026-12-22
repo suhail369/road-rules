@@ -10,7 +10,8 @@ export default defineConfig({
   timeout: 30_000,
   reporter: "line",
   use: { baseURL: `http://localhost:${port}` },
-  webServer: {
+  // SERVER=running: use a preview server that is already up, so several runs can share it.
+  webServer: process.env.SERVER === "running" ? undefined : {
     command: `npx vite preview --port ${port} --strictPort`,
     url: `http://localhost:${port}`,
     reuseExistingServer: false,

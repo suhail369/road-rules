@@ -34,6 +34,22 @@ export const ui = {
   nextSpot: { en: "Next number", hi: "अगला नंबर" },
   backToPicture: { en: "Back to the picture", hi: "वापस तस्वीर पर" },
   seeCard: { en: "See the card", hi: "कार्ड देखें" },
+  compare: { en: "Compare two places", hi: "दो जगहों की तुलना" },
+  compareWith: { en: "Compare with another place", hi: "दूसरी जगह से तुलना करें" },
+  compareLead: { en: "Say which rules you know and where you are going. See what changes.", hi: "बताएँ कि आपको कहाँ के नियम पता हैं और कहाँ जाना है। फिर देखें कि क्या बदलता है।" },
+  iKnow: { en: "I know the rules in", hi: "मुझे यहाँ के नियम पता हैं" },
+  imGoing: { en: "I'm going to", hi: "मुझे यहाँ जाना है" },
+  whatChanges: { en: "What changes", hi: "क्या बदलता है" },
+  staysSame: { en: "Stays the same:", hi: "वैसा ही रहता है:" },
+  factSide: { en: "Side of the road", hi: "सड़क की कौन सी तरफ़" },
+  factRoundabout: { en: "Roundabouts", hi: "गोल चक्कर" },
+  factLook: { en: "Crossing on foot", hi: "पैदल सड़क पार करना" },
+  factSpeed: { en: "Speeds", hi: "रफ़्तार" },
+  factWarning: { en: "Warning signs", hi: "सावधान करने वाले निशान" },
+  factColour: { en: "Line colours", hi: "लाइनों के रंग" },
+  factOnly: { en: "Rules with a card for only one of the two", hi: "नियम जिनका कार्ड सिर्फ़ एक जगह के लिए है" },
+  factOnlyNote: { en: "A missing card does not always mean there is no such rule. Sometimes we found no clear official source.", hi: "कार्ड न होने का मतलब हमेशा यह नहीं कि ऐसा नियम नहीं है। कभी-कभी हमें साफ़ आधिकारिक स्रोत नहीं मिला।" },
+  newNote: { en: "These topics have a card here but not for the place you know. Some may look familiar.", hi: "इन विषयों के कार्ड यहाँ हैं, पर आपकी जानी-पहचानी जगह के लिए नहीं। कुछ आपको जाने-पहचाने लग सकते हैं।" },
   topics: { en: "Topics", hi: "विषय" },
   listen: { en: "Listen", hi: "सुनें" },
   stop: { en: "Stop", hi: "रोकें" },
@@ -60,6 +76,8 @@ export const ui = {
 
 export const showing = (name: string, lang: Lang) => (lang === "hi" ? `${name} दिखाया जा रहा है` : `Showing ${name}`);
 export const explored = (n: number, of: number, lang: Lang) => (lang === "hi" ? `आपने ${of} में से ${n} देख लिए` : `You've explored ${n} of ${of}`);
+export const comparing = (from: string, to: string, lang: Lang) => (lang === "hi" ? `${from} और ${to} की तुलना` : `Comparing ${from} with ${to}`);
+export const newIn = (place: string, lang: Lang) => (lang === "hi" ? `आपके लिए नया: ${place}` : `New for you in ${place}`);
 export const heroTitle = (name: string, lang: Lang) => (lang === "hi" ? `${name} की सड़कों को समझें` : `Read the road in ${name}`);
 
 export const tabNames: Record<TabId, LocalText> = {

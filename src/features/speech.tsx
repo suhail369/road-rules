@@ -10,11 +10,11 @@ export function pickVoice(voices: SpeechSynthesisVoice[], lang: Lang, speechLang
   return voices.find((v) => norm(v) === want) ?? voices.find((v) => norm(v).split("-")[0] === lang) ?? null;
 }
 
-interface Speech { available: boolean; active: string | null; toggle(id: string, text: string): void; stop(): void }
+interface Speech { available: boolean; active: string | null; /** speechLang is the voice to prefer for English, such as en-IN. */ toggle(id: string, text: string, speechLang: string): void; stop(): void }
 const Ctx = createContext<Speech>({ available: false, active: null, toggle() {}, stop() {} });
 export const useSpeech = () => useContext(Ctx);
 
-export function SpeechProvider({ lang, speechLang, resetKey, children }: { lang: Lang; speechLang: string; resetKey: string; children: ReactNode }) {
+export function SpeechProvider({ lang, resetKey, children }: { lang: Lang; resetKey: string; children: ReactNode }) {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(() => synth?.getVoices() ?? []);
   const [active, setActive] = useState<string | null>(null);
 
@@ -26,12 +26,13 @@ export function SpeechProvider({ lang, speechLang, resetKey, children }: { lang:
     return () => synth.removeEventListener("voiceschanged", update);
   }, []);
 
-  const voice = useMemo(() => pickVoice(voices, lang, speechLang), [voices, lang, speechLang]);
+  const available = useMemo(() => pickVoice(voices, lang, "") !== null, [voices, lang]);
   const stop = useCallback(() => { synth?.cancel(); setActive(null); }, []);
   // Stop when the tab, region or language changes, and when leaving the page.
   useEffect(() => stop, [resetKey, lang, stop]);
 
-  const toggle = useCallback((id: string, text: string) => {
+  const toggle = useCallback((id: string, text: string, speechLang: string) => {
+    const voice = pickVoice(voices, lang, speechLang);
     if (!synth || !voice) return;
     synth.cancel();
     if (active === id) { setActive(null); return; }
@@ -41,7 +42,7 @@ export function SpeechProvider({ lang, speechLang, resetKey, children }: { lang:
     u.onend = done; u.onerror = done;
     setActive(id);
     synth.speak(u);
-  }, [active, voice]);
+  }, [active, voices, lang]);
 
-  return <Ctx.Provider value={{ available: Boolean(voice), active, toggle, stop }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ available, active, toggle, stop }}>{children}</Ctx.Provider>;
 }

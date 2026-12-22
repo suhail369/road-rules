@@ -95,6 +95,19 @@ Choices made while building it (open to change):
 - **"Show as list" is remembered** on the device, so people who use it do not have to press it on each visit.
 - **The streets are drawn close together to fit a phone.** Distances between lines, signs and crossings are not to scale, and the signs are shown flat and larger than life.
 
+### D11. Phase 4: Compare
+Go-ahead given 2026-12-22. Work stops for review after it.
+
+Choices made while building it (open to change):
+- **Its own page**, `/compare/<known>/<going to>/<topic>`, so a comparison can be shared as a link. "Compare with another place" on every region page and a link at the bottom of every page lead to it. The last destination is remembered on the device.
+- **Picking the same place twice swaps the two.**
+- **The short list shows only differences.** What does not change is named in one line below it.
+- **Rules with a card for only one of the two are worked out from the cards.** Priority to the right is therefore not shown as European: India, Singapore, Australia and Malaysia have it too. A note says that a missing card does not always mean there is no such rule.
+- **"Being checked" is carried over** to the short list for crossing on foot, warning signs and line colours.
+- **Matching cards are shown one topic at a time** (signs, lines, symbols, rules), because one comparison has 52 to 65 pairs. On phones the two cards stand one above the other, each with its region's name.
+- **Turning on red is a matching pair under Core rules**, not in the short list, because all six regions have a card for it.
+- **Speed unit was added to the short list**, because it changes when going to or from the United States.
+
 ### Defaults applied in Phase 1
 The recommended defaults were offered and not objected to, so they are in use:
 - "Look first" for India teaches "look both ways", marked as being checked.

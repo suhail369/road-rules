@@ -5,9 +5,11 @@ import india from "../../src/content/regions/india";
 import malaysia from "../../src/content/regions/malaysia";
 import singapore from "../../src/content/regions/singapore";
 import us from "../../src/content/regions/us";
-import type { ContentItem } from "../../src/content/schema";
+import { TAB_IDS } from "../../src/content/constants";
+import type { ContentItem, RegionContent } from "../../src/content/schema";
 import { regions } from "../../src/content/registry";
 import { validateRegion, validateScene } from "../../src/content/validate";
+import { facts, onlyIn, pairs } from "../../src/features/differences";
 import { roundaboutPath } from "../../src/features/Roundabout";
 import { pickVoice } from "../../src/features/speech";
 
@@ -56,6 +58,31 @@ describe("scene validator catches", () => {
     ["too few questions", (s) => { s.spots.length = 5; }, /spots/],
     ["a formal word", (s) => { s.spots[0]!.hint.en = "Look at the vehicle."; }, /"vehicle"/],
   ])("%s", async (_n, change, msg) => expect(await bad(change)).toMatch(msg));
+});
+
+describe("compare", () => {
+  const ids = (from: RegionContent, to: RegionContent) => { const f = facts(from, to); return [f.changes.map((c) => c.id), f.same.length]; };
+  it("lists only what is different", () => {
+    expect(ids(singapore, australia)).toEqual([["warning", "colour"], 4]);
+    expect(ids(us, malaysia)).toEqual([["side", "roundabout", "look", "speed", "colour"], 1]);
+    expect(ids(india, us)).toEqual([["side", "roundabout", "look", "speed", "warning", "colour"], 0]);
+  });
+  it("says so when a value is still being checked", () => {
+    expect(facts(india, us).changes.find((c) => c.id === "look")!.from.checking).toBe(true);
+    expect(facts(india, us).changes.find((c) => c.id === "look")!.to.checking).toBe(false);
+  });
+  it("shows priority to the right as shared, not as a European speciality", () => {
+    expect(onlyIn(europe, india, "rules").map((i) => i.conceptId)).not.toContain("priority_to_right");
+    expect(onlyIn(europe, us, "rules").map((i) => i.conceptId)).toContain("priority_to_right");
+    expect(onlyIn(us, europe, "rules").map((i) => i.conceptId)).toContain("all_way_stop_rule");
+  });
+  const all = [india, us, australia, singapore, europe, malaysia];
+  it("puts every card of the destination in exactly one place, for all 30 pairs", () => {
+    for (const a of all) for (const b of all) if (a !== b) {
+      const shown = TAB_IDS.flatMap((tab) => [...pairs(a, b, tab).map(([x, y]) => { expect(x.conceptId).toBe(y.conceptId); expect(x.tab).toBe(y.tab); return y.id; }), ...onlyIn(b, a, tab).map((i) => i.id)]);
+      expect(shown.sort()).toEqual(b.items.map((i) => i.id).sort());
+    }
+  });
 });
 
 describe("evidence", () => {
