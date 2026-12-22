@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { SUBCATEGORIES, TAB_IDS } from "../content/constants";
 import { regions } from "../content/registry";
-import type { ContentItem, RegionConfig, Subcategory, TabId } from "../content/schema";
+import type { ContentItem, RegionConfig, SignFace, Subcategory, TabId } from "../content/schema";
 import { heroTitle, showing, subNames, tabNames, ui } from "../i18n/ui";
 import { TokensContext } from "../render/shared";
+import { Sign } from "../render/Sign";
 import { Card, Source } from "./Card";
-import { RoadScene } from "./hero/RoadScene";
 import { Explore } from "./Explore";
 import { FactStrip, Footer, Header } from "./Header";
 import { store, usePrefs } from "./prefs";
@@ -52,21 +52,18 @@ export function RegionPage() {
     <>
       <Header region={region} tab={tab} />
       <p className="sr" role="status">{said}</p>
+      {config && <FactStrip config={config} />}
       <main id="main" tabIndex={-1}>
-        {!config || !items ? <p className="loading" role="status">{t(ui.loading)}</p> : (
+        {!config || !items ? <p className="hero" role="status">{t(ui.loading)}</p> : (
           <TokensContext.Provider value={config.tokens}>
             <SpeechProvider lang={lang} resetKey={`${region}/${tab}`}>
-              <div className="hero" data-region={region}>
-                <div className="wrap hero-in"><div className="hero-text">
+              <div className="wrap hero">
+                <div className="lockup" aria-hidden="true">{lockup(items).map((f, i) => <svg key={i} viewBox="0 0 108 108"><Sign spec={{ faces: [f] }} /></svg>)}</div>
                 <h1 ref={heading} tabIndex={-1}>{heroTitle(t(config.name), lang)}</h1>
                 <p className="lead">{t(ui.heroLead)}</p>
-                {config.scopeNote && <p className="lead small">{t(config.scopeNote)}</p>}
-                <div className="acts"><a className="btn solid" href="#topic">{t(ui.start)}</a><Link className="btn" to={`/${region}/rules${search}#street`}>{t(ui.tryStreet)}</Link></div>
-                <p className="more"><Link to={`/compare/${region}${search}`}>{t(ui.compareWith)}</Link><a href="#sources">{t(ui.seeSources)}</a></p>
-                </div></div>
-                <RoadScene key={region} config={config} items={items} />
+                {config.scopeNote && <p className="lead">{t(config.scopeNote)}</p>}
+                <div className="acts"><a className="btn solid" href="#topic">{t(ui.start)}</a><Link className="btn" to={`/${region}/rules${search}#street`}>{t(ui.tryStreet)}</Link><Link className="btn" to={`/compare/${region}${search}`}>{t(ui.compareWith)}</Link><a className="btn" href="#sources">{t(ui.seeSources)}</a></div>
               </div>
-              <FactStrip config={config} />
               <Topics base={`/${region}`} tab={tab} />
               <div className="wrap" key={tab}>
                 {data && current === "rules" && <Explore key={region} data={data} />}
@@ -83,6 +80,14 @@ export function RegionPage() {
       <Footer />
     </>
   );
+}
+
+/** Three real signs from this region, shown small above the title. */
+function lockup(items: ContentItem[]): SignFace[] {
+  return ["stop_sign", "sharp_curve_sign", "mandatory_turn_sign"].flatMap((c) => {
+    const v = items.find((i) => i.conceptId === c)?.visual;
+    return v?.kind === "sign" ? [v.spec.faces[0]!] : [];
+  });
 }
 
 function Section({ sub, items, config }: { sub: Subcategory; items: ContentItem[]; config: RegionConfig }) {
