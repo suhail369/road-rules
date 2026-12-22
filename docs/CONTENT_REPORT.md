@@ -206,3 +206,29 @@ Compared with the Phase 0 inventory after Continental Europe was added. The sour
 | India | bicycle helmets, no turning, school zone sign, speed camera sign | No rule or design found in Phase 0. School speed is covered by the school rule card |
 | Singapore | school zones rule | Covered by the school zone sign card |
 | Singapore | yellow bars, coloured and hazard kerbs, give way triangle, painted speed number and KEEP CLEAR, solid beside broken line, no U-turn, railway crossing sign | Not found, or not used there; see the Singapore table |
+
+## Phase 5: QA result (2026-12-22)
+
+| Check | Result |
+|---|---|
+| Validator | 0 errors, 0 warnings |
+| axe on every region and tab | No serious or critical violations |
+| Every card on every region and tab | Has a drawing, a description of it, and source links. Cards not confirmed show "Being checked" |
+| Keyboard | Point and learn works with keys alone. Tab order on three pages: focus always visible and never covered |
+| Reduced motion | No animation runs |
+| Network | No outside requests |
+| Text at 200% | No cut or overlapping text, English and Hindi |
+| Screenshots | All 24 region and tab pages looked at by eye at 1280 px (English, Simple) and 375 px (Hindi, Full rule). No mirrored text or arrows |
+| Source links | 83 checked. 79 answered. 4 refused an automated check (gao.gov, one tmr.qld.gov.au file, two sso.agc.gov.sg pages) and need opening by hand |
+
+Found and fixed:
+- Words painted along a line (NO PARKING, KEEP CLEAR) were not marked as English, so a Hindi screen reader voice would misread them.
+- A long German law title ran past its box at 200% text size.
+- "Read the road in United States" lacked "the".
+- 23 cited pages were missing from `SOURCES.md`. The list is now generated.
+- Florida and New York source links pointed at addresses that redirect.
+
+Not tested:
+- A real screen reader. The list view, names and languages were checked by automated tests only.
+- Browsers other than Chromium.
+- The Hindi wording, which still needs a fluent reader.

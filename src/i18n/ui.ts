@@ -74,11 +74,13 @@ export const ui = {
   notFound: { en: "Page not found", hi: "पेज नहीं मिला" },
 } satisfies Record<string, LocalText>;
 
-export const showing = (name: string, lang: Lang) => (lang === "hi" ? `${name} दिखाया जा रहा है` : `Showing ${name}`);
+/** English needs "the" before this one inside a sentence, but not in menus and labels. */
+const the = (name: string) => (name === "United States" ? `the ${name}` : name);
+export const showing = (name: string, lang: Lang) => (lang === "hi" ? `${name} दिखाया जा रहा है` : `Showing ${the(name)}`);
 export const explored = (n: number, of: number, lang: Lang) => (lang === "hi" ? `आपने ${of} में से ${n} देख लिए` : `You've explored ${n} of ${of}`);
-export const comparing = (from: string, to: string, lang: Lang) => (lang === "hi" ? `${from} और ${to} की तुलना` : `Comparing ${from} with ${to}`);
-export const newIn = (place: string, lang: Lang) => (lang === "hi" ? `आपके लिए नया: ${place}` : `New for you in ${place}`);
-export const heroTitle = (name: string, lang: Lang) => (lang === "hi" ? `${name} की सड़कों को समझें` : `Read the road in ${name}`);
+export const comparing = (from: string, to: string, lang: Lang) => (lang === "hi" ? `${from} और ${to} की तुलना` : `Comparing ${the(from)} with ${the(to)}`);
+export const newIn = (place: string, lang: Lang) => (lang === "hi" ? `आपके लिए नया: ${place}` : `New for you in ${the(place)}`);
+export const heroTitle = (name: string, lang: Lang) => (lang === "hi" ? `${name} की सड़कों को समझें` : `Read the road in ${the(name)}`);
 
 export const tabNames: Record<TabId, LocalText> = {
   signs: { en: "Road signs", hi: "सड़क के निशान" },

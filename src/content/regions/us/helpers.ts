@@ -6,7 +6,7 @@ export { sign, tx } from "../../author";
 const accessed = "2026-12-22";
 const fl = (n: string, title: string): SourceRef => ({
   title: `Florida Statutes s. ${n}: ${title}`, publisher: "Florida Legislature", edition: "2026",
-  url: `http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0${n}.html`, accessed, primary: true,
+  url: `https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0${n}.html`, accessed, primary: true,
 });
 const ca = (page: string, title: string): SourceRef => ({
   title: `California Driver's Handbook: ${title}`, publisher: "California DMV", url: `https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/${page}/`, accessed, primary: true,
@@ -23,8 +23,8 @@ export const refs = {
   flSchool: fl("316.1895", "school speed zones"), flPark: fl("316.1945", "stopping, standing and parking"), flBike: fl("316.2065", "bicycles"), flMoto: fl("316.211", "motorcycle equipment"), flBelt: fl("316.614", "safety belts"), flUturn: fl("316.1515", "turning around"),
   caRoads: ca("navigating-the-roads", "Section 6, Navigating the Roads"), caPark: ca("navigating-the-roads-cont1", "Section 6, continued"),
   caRules: ca("laws-and-rules-of-the-road", "Section 7, Laws and Rules of the Road"), caRules2: ca("laws-and-rules-of-the-road-cont1", "Section 7, continued"), caSafe: ca("safe-driving-cont1", "Section 8, Safe Driving, continued"),
-  ny4: ny("new-york-state-drivers-manual-and-practice-tests/chapter-4-traffic-control", "Chapter 4, Traffic Control"), ny5: ny("new-york-state-drivers-manual-practice-tests/chapter-5-intersections-and-turns", "Chapter 5, Intersections and Turns"),
-  ny6: ny("new-york-state-drivers-manual-practice-tests/chapter-6-passing", "Chapter 6, Passing"), ny8: ny("new-york-state-drivers-manual-practice-tests/chapter-8-defensive-driving", "Chapter 8, Defensive Driving"),
+  ny4: ny("new-york-state-drivers-manual-and-practice-tests/chapter-4-traffic-control", "Chapter 4, Traffic Control"), ny5: ny("new-york-state-drivers-manual-and-practice-tests/chapter-5-intersections-and-turns", "Chapter 5, Intersections and Turns"),
+  ny6: ny("new-york-state-drivers-manual-and-practice-tests/chapter-6-passing", "Chapter 6, Passing"), ny8: ny("new-york-state-drivers-manual-and-practice-tests/chapter-8-defensive-driving", "Chapter 8, Defensive Driving"),
   nyMoto: ny("motorcycle-manual/motorcycle-manual-motorcycle-licenses-ownership-special-rules", "Motorcycle Manual, special rules"),
   tx: { title: "Texas Manual on Uniform Traffic Control Devices", publisher: "Texas Department of Transportation", edition: "2025", url: "https://www.txdot.gov/business/resources/traffic-design-standards/tmutcd.html", accessed: "2026-12-21", primary: true },
   nyDoh: { title: "Pedestrian Safety for Children", publisher: "New York State Department of Health", url: "https://healthweb-back.health.ny.gov/prevention/injury_prevention/pedestrians/children.htm", accessed: "2026-12-21", primary: true },

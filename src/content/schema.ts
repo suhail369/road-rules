@@ -84,6 +84,7 @@ export const LineSpec = z.strictObject({
   /** Key into tokens.widths. */
   width: z.string().default("line"),
   /** Word painted in the middle of the line, as on Indian zigzags. */
+  /** English word painted along the line. */
   word: z.string().optional(),
 });
 const Mover = z.strictObject({

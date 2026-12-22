@@ -46,7 +46,7 @@ export function RoadSegment({ spec }: { spec: RoadSegmentSpec }) {
             return (
               <g key={`${i}-${k}`} stroke={c(l.colour)} fill="none" strokeWidth={w} strokeLinejoin="miter">
                 {parts.map(([a, b]) => <path key={a} d={zigzag(x, a!, b!)} />)}
-                {l.word && <text transform={`translate(${x + 3.4} 90) rotate(-90)`} textAnchor="middle" fontFamily={t.fonts.road} fontWeight="700" fontSize="10.5" stroke="none" fill={c(l.colour)}>{l.word}</text>}
+                {l.word && <text lang="en" transform={`translate(${x + 3.4} 90) rotate(-90)`} textAnchor="middle" fontFamily={t.fonts.road} fontWeight="700" fontSize="10.5" stroke="none" fill={c(l.colour)}>{l.word}</text>}
               </g>
             );
           }

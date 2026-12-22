@@ -13,7 +13,7 @@ Needs Node 20.19 or newer (`.nvmrc` says 22).
 | `npm install` | Install |
 | `npm run dev` | Start locally |
 | `npm run build` | Type-check, validate content, build to `dist/` |
-| `npm run validate` | Check all content and rewrite the results section of `docs/CONTENT_REPORT.md` |
+| `npm run validate` | Check all content, then rewrite the generated sections of three files in `docs/` (see [Where the sources are](#where-the-sources-are)) |
 | `npm test` | Unit tests |
 | `npm run test:e2e` | Build, then browser and accessibility tests |
 | `npx playwright test -c playwright.shots.ts` | Review screenshots of the last build, in `screenshots/`. Put `REGION=singapore,malaysia` in front for other regions (default is India), and `PAIRS=india/us,europe/malaysia` for comparisons |
@@ -29,6 +29,39 @@ Needs Node 20.19 or newer (`.nvmrc` says 22).
 - `src/render/`: SVG drawing. Colours and line sizes come from `src/render/tokens/<region>.ts`.
 - `src/features/`: pages, cards, audio, language and detail switches.
 - `docs/`: sources, decisions, conflicts, style guide.
+
+## Add or edit a card
+
+1. Open `src/content/regions/<region>/` and pick the file for the tab: `signs.ts`, `lines.ts`, `symbols.ts` or `rules.ts`.
+2. Copy a card like the one you need. Every text is a pair: `["English", "हिन्दी"]`.
+
+   | Field | Meaning |
+   |---|---|
+   | `slug` | Unique name in this tab. It becomes part of the card's id |
+   | `concept` | Topic name. Cards of two regions with the same topic are matched on the Compare page. Left out, it is the slug with underscores |
+   | `title`, `tag` | Heading, and the colour and pattern in a few words |
+   | `simple` | Simple text: at most 2 sentences and 30 words |
+   | `rule`, `except`, `timing`, `scope` | Full rule text. Only `rule` is required |
+   | `vary` | Fill in when local rules differ. It turns on the "local rules vary" note |
+   | `visual`, `alt` | The drawing (types in `schema.ts`) and what it shows, in words |
+   | `grammar` | Signs only: shape and colour group, one of those in the region's `index.ts` |
+   | `src` | `[src("key", "section you read")]`. Keys are in the region's `helpers.ts` |
+   | `review` | Say what is not confirmed. The card then shows "Being checked" |
+
+3. For a new source, add it to `helpers.ts` with its title, publisher, edition, link and the date you read it. Leave out what you could not confirm; never guess an edition or section.
+4. Run `npm run validate`, then `npm test`. Errors, such as a missing source or a colour the region does not have, stop the build. Warnings, such as missing Hindi or long Simple text, do not, but keep them at zero.
+5. Look at the card at phone and desktop width. Never mirror a drawing: write it for the side of the road the region uses.
+
+If the spec and a primary source disagree, the source wins. Log it in `docs/CONTENT_REPORT.md` under "Source conflicts".
+
+## Where the sources are
+
+- On each card, under Full rule, and at the foot of each region page.
+- `docs/SOURCES.md`: every cited source with its link, then the research register.
+- `docs/CONTENT_INVENTORY.md`: which region has which card.
+- `docs/CONTENT_REPORT.md`: validator results, conflicts between sources, what was left out and why, and the QA result.
+
+`npm run validate` writes "Cited in the app", "Cards in the app" and "Validator results" in these files. Do not edit those sections by hand; the rest is written by people.
 
 ## Add a region
 

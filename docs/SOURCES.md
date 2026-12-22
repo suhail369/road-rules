@@ -8,6 +8,125 @@ Phase 0 source register for World Road Rules. All pages were accessed **2026-12-
 - **Primary? = Y** means an official standard, statute, depositary record or government road-authority page. Secondary sources (Wikipedia, driving schools, news, IIHS tables) are listed only where they were used to find primaries; they are marked N.
 - Section, rule, clause and paragraph numbers in these tables and in the inventory are ones the researcher read in the text. Where a number was not read, it is not given.
 
+## Cited in the app
+
+_Written by `npm run validate`. Do not edit this section by hand._
+
+Every source that a card or a region page links to. "Cards" counts the cards that cite it. The tables further down are the research register: they also hold sources that were read but not cited.
+
+### India
+
+| Title | Publisher | Edition | Accessed | Primary? | Cards |
+|---|---|---|---|---|---|
+| [Motor Vehicles (Driving) Regulations, 2017](https://morth.gov.in/backend/old_files/notifications_document/Motor-Vehicle-Driving-Regulation-2017-H-E.pdf) | Ministry of Road Transport and Highways | G.S.R. 634(E), 23 June 2017 | 2026-12-21 | Y | 56 |
+| [IRC:35-2015 Code of Practice for Road Markings](https://law.resource.org/pub/in/bis/irc/irc.gov.in.035.2015.pdf) | Indian Roads Congress | Second Revision, 2015 | 2026-12-21 | Y | 36 |
+| [IRC:67-2012 Code of Practice for Road Signs](https://law.resource.org/pub/in/bis/irc/irc.gov.in.067.2012.pdf) | Indian Roads Congress | Third Revision, 2012 (replaced by IRC:67-2022) | 2026-12-21 | Y | 27 |
+| [IRC:65-2017 Guidelines for Planning and Design of Roundabouts](https://law.resource.org/pub/in/bis/irc/irc.gov.in.065.2017.pdf) | Indian Roads Congress | First Revision, 2017 | 2026-12-21 | Y | 2 |
+| [Motor Vehicles (Amendment) Act, 2019](https://morth.gov.in/backend/old_files/notifications_document/Motor%20Vehicles%20%28Amendment%29%20Act%202019.pdf) | Ministry of Law and Justice | No. 32 of 2019 | 2026-12-21 | Y | 5 |
+| [Central Motor Vehicles (Second Amendment) Rules, 2022](https://morth.gov.in/backend/old_files/notifications_document/GSR%20126%28E%29%2015%20Feb%202022%20safety%20features%20for%20child.pdf) | Ministry of Road Transport and Highways | G.S.R. 126(E), 15 February 2022 | 2026-12-21 | Y | 1 |
+| [S.O. 1522(E): maximum speed limits](https://morth.gov.in/backend/old_files/notifications_document/Draft_Notification_no_S_O_1522E_dated_6_4_2018_regarding_Revised_Speed_Limits.pdf) | Ministry of Road Transport and Highways | 6 April 2018 | 2026-12-21 | Y | 1 |
+| [Guidelines for Road/Pavement Marking (circular)](https://morth.gov.in/backend/old_files/circulars_document/Guidelines_for_Road_Pavement_Marking_circular_dated_07.01.2019.pdf) | Ministry of Road Transport and Highways | 7 January 2019 | 2026-12-21 | Y | 1 |
+| [Traffic Awareness and Road Safety (student book)](https://scert.goa.gov.in/wp-content/uploads/2022/04/Student-5-Traffic-Awareness-and-Road-Safety.pdf) | SCERT, Government of Goa | 2021 print | 2026-12-21 | N | 1 |
+| [Guidelines for Pedestrians](https://www.kolkatatrafficpolice.gov.in/guidelines_for_pedestrians.html) | Kolkata Traffic Police | — | 2026-12-21 | N | 1 |
+
+### United States
+
+| Title | Publisher | Edition | Accessed | Primary? | Cards |
+|---|---|---|---|---|---|
+| [Manual on Uniform Traffic Control Devices for Streets and Highways (MUTCD)](https://web.archive.org/web/20261211141640/https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/mutcd11thedition.pdf) | Federal Highway Administration, US Department of Transportation | 11th Edition, December 2023 | 2026-12-22 | Y | 76 |
+| [Florida Statutes s. 316.081: driving on the right side of the roadway](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.081.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [California Driver's Handbook: Section 6, Navigating the Roads](https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/navigating-the-roads/) | California DMV | — | 2026-12-22 | Y | 6 |
+| [California Driver's Handbook: Section 7, Laws and Rules of the Road](https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road/) | California DMV | — | 2026-12-22 | Y | 7 |
+| [New York State Driver's Manual: Chapter 4, Traffic Control](https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-4-traffic-control) | New York State DMV | — | 2026-12-22 | Y | 2 |
+| [New York State Driver's Manual: Chapter 5, Intersections and Turns](https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-5-intersections-and-turns) | New York State DMV | — | 2026-12-22 | Y | 6 |
+| [New York State Driver's Manual: Chapter 6, Passing](https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-6-passing) | New York State DMV | — | 2026-12-22 | Y | 2 |
+| [New York State Driver's Manual: Chapter 8, Defensive Driving](https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-8-defensive-driving) | New York State DMV | — | 2026-12-22 | Y | 3 |
+| [Pedestrian Safety for Children](https://healthweb-back.health.ny.gov/prevention/injury_prevention/pedestrians/children.htm) | New York State Department of Health | — | 2026-12-21 | Y | 1 |
+| [Move Over laws (GAO-24-106216)](https://www.gao.gov/products/gao-24-106216) | US Government Accountability Office | — | 2026-12-21 | Y | 1 |
+| [Florida Statutes s. 316.123: stop and yield intersections](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.123.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 5 |
+| [Florida Statutes s. 316.1515: turning around](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.1515.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [Florida Statutes s. 316.1945: stopping, standing and parking](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.1945.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 3 |
+| [Texas Manual on Uniform Traffic Control Devices](https://www.txdot.gov/business/resources/traffic-design-standards/tmutcd.html) | Texas Department of Transportation | 2025 | 2026-12-21 | Y | 2 |
+| [California Driver's Handbook: Section 6, continued](https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/navigating-the-roads-cont1/) | California DMV | — | 2026-12-22 | Y | 3 |
+| [Florida Statutes s. 316.0875: no-passing zones](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.0875.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [Florida Statutes s. 316.083: passing](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.083.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [Florida Statutes s. 316.075: traffic signals](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.075.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [Florida Statutes s. 316.121: vehicles at intersections](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.121.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [Florida Statutes s. 316.122: turning left](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.122.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [Florida Statutes s. 316.1575: railroad crossings](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.1575.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [California Driver's Handbook: Section 7, continued](https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road-cont1/) | California DMV | — | 2026-12-22 | Y | 5 |
+| [Florida Statutes s. 316.126: emergency vehicles and stopped vehicles](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.126.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 2 |
+| [Florida Statutes s. 316.130: pedestrians](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.130.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [California Driver's Handbook: Section 8, Safe Driving, continued](https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving-cont1/) | California DMV | — | 2026-12-22 | Y | 1 |
+| [Seat belt and child seat laws](https://www.iihs.org/research-areas/seat-belts/seat-belt-law-table) | Insurance Institute for Highway Safety | December 2026 | 2026-12-21 | N | 1 |
+| [New York State Driver's Manual: Motorcycle Manual, special rules](https://dmv.ny.gov/motorcycle-manual/motorcycle-manual-motorcycle-licenses-ownership-special-rules) | New York State DMV | — | 2026-12-22 | Y | 1 |
+| [Florida Statutes s. 316.211: motorcycle equipment](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.211.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [Motorcycle helmet use laws](https://www.iihs.org/research-areas/motorcycles/motorcycle-helmet-laws-table) | Insurance Institute for Highway Safety | December 2026 | 2026-12-21 | N | 1 |
+| [Florida Statutes s. 316.2065: bicycles](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.2065.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [Bicycle helmet use laws](https://www.iihs.org/research-areas/pedestrians-and-bicyclists/bicycle-helmet-use-laws-table) | Insurance Institute for Highway Safety | December 2026 | 2026-12-21 | N | 1 |
+| [Florida Statutes s. 316.1895: school speed zones](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.1895.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+| [Florida Statutes s. 316.172: school buses](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.172.html) | Florida Legislature | 2026 | 2026-12-22 | Y | 1 |
+
+### Australia
+
+| Title | Publisher | Edition | Accessed | Primary? | Cards |
+|---|---|---|---|---|---|
+| [Australian Road Rules (national model rules)](https://pcc.gov.au/uniform/Australian-Road-Rules-9June2023-bookmarked.pdf) | Parliamentary Counsel's Committee | As at 9 June 2023; later changes not checked | 2026-12-21 | Y | 66 |
+| [Road Safety Road Rules 2017 (S.R. No. 41/2017)](https://content.legislation.vic.gov.au/sites/default/files/2026-10/17-41sra027-authorised.pdf) | Victoria, Chief Parliamentary Counsel | Version 027, as at 27 October 2026 | 2026-12-21 | Y | 9 |
+| [Road User Handbook](https://www.nsw.gov.au/sites/default/files/2022-11/Road-User-Handbook-English.pdf) | Transport for NSW | 02/2026 | 2026-12-21 | Y | 64 |
+| [Queensland Manual of Uniform Traffic Control Devices, Part 1](https://www.tmr.qld.gov.au/-/media/busind/techstdpubs/Traffic-management/Manual-of-Uniform-Traffic-Control-Devices/MUTCD-Pt-1-General-introduction-and-sign-illustrations.pdf?la=en) | Queensland Department of Transport and Main Roads | May 2026 | 2026-12-21 | Y | 1 |
+| [Queensland Manual of Uniform Traffic Control Devices, Part 2](https://www.tmr.qld.gov.au/_/media/busind/techstdpubs/traffic-management/manual-of-uniform-traffic-control-devices/mutcd-part-2-traffic-control-devices-for-general-use.pdf) | Queensland Department of Transport and Main Roads | May 2026 | 2026-12-21 | Y | 1 |
+| [Road Traffic (Road Rules—Ancillary and Miscellaneous Provisions) Regulations 2014](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/road-traffic-road-rules-ancillary-and-miscellaneous-provisions-regulations-2014/current/2014.207.un.rtf) | South Australia | Version 23 November 2026 | 2026-12-21 | Y | 1 |
+| [National Practices for Early Childhood Road Safety Education](https://publications.qld.gov.au/dataset/b547f00c-2fa9-4969-b007-d2c2d937d4c4/resource/c444c310-8919-4f5d-84fb-acaa0a6caecb/download/early-childhood-road-safety-education-flyer.pdf) | Road Safety Education Reference Group of Australasia, on the Queensland Government portal | Undated | 2026-12-21 | Y | 1 |
+| [Red-light speed cameras](https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/safe-driving/speed-limits-and-cameras/red-light-speed-cameras) | Transport for NSW | — | 2026-12-21 | Y | 1 |
+| [Fixed and mobile speed cameras](https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/safe-driving/speed-limits-and-cameras/fixed-and-mobile-speed-cameras) | Transport for NSW | — | 2026-12-21 | Y | 1 |
+
+### Singapore
+
+| Title | Publisher | Edition | Accessed | Primary? | Cards |
+|---|---|---|---|---|---|
+| [Basic Theory of Driving: The Official Handbook](https://www.police.gov.sg/-/media/SPF/Knowledge-Hub/Traffic/BT-ENG-24126.pdf) | Singapore Traffic Police | Last updated 2 January 2026 | 2026-12-22 | Y | 68 |
+| [Road Traffic (Traffic Signs) Rules](https://sso.agc.gov.sg/SL/RTA1961-R33) | Singapore Statutes Online | R 33, version as at 21 December 2026 | 2026-12-21 | Y | 44 |
+| [Road Traffic Rules](https://sso.agc.gov.sg/SL/RTA1961-R20) | Singapore Statutes Online | R 20, version as at 21 December 2026 | 2026-12-21 | Y | 17 |
+| [Driving Rules and Information](https://onemotoring.lta.gov.sg/content/onemotoring/home/driving/road_safety_and_vehicle_rules/driving-rules.html) | LTA OneMotoring | — | 2026-12-21 | Y | 3 |
+| [Parking](https://onemotoring.lta.gov.sg/content/onemotoring/home/owning/ongoing-car-costs/parking.html) | LTA OneMotoring | Last updated 3 December 2026 | 2026-12-21 | Y | 2 |
+| [Driving Rules and Regulations](https://www.lta.gov.sg/content/ltagov/en/getting_around/driving_in_singapore/driving_rules_and_regulations.html) | Land Transport Authority | Last updated 1 December 2026 | 2026-12-21 | Y | 3 |
+| [Red-Amber-Green arrows enhance road safety](https://www.lta.gov.sg/content/ltagov/en/newsroom/2024/11/media-replies/red-amber-green-arrows-enhance-road-safety.html) | Land Transport Authority | 21 November 2024 | 2026-12-21 | Y | 1 |
+| [Standard Details of Road Elements, Chapter 8: Road Markings & Signs](https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/Street_Work_Proposals/Standards_and_Specifications/SDRE/SDRE14-8_RMS_1-14_September_2026.pdf) | Land Transport Authority | Revision J, September 2026 (in force from 1 March 2027) | 2026-12-21 | Y | 1 |
+| [Road Safety Tips for Pedestrians](https://www.police.gov.sg/Knowledge-Hub/Traffic/Road-Safety-Tips/Road-Safety-Tips-for-Pedestrians) | Singapore Traffic Police | Last updated 2 November 2026 | 2026-12-21 | Y | 1 |
+| [Road Safety Tips for Cyclists](https://www.police.gov.sg/Knowledge-Hub/Traffic/Road-Safety-Tips/Road-Safety-Tips-for-Cyclists) | Singapore Traffic Police | Last updated 2 November 2026 | 2026-12-21 | Y | 1 |
+| [Updated standards for motorcycle helmets](https://www.police.gov.sg/media-hub/news/2025/09/20250909_updated_standards_for_motorcycle_helmets) | Singapore Police Force | 9 September 2025 | 2026-12-21 | Y | 1 |
+| [Speed enforcement function in red light cameras](https://www.police.gov.sg/media-hub/news/2024/03/20240330_speed_enforcement_function_in_red_light_cameras) | Singapore Police Force | 30 March 2024 | 2026-12-21 | Y | 1 |
+
+### Continental Europe
+
+| Title | Publisher | Edition | Accessed | Primary? | Cards |
+|---|---|---|---|---|---|
+| [Convention on Road Signs and Signals, reprinted in Government Bill HE 20/2026 vp](https://www.finlex.fi/fi/hallituksen-esitykset/2026/20) | Government of Finland (Finlex) | Text in force from 12 November 2026 | 2026-12-22 | Y | 81 |
+| [Amendments to the European Agreement supplementing the Convention on Road Signs and Signals (Tractatenblad 2026, 75)](https://zoek.officielebekendmakingen.nl/trb-2026-75.html) | Kingdom of the Netherlands | 2026 | 2026-12-22 | Y | 3 |
+| [Convention on Road Traffic, Vienna 1968 (English text)](https://likumi.lv/ta/en/en/starptautiskie-ligumi/id/721) | Legal portal of Latvia (likumi.lv) | With the amendments in force on 3 September 1993 | 2026-12-22 | Y | 12 |
+| [Germany: Straßenverkehrs-Ordnung (StVO)](https://www.gesetze-im-internet.de/stvo_2013/) | Bundesministerium der Justiz | As amended on 30 January 2026 | 2026-12-22 | Y | 50 |
+| [Switzerland: Signalisationsverordnung (SR 741.21)](https://res.cloudinary.com/adminch/image/private/s---OeJnFFC--/v1752031280/Bundespublikationen/741-21d.pdf) | Swiss Federal Chancellery | As of 1 October 2026 | 2026-12-22 | Y | 25 |
+| [Sweden: Trafikförordning (1998:1276)](https://data.riksdagen.se/dokument/sfs-1998-1276.text) | Sveriges riksdag | — | 2026-12-22 | Y | 8 |
+| [Sweden: Vägmärkesförordning (2007:90)](https://data.riksdagen.se/dokument/sfs-2007-90.text) | Sveriges riksdag | — | 2026-12-22 | Y | 3 |
+| [Poland: regulation on road signs and signals (Dz.U. 2019 poz. 2310)](https://dziennikustaw.gov.pl/D2019000231001.pdf) | Dziennik Ustaw | Consolidated text, 2019 | 2026-12-22 | Y | 5 |
+| [Norway: Skiltforskriften (FOR-2005-10-07-1219)](https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219) | Lovdata | — | 2026-12-21 | Y | 2 |
+| [France: required equipment for cycling (F34169)](https://www.service-public.gouv.fr/particuliers/vosdroits/F34169) | Service-Public.gouv.fr | Checked 10 June 2026 | 2026-12-22 | Y | 1 |
+| [Safe way to school (Sicherer Schulweg)](https://www.stadt-koeln.de/artikel/04304/index.html) | City of Cologne, Germany | — | 2026-12-22 | Y | 1 |
+
+### Malaysia
+
+| Title | Publisher | Edition | Accessed | Primary? | Cards |
+|---|---|---|---|---|---|
+| [Arahan Teknik (Jalan) 2A/85: Standard Traffic Signs](https://web.archive.org/web/20260626163057/http://epsmg.jkr.gov.my/images/8/81/ATJ_2A.85_P_2019-WM.pdf) | Jabatan Kerja Raya Malaysia (Public Works Department) | Pindaan 2019 | 2026-12-21 | Y | 36 |
+| [Arahan Teknik (Jalan) 2B/85: Traffic Sign Applications](https://web.archive.org/web/20250223100803/http://epsmg.jkr.gov.my/images/6/6b/4._ATJ2B.85%28Pindaan_2019%29_internal_used_17122019.pdf) | Jabatan Kerja Raya Malaysia (Public Works Department) | Pindaan 2019 | 2026-12-21 | Y | 10 |
+| [Arahan Teknik (Jalan) 2D/85: Road Marking and Delineation](https://web.archive.org/web/20260307083029/http://epsmg.jkr.gov.my/images/9/99/Atj_2d-ori_-_wm.pdf) | Jabatan Kerja Raya Malaysia (Public Works Department) | Pindaan 2019 | 2026-12-21 | Y | 35 |
+| [Road Transport Act 1987 (Act 333)](https://www.mot.gov.my/en/Documents/Act%20333%20-%20Road%20Transport%20Act%201987.pdf) | Laws of Malaysia, copy on the Ministry of Transport website | As at 1 February 2013; later changes not checked | 2026-12-21 | Y | 10 |
+| [Kesalahan Berjadual dan Mata Demerit (list of scheduled offences)](https://www.jpj.gov.my/wp-content/uploads/2022/12/9.1-INFORMASI_K-KESALAHAN-BERJADUAL-DAN-MATA-DEMERIT-PINDAAN-TERKINI-2022-new.pdf) | Jabatan Pengangkutan Jalan (JPJ) | File dated December 2022 | 2026-12-21 | Y | 9 |
+| [Lintasan pejalan kaki: hormati hak, utamakan keselamatan](https://www.mkn.gov.my/web/ms/2026/07/07/lintasan-pejalan-kaki-hormati-hak-utamakan-keselamatan/) | Majlis Keselamatan Negara, credited to JPJ | 7 July 2026 | 2026-12-22 | Y | 3 |
+| [Keselamatan jalanraya semasa musim perayaan](https://www.rmp.gov.my/content/keselamatan-jalanraya-semasa-musim-perayaan) | Polis Diraja Malaysia (Royal Malaysia Police) | Published 3 February 2016, page updated 22 December 2026 | 2026-12-22 | Y | 4 |
+| [Garis Panduan Pengurusan Sekolah Selamat (circular SPI No. 3 of 2026)](https://www.moe.gov.my/storage/files/shares/pekeliling_dan_garis_panduan/ikhtisas/2026/SPI%20KPM%20BIL.%203%202026%20-%20GP%20PSS.pdf) | Kementerian Pendidikan Malaysia (Ministry of Education) | 1 July 2026 | 2026-12-22 | Y | 3 |
+
 ## Cross-region blockers found in Phase 0
 
 | Blocker | Effect | What would fix it |
@@ -73,11 +192,11 @@ Full per-region research notes (concept evidence, claim checks, open questions) 
 | US-CA-DH | California Driver's Handbook, Sections 6 (+cont.), 7 (+cont1, cont2), 8 (+cont1, cont2) and Introduction to Driving | California DMV | No date on page; footer © 2026 | https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/ (sub-pages `navigating-the-roads/`, `navigating-the-roads-cont1/`, `laws-and-rules-of-the-road/`, `laws-and-rules-of-the-road-cont1/`, `safe-driving-cont1/`) | Y | Y (official handbook) | Free |
 | US-CA-CVC21458 | California Vehicle Code §21458 (curb markings) | CA Legislature | ? | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21458 | **N** (HTTP 403) | Y | Also blocked: CVC §21453 (red light) and §22454 (school bus) |
 | US-NY-DM4 | NY Driver's Manual, Chapter 4: Traffic Control | NY DMV | undated web page | https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-4-traffic-control | Y | Y | Free |
-| US-NY-DM5 | NY Driver's Manual, Chapter 5: Intersections and Turns | NY DMV | undated | https://dmv.ny.gov/new-york-state-drivers-manual-practice-tests/chapter-5-intersections-and-turns | Y | Y | Free |
-| US-NY-DM6 | NY Driver's Manual, Chapter 6: Passing | NY DMV | undated | https://dmv.ny.gov/new-york-state-drivers-manual-practice-tests/chapter-6-passing | Y | Y | Free |
-| US-NY-DM8 | NY Driver's Manual, Chapter 8: Defensive Driving | NY DMV | undated | https://dmv.ny.gov/new-york-state-drivers-manual-practice-tests/chapter-8-defensive-driving | Y | Y | Free |
+| US-NY-DM5 | NY Driver's Manual, Chapter 5: Intersections and Turns | NY DMV | undated | https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-5-intersections-and-turns | Y | Y | Free |
+| US-NY-DM6 | NY Driver's Manual, Chapter 6: Passing | NY DMV | undated | https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-6-passing | Y | Y | Free |
+| US-NY-DM8 | NY Driver's Manual, Chapter 8: Defensive Driving | NY DMV | undated | https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-8-defensive-driving | Y | Y | Free |
 | US-NY-MC | NY Motorcycle Manual: Licenses, Ownership, Special Rules | NY DMV | undated | https://dmv.ny.gov/motorcycle-manual/motorcycle-manual-motorcycle-licenses-ownership-special-rules | Y | Y | Free |
-| US-FL-316081 | Florida Statutes §316.081: driving on the right side of the roadway | FL Legislature | 2026 | http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.081.html | Y | Y | Free |
+| US-FL-316081 | Florida Statutes §316.081: driving on the right side of the roadway | FL Legislature | 2026 | https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.081.html | Y | Y | Free |
 | US-FL-316123 | Florida Statutes §316.123: vehicles entering a stop or yield intersection | FL Legislature | 2026 | …/0316/Sections/0316.123.html (same base URL) | Y | Y | Free |
 | US-FL-316126 | Florida Statutes §316.126: emergency vehicles and Move Over | FL Legislature | 2026 | …/0316/Sections/0316.126.html | Y | Y | Free |
 | US-FL-316172 | Florida Statutes §316.172: school buses | FL Legislature | 2026 | …/0316/Sections/0316.172.html | Y | Y | Free |

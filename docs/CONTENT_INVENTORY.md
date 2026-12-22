@@ -1,5 +1,215 @@
 # Content inventory — conceptId × region
 
+The first part lists the cards that are in the app now. The second part is the research from before the app was built (2026-12-21); where the two differ, the first part is right.
+
+## Cards in the app
+
+_Written by `npm run validate`. Do not edit this section by hand._
+
+`✔` card checked against a primary source · `?` card shown as "Being checked" · `—` no card. The reasons for missing cards are in [CONTENT_REPORT.md](CONTENT_REPORT.md).
+
+### Built: signs
+
+| conceptId | IN | US | AU | SG | EUR | MY |
+|---|---|---|---|---|---|---|
+| `accessible_parking_sign` | — | ✔ | ✔ | — | — | ✔ |
+| `all_way_plaque` | — | ✔ | — | — | — | — |
+| `animal_crossing_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `bus_lane_sign` | ? | ✔ | ✔ | ✔ | — | — |
+| `bus_stop_sign` | — | — | — | — | ✔ | — |
+| `chevron_board_sign` | — | — | — | — | — | ✔ |
+| `clearway_sign` | — | — | ✔ | — | — | — |
+| `closed_road_sign` | — | — | — | — | ✔ | — |
+| `compulsory_sound_horn_sign` | ? | — | — | — | — | — |
+| `cycle_and_foot_path_signs` | — | — | — | — | ✔ | — |
+| `cyclists_ahead_sign` | — | — | — | — | ✔ | — |
+| `danger_sign` | — | — | — | — | — | ✔ |
+| `end_of_limit_sign` | — | — | — | — | ✔ | — |
+| `end_priority_road_sign` | — | — | — | — | ✔ | — |
+| `friendly_streets_sign` | — | — | — | ✔ | — | — |
+| `fuel_services_sign` | ? | ✔ | — | — | ✔ | — |
+| `give_way_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `give_way_to_buses_sign` | — | — | — | ✔ | — | — |
+| `guide_sign_colours` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `height_weight_limit_sign` | — | — | — | — | ✔ | — |
+| `home_zone_sign` | — | — | — | — | ✔ | — |
+| `hook_turn_only_sign` | — | — | ✔ | — | — | — |
+| `horn_prohibited_sign` | ? | — | — | ✔ | ✔ | ✔ |
+| `hospital_sign` | ? | ✔ | — | — | ✔ | — |
+| `keep_left_right_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `keep_left_unless_passing_sign` | — | — | ✔ | — | — | ✔ |
+| `lane_ends_sign` | — | ✔ | — | — | — | — |
+| `mandatory_turn_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `minimum_speed_sign` | — | — | — | — | ✔ | — |
+| `motorcycle_lane_sign` | — | — | — | — | — | ✔ |
+| `motorway_sign` | — | — | — | — | ✔ | — |
+| `move_over_sign` | — | ✔ | — | — | — | — |
+| `no_entry_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `no_parking_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `no_passing_zone_pennant` | — | ✔ | — | — | — | — |
+| `no_standing_sign` | ? | ✔ | — | — | — | — |
+| `no_stopping_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `no_turn_on_red_sign` | — | ✔ | — | — | — | — |
+| `no_turn_sign` | — | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `no_u_turn_sign` | ? | ✔ | ✔ | — | ✔ | ✔ |
+| `one_way_sign` | ? | ✔ | ✔ | ✔ | ✔ | — |
+| `other_danger_sign` | — | — | — | — | ✔ | — |
+| `overtaking_prohibited_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `parking_sign` | — | — | — | — | ✔ | — |
+| `pedestrian_crossing_sign` | — | — | — | — | ✔ | — |
+| `pedestrian_crossing_warning_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `priority_next_junction_sign` | — | — | — | — | ✔ | — |
+| `priority_over_oncoming_sign` | — | — | — | — | ✔ | — |
+| `priority_road_sign` | — | — | — | — | ✔ | — |
+| `priority_to_oncoming_sign` | ? | — | — | — | ✔ | — |
+| `railway_advance_warning_sign` | ? | ✔ | ✔ | ? | ✔ | ✔ |
+| `railway_countdown_sign` | — | — | — | — | ✔ | — |
+| `railway_crossing_sign` | ? | ✔ | ✔ | — | ✔ | ✔ |
+| `red_light_camera_sign` | — | ✔ | ? | ✔ | — | — |
+| `right_priority_crossroads_sign` | — | — | — | — | ✔ | — |
+| `road_works_sign` | ? | ✔ | ✔ | ✔ | ✔ | ? |
+| `roundabout_ahead_sign` | — | ✔ | ✔ | — | ✔ | ✔ |
+| `roundabout_sign` | — | — | — | — | ✔ | — |
+| `school_children_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `school_zone_sign` | — | ✔ | ✔ | ✔ | — | ✔ |
+| `shared_zone_sign` | — | — | ✔ | — | — | — |
+| `sharp_curve_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `silver_zone_sign` | — | — | — | ✔ | — | — |
+| `slippery_road_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `slow_down_sign` | — | — | — | — | — | ✔ |
+| `snow_chains_sign` | — | — | — | — | ✔ | — |
+| `speed_camera_sign` | — | ✔ | ? | ? | — | ✔ |
+| `speed_hump_sign` | — | ✔ | ✔ | — | ✔ | ✔ |
+| `speed_limit_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `speed_zone_sign` | — | — | — | — | ✔ | — |
+| `stop_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `town_name_sign` | — | — | — | — | ✔ | — |
+| `traffic_lights_ahead_sign` | — | — | — | — | ✔ | — |
+| `tram_crossing_sign` | — | — | — | — | ✔ | — |
+| `transit_lane_sign` | — | ✔ | ✔ | — | — | — |
+| `turn_left_on_red_sign` | — | — | ✔ | — | — | ✔ |
+| `two_way_traffic_sign` | — | — | — | — | ✔ | — |
+| `u_turn_permitted_sign` | — | — | ✔ | ✔ | — | — |
+| `warning_triangle_yellow` | — | — | — | — | ✔ | — |
+| `who_may_not_enter_sign` | — | — | — | — | ✔ | — |
+| `wrong_way_sign` | — | ✔ | — | — | — | — |
+
+### Built: lines
+
+| conceptId | IN | US | AU | SG | EUR | MY |
+|---|---|---|---|---|---|---|
+| `bar_marking_rumble` | ✔ | — | — | — | — | ✔ |
+| `blue_parking_lines` | — | — | — | — | ✔ | — |
+| `broken_line` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `bus_priority_box` | — | — | — | ✔ | — | — |
+| `clearway_line` | — | — | ✔ | — | — | — |
+| `coloured_curbs` | ✔ | ✔ | — | — | — | ✔ |
+| `crossing_zigzag_white` | — | — | ✔ | ✔ | — | — |
+| `do_not_block_box` | — | ✔ | — | — | — | — |
+| `double_solid_centre_line` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `double_solid_white_line` | — | ✔ | — | — | — | — |
+| `edge_line` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `give_way_line` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `kerb_hazard_marking` | ✔ | — | — | — | — | ✔ |
+| `kerbside_line_no_stopping` | — | — | — | — | ✔ | — |
+| `kerbside_parking_line_double` | ✔ | — | — | ✔ | — | — |
+| `kerbside_parking_line_single` | ✔ | — | ✔ | ✔ | — | ✔ |
+| `kerbside_zigzag_no_parking` | ✔ | — | — | ✔ | ✔ | — |
+| `kerbside_zigzag_no_stopping` | — | — | — | ✔ | — | — |
+| `ladder_hatch_centre` | ✔ | — | — | — | — | — |
+| `lane_line` | — | ✔ | — | — | — | — |
+| `line_colour_meaning` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `obstruction_stripes` | ✔ | — | — | — | — | — |
+| `solid_broken_combination` | ✔ | ✔ | ✔ | — | ✔ | ✔ |
+| `solid_line` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `stop_line` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `temporary_yellow_lines` | — | — | — | — | ✔ | — |
+| `two_way_left_turn_lane` | — | ✔ | — | — | — | — |
+| `vulnerable_section_zigzag` | ✔ | — | — | — | — | — |
+| `warning_line` | ✔ | — | — | — | ✔ | — |
+| `yellow_box_junction` | ✔ | — | — | ✔ | — | ✔ |
+
+### Built: symbols
+
+| conceptId | IN | US | AU | SG | EUR | MY |
+|---|---|---|---|---|---|---|
+| `accessible_parking_bay` | ✔ | ✔ | ✔ | ? | ✔ | ✔ |
+| `bicycle_lane_symbol` | ✔ | ✔ | ✔ | ? | ✔ | ✔ |
+| `bicycle_waiting_box` | — | ✔ | ✔ | — | — | — |
+| `bus_lane_full_day` | — | — | — | ✔ | — | — |
+| `bus_lane_marking` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `bus_only_lane` | — | — | — | ✔ | — | — |
+| `childrens_crossing` | — | — | ✔ | — | — | — |
+| `cyclist_crossing` | — | — | — | — | ✔ | — |
+| `dragons_teeth` | — | — | ✔ | — | — | — |
+| `erp_charge_zone` | — | — | — | ✔ | — | — |
+| `give_way_triangle_marking` | ✔ | — | — | — | — | ✔ |
+| `hatched_keep_clear_area` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `hov_diamond` | — | ✔ | — | — | — | — |
+| `lane_arrow_combined` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `lane_arrow_straight` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `lane_arrow_turn` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `merge_arrow` | ✔ | ✔ | — | ✔ | ✔ | — |
+| `motorcycle_lane_marking` | — | — | — | — | — | ✔ |
+| `motorcycle_waiting_box` | — | — | — | — | — | ✔ |
+| `painted_speed_limit_roundel` | ✔ | — | — | — | — | ✔ |
+| `painted_word_caution` | — | — | — | — | — | ✔ |
+| `painted_word_keep_clear` | ✔ | — | ✔ | — | — | ✔ |
+| `painted_word_only` | — | ✔ | — | — | — | — |
+| `painted_word_school` | ✔ | ✔ | — | — | — | — |
+| `painted_word_slow` | ✔ | — | — | ? | — | ✔ |
+| `painted_word_stop` | ✔ | — | — | — | ✔ | — |
+| `railway_approach_marking` | — | ✔ | — | — | — | ✔ |
+| `school_zone_surface` | — | — | — | ✔ | — | — |
+| `shared_lane_marking` | — | ✔ | — | — | — | — |
+| `speed_hump_marking` | ✔ | ✔ | — | ✔ | — | ✔ |
+| `traffic_calming_markings` | — | — | — | ✔ | — | — |
+| `tsr_auto_rickshaw_bay` | ✔ | — | — | — | — | — |
+| `yellow_crossing` | — | — | — | — | ✔ | ✔ |
+| `zebra_crossing` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+
+### Built: rules
+
+| conceptId | IN | US | AU | SG | EUR | MY |
+|---|---|---|---|---|---|---|
+| `all_way_stop_rule` | — | ✔ | — | — | — | — |
+| `bicycle_helmets` | — | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `dont_block_junction` | ✔ | — | — | — | ✔ | — |
+| `emergency_corridor` | — | — | — | — | ✔ | — |
+| `emergency_lane_rule` | — | — | — | — | — | ✔ |
+| `emergency_vehicle_response` | ✔ | ✔ | ✔ | ✔ | ✔ | ? |
+| `flashing_amber_signal` | ✔ | — | — | ✔ | ✔ | — |
+| `flashing_green_arrow` | ✔ | — | — | — | — | — |
+| `flashing_red_signal` | ✔ | ✔ | — | — | — | — |
+| `flashing_yellow_arrow` | — | ✔ | ✔ | — | — | — |
+| `green_b_bus_signal` | — | — | — | ✔ | — | — |
+| `hook_turn` | — | — | ✔ | — | — | — |
+| `horn_use` | ✔ | — | — | — | — | — |
+| `left_turn_yield` | — | ✔ | — | — | ✔ | — |
+| `level_crossing_rule` | ✔ | ✔ | ✔ | — | ✔ | — |
+| `motorcycle_filtering` | ✔ | — | — | — | — | — |
+| `motorcycle_helmets` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `overtaking_side` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `pedestrian_crossing_priority` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `pedestrian_look_first` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `priority_to_right` | ✔ | — | ✔ | ✔ | ✔ | ? |
+| `rag_arrows` | — | ✔ | ✔ | ✔ | ✔ | — |
+| `red_and_yellow_together` | — | — | — | — | ✔ | — |
+| `roundabout_direction` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `roundabout_entry_give_way` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `school_bus_stop_rule` | — | ✔ | ✔ | — | ✔ | — |
+| `school_zones` | ✔ | ✔ | ✔ | — | — | ✔ |
+| `seatbelts` | ✔ | ✔ | ✔ | ? | ✔ | ? |
+| `stopped_emergency_vehicle` | — | ✔ | ✔ | — | — | — |
+| `traffic_light_basics` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `traffic_side` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `turn_on_red` | ✔ | ✔ | ✔ | ? | ✔ | ✔ |
+| `u_turn_rule` | — | — | — | ✔ | — | — |
+| `uncontrolled_intersection_give_way` | ✔ | ✔ | ✔ | ✔ | — | ✔ |
+| `uphill_priority` | ✔ | — | — | — | — | — |
+
+## Phase 0 research
+
 Phase 0 output. Generated from per-region research notes (2026-12-21), then reviewed by hand.
 
 **Cell key:** `✔` verified primary source found and opened · `✔*` exists, but the design/detail comes only from a superseded edition (India: IRC:67-2012, because IRC:67-2022 is paywalled; Europe: the 2006 consolidated Convention text, replaced in full on 12 Nov 2026) — re-check before `verified` · `?` exists or probably exists, unverified · `—` not used in this region (see evidence notes). Source keys link to [SOURCES.md](SOURCES.md).
