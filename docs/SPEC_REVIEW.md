@@ -83,7 +83,7 @@ Contradictions are also logged in [CONTENT_REPORT.md](CONTENT_REPORT.md).
 | Malaysia guide signs green on toll expressways, blue elsewhere | **Contradicted (wording)** | ATJ 2B §1C.3.2: green on "**roads managed by Lembaga Lebuhraya Malaysia**"; elsewhere generally white on blue (§1C.3.1). Spot-checked. |
 | Road-works signs orange: US | **Confirmed\*** | Orange = temporary traffic control (1D.05). |
 | Road-works signs orange: Malaysia | **Confirmed** (ATJ 2A shape chart) | Details in ATJ 2C, not opened. |
-| Road-works signs orange: Australia | **Unverified** | Qld MUTCD uses fluorescent orange target boards/borders; no free text says roadwork signs are orange. Don't draw them orange without AS 1742.3. |
+| Road-works signs orange: Australia | **Partly confirmed (Phase 2)**, see C41 in CONTENT_REPORT.md | Qld MUTCD uses fluorescent orange target boards/borders; no free text says roadwork signs are orange. Don't draw them orange without AS 1742.3. |
 | Road-works signs orange: Singapore | **Confirmed** (orange diamonds) | Not in the spec; add. |
 | "Never show a general rule such as 'triangles warn you' outside regions where it holds" | **Supported** | The Singapore and US findings above show headings must be scoped even within a region ("Most warning signs are…"). |
 

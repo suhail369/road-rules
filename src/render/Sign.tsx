@@ -44,7 +44,7 @@ function Face({ face }: { face: SignFace }) {
       const inner = (side * (inradius - t.borderRatio.triangle * side - 2)) / inradius;
       plate = (<><polygon points={polygon(triangle(side - 8, cy, down))} fill={border} stroke={border} strokeWidth="8" strokeLinejoin="round" />
         <polygon points={polygon(triangle(inner, cy, down))} fill={fill} /></>);
-      art = { x: 29.5, y: 40, k: 41 / 60 };
+      art = down ? { x: 34, y: 18, k: 32 / 60 } : { x: 29.5, y: 40, k: 41 / 60 };
       legendY = 29.5;
       legendSize = 12.5;
       break;
@@ -112,7 +112,7 @@ function Face({ face }: { face: SignFace }) {
   const sign = (
     <g>
       {plate}
-      {Pic && face.pictogram && <g fontFamily={t.fonts.sign} transform={`translate(${art.x} ${art.y}) scale(${art.k})`}>{Pic({ colour: c(face.pictogram.colour), red, white: c("signWhite") })}</g>}
+      {Pic && face.pictogram && <g fontFamily={t.fonts.sign} transform={`translate(${art.x} ${art.y}) scale(${art.k})`}>{Pic({ colour: c(face.pictogram.colour), red, white: c("signWhite"), c })}</g>}
       {face.legend && wide ? wide : face.legend && (
         <text lang={face.legend.lang} fontFamily={t.fonts.sign} fontWeight="700" textAnchor="middle" fill={c(face.legend.colour)} fontSize={legendSize}>
           {fitted.length ? stack(lines, fitted, legendX, legendY) : lines.map((l, i) => <tspan key={i} x={legendX} y={legendY + (i - (lines.length - 1) / 2) * gap + legendSize * 0.33}>{l}</tspan>)}

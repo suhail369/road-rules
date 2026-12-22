@@ -173,7 +173,7 @@ export function Marking({ spec }: { spec: MarkingSpec }) {
     case "ladder":
       return road(<>
         <g stroke={white} strokeWidth="7">{Array.from({ length: 8 }, (_, i) => <path key={i} d={`M104 ${20 + i * 26}L136 ${-4 + i * 26}`} />)}</g>
-        <path d="M103 0V180M137 0V180" stroke={white} strokeWidth="4" />
+        <path d={spec.double ? "M103 0V180M96 0V180M137 0V180M144 0V180" : "M103 0V180M137 0V180"} stroke={white} strokeWidth={spec.double ? 3 : 4} />
         <Vehicle kind="car" x={62} y={124} focus k={1.2} /><Vehicle kind="car" x={178} y={62} rotate={180} k={1.2} />
       </>);
     case "stop_line":
@@ -193,7 +193,7 @@ export function Marking({ spec }: { spec: MarkingSpec }) {
     case "bicycle_lane":
       return road(<>
         <rect x="22" width="72" height="180" fill={c(spec.surface ?? "markGreen")} /><path d="M94 0V180" stroke={c(spec.line ?? "markWhite")} strokeWidth={spec.line ? 6 : 4} />
-        <BikeSymbol x={57} y={90} k={1.05} stroke={white} /><Vehicle kind="car" x={158} y={96} k={1.35} />
+        <BikeSymbol x={57} y={spec.word ? 62 : 90} k={1.05} stroke={white} />{spec.word && <g transform="translate(57 128) scale(1 1.7)"><text lang="en" textAnchor="middle" fontFamily={t.fonts.road} fontWeight="700" fontSize="24" textLength="58" lengthAdjust="spacingAndGlyphs" fill={white}>{spec.word}</text></g>}<Vehicle kind="car" x={158} y={96} k={1.35} />
       </>);
     case "bus_lane":
       return road(<>
@@ -218,6 +218,36 @@ export function Marking({ spec }: { spec: MarkingSpec }) {
         <rect x="24" y="38" width="94" height="58" fill={c("markRed")} /><path d="M24 38H118M24 96H118" stroke={white} strokeWidth="6" />
         <g transform="translate(71 67) scale(.82) translate(-30 -28)"><Motorbike colour={yellow} /></g>
         <Vehicle kind="car" x={71} y={134} k={1.35} focus />
+      </>);
+    case "zigzag_approach":
+      return road(<>
+        <rect y="12" width="22" height="44" fill={c("footpath")} /><rect x="218" y="12" width="22" height="44" fill={c("footpath")} />
+        {Array.from({ length: 9 }, (_, i) => <rect key={i} x={27 + i * 22} y="12" width="11" height="44" fill={white} />)}
+        <path d="M120 68V180" stroke={white} strokeWidth="3.6" />
+        <path d={"M71 178" + Array.from({ length: 9 }, (_, i) => `L${i % 2 ? 64 : 78} ${170 - i * 8}`).join("")} fill="none" stroke={white} strokeWidth="3.8" />
+        <Vehicle kind="car" x={71} y={84} k={1.15} focus /><Vehicle kind="pedestrian" x={150} y={34} rotate={-90} k={1.4} />
+      </>);
+    case "flag_crossing":
+      return road(<>
+        <rect y="24" width="22" height="62" fill={c("footpath")} /><rect x="218" y="24" width="22" height="62" fill={c("footpath")} />
+        <path d="M22 30H218M22 80H218" stroke={white} strokeWidth="4" /><path d="M26 98H118" stroke={white} strokeWidth="8" /><path d="M122 12H214" stroke={white} strokeWidth="8" /><path d="M120 98V180" stroke={white} strokeWidth="3.6" />
+        <Vehicle kind="pedestrian" x={96} y={55} rotate={90} k={1.4} /><Vehicle kind="pedestrian" x={124} y={55} rotate={90} k={1.2} /><Vehicle kind="car" x={71} y={140} k={1.2} focus />
+        <path d="M156 84V150" stroke={INK} strokeWidth="3.4" /><path d="M158 86H212V126H158Z" fill={c(spec.flag)} stroke={INK} strokeWidth="1" />
+        {spec.words.map((w, i) => <text key={w} lang={spec.lang} x="185" y={103 + i * 16} textAnchor="middle" fontFamily={t.fonts.sign} fontWeight="700" fontSize="12.5" textLength="46" lengthAdjust="spacingAndGlyphs" fill={black}>{w}</text>)}
+      </>);
+    case "dragons_teeth":
+      return road(<>
+        <path d="M120 0V180" stroke={white} strokeWidth="3.4" strokeDasharray="22 14" />
+        {[6, 26, 62, 82, 118, 138].map((y) => <path key={y} d={`M24 ${y + 16}H41L24 ${y}ZM116 ${y + 16}H99L116 ${y}Z`} fill={white} />)}
+        <rect x="45" y="48" width="50" height="58" fill={yellow} transform="translate(0 -10)" /><g transform="translate(70 80) scale(1 1.7)"><text textAnchor="middle" fontFamily={t.fonts.road} fontWeight="700" fontSize="27" textLength="34" lengthAdjust="spacingAndGlyphs" fill={black}>{spec.value}</text></g>
+        <Vehicle kind="car" x={70} y={146} k={1.1} focus /><Vehicle kind="car" x={170} y={60} rotate={180} k={1.1} />
+      </>);
+    case "bicycle_box":
+      return road(<>
+        {Array.from({ length: 9 }, (_, i) => <rect key={i} x={27 + i * 22} y="6" width="11" height="22" fill={white} />)}
+        <path d="M120 38V180M48 96V180" stroke={white} strokeWidth="3.6" />
+        <rect x="24" y="38" width="94" height="56" fill={c(spec.surface)} /><path d="M24 38H118M24 96H118" stroke={white} strokeWidth="6" />
+        <BikeSymbol x={71} y={67} k={1} stroke={white} /><Vehicle kind="car" x={85} y={136} k={1.25} focus />
       </>);
     case "accessible_bay":
       return road(<>

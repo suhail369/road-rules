@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 const TABS = ["signs", "lines", "symbols", "rules"];
 const showAll = (page: Page) => page.addStyleTag({ content: ".rise{opacity:1!important;transform:none!important;transition:none!important}" });
 
-for (const region of ["india", "singapore", "malaysia"]) for (const tab of TABS) for (const q of ["", "?mode=full", "?lang=hi", "?mode=full&lang=hi"]) {
+for (const region of ["india", "singapore", "malaysia", "australia"]) for (const tab of TABS) for (const q of ["", "?mode=full", "?lang=hi", "?mode=full&lang=hi"]) {
   test(`axe, network and width: ${region}/${tab}${q}`, async ({ page }) => {
     const outside: string[] = [], errors: string[] = [];
     page.on("request", (r) => { if (!r.url().startsWith("http://localhost:4173") && !r.url().startsWith("data:")) outside.push(r.url()); });

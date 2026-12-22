@@ -272,3 +272,16 @@ Status key:
 8. Concepts marked "— (inferred)" (priority road, all-way stop, yellow box, kerbside zig-zags, double yellow kerb lines, HOV diamond, motorcycle lanes) are absent from the Vic sign schedules and the NSW handbook. That is not a positive statement that they are unused. Treat them as low risk, but recheck against AS 1742.2.
 9. Painted words (STOP, SLOW, SCHOOL, GIVE WAY), merge arrows and speed hump markings likely exist under AS 1742.2, but no free primary text was found.
 10. The Vic sign schedules exist only as images in the PDF. To render signs accurately, someone needs to look at the PDF diagrams (Sch 2/3) directly. The Qld MUTCD Part 1 index also has sign images.
+
+---
+
+## (e) Phase 2 follow-up (2026-12-22)
+
+The pictures in the sources were looked at this time, not only the text.
+
+- **Sign pictures seen:** ARR Schedule 2 (pp. 303–318) and Schedule 3 (pp. 319–338); NSW handbook chapters on signs, crossings, school zones and road works. This settles item 14 above: STOP is a red octagon; GIVE WAY is a white triangle, point down, with a red border.
+- **Road works (question 3):** NSW handbook pp. 171–172 shows workers and traffic controllers on orange boards and ROADWORK AHEAD on a yellow board.
+- **Zigzag before crossings:** white, one line in the middle of the approach lane, NSW handbook pp. 116–117.
+- **No stopping and no parking signs:** the red bar runs from bottom left to top right. On the no-turn signs it runs from top left to bottom right.
+- **Bus, transit and truck lanes:** ARR r. 158(4) lets other drivers use them for up to 100 m, bicycle and tram lanes for up to 50 m.
+- **Still open:** questions 1, 2, 4, 5, 6 and 7, bus lane surface colour, and the design of camera signs.

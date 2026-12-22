@@ -58,7 +58,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
     case "side_road":
       base = (<><rect width="240" height="180" fill={c("verge")} /><path d="M0 34H240V122H0ZM78 122H132V180H78Z" fill={c("asphalt")} />
         <path d="M0 78H240" stroke={white} strokeWidth="2.6" strokeDasharray="11 6" /><path d="M105 136V180" stroke={white} strokeWidth="2" />
-        <path d={spec.giveWayRows === 1 ? "M80 128H104" : "M80 125H104M80 131H104"} stroke={white} strokeWidth="2.6" strokeDasharray="6 3" /></>);
+        {spec.giveWayRows !== 0 && <path d={spec.giveWayRows === 1 ? "M80 128H104" : "M80 125H104M80 131H104"} stroke={white} strokeWidth="2.6" strokeDasharray="6 3" />}</>);
       break;
     case "divider_gap":
       base = (<><rect width="240" height="180" fill={c("footpath")} /><rect x="36" width="168" height="180" fill={c("asphalt")} /><path d="M36 0V180M204 0V180" stroke={c("kerb")} strokeWidth="5" />
@@ -69,7 +69,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
       base = (<><rect width="240" height="180" fill={c("verge")} /><rect x="76" width="88" height="180" fill={c("asphalt")} /><path d="M120 0V40M120 124V180" stroke={white} strokeWidth="3" />
         {Array.from({ length: 16 }, (_, i) => <rect key={i} x={4 + i * 15.5} y="50" width="6" height="42" fill="#8a7d70" />)}
         <path d="M0 58H240M0 84H240" stroke="#2f2f33" strokeWidth="4" />
-        <path d="M66 108H122" stroke="#ffffff" strokeWidth="6" /><path d="M66 108H122" stroke={INK} strokeWidth="6" strokeDasharray="9 9" /><rect x="58" y="101" width="11" height="14" rx="2" fill={INK} /></>);
+        <path d="M66 108H122" stroke="#ffffff" strokeWidth="6" /><path d="M66 108H122" stroke={spec.boomColour ? c(spec.boomColour) : INK} strokeWidth="6" strokeDasharray="9 9" /><rect x="58" y="101" width="11" height="14" rx="2" fill={INK} /></>);
       break;
     case "hill":
       base = (<><rect width="240" height="180" fill={c("verge")} /><path d="M0 180V152L240 48V180Z" fill="#b9beb2" /><path d="M0 152 240 48" stroke={c("asphalt")} strokeWidth="9" />

@@ -14,26 +14,21 @@ None.
 
 None.
 
-### Topics only one region lacks (20)
+### Topics only one region lacks (15)
 
 Reasons are in the "what was left out" tables below.
 
+- australia: horn_prohibited_sign
+- australia: painted_word_slow
+- australia: speed_hump_marking
+- australia: yellow_box_junction
 - india: bicycle_helmets
 - india: no_turn_sign
 - india: school_zone_sign
 - india: speed_camera_sign
 - malaysia: bus_lane_sign
-- malaysia: flashing_amber_signal
-- malaysia: kerbside_parking_line_double
-- malaysia: kerbside_zigzag_no_parking
-- malaysia: merge_arrow
 - malaysia: one_way_sign
-- singapore: bar_marking_rumble
-- singapore: coloured_curbs
-- singapore: give_way_triangle_marking
-- singapore: kerb_hazard_marking
 - singapore: no_u_turn_sign
-- singapore: painted_speed_limit_roundel
 - singapore: painted_word_keep_clear
 - singapore: railway_crossing_sign
 - singapore: school_zones
@@ -47,6 +42,10 @@ Reasons are in the "what was left out" tables below.
 | india | lines | 19 | 0 | 19 |
 | india | symbols | 17 | 0 | 17 |
 | india | rules | 20 | 2 | 22 |
+| australia | signs | 33 | 2 | 35 |
+| australia | lines | 11 | 0 | 11 |
+| australia | symbols | 12 | 0 | 12 |
+| australia | rules | 21 | 0 | 21 |
 | singapore | signs | 26 | 2 | 28 |
 | singapore | lines | 14 | 0 | 14 |
 | singapore | symbols | 13 | 3 | 16 |
@@ -87,7 +86,7 @@ Rule: when a primary source contradicts the spec, the source wins. Details and e
 | C23 | AU | School zones 40 km/h (common assumption) | Limit is whatever the sign shows; SA "when children present" | AU-ARR r23 | `Local Rules Vary`. |
 | C24 | AU | U-turns at lights banned unless signed (national) | Victoria: allowed unless a No U-turn sign | AU-VIC-RR r40 | `Local Rules Vary`. |
 | C25 | AU | Double solid centre lines: never cross | NSW handbook allows crossing to enter/leave the road; model and Vic rules don't | AU-NSW-RUH vs AU-VIC-RR | `Local Rules Vary`; check NSW statute. |
-| C26 | AU | Road-works signs orange | Not confirmed from free sources | AU-QLD-MUTCD3 | Don't draw orange until AS 1742.3 checked. |
+| C26 | AU | Road-works signs orange | Not confirmed from free sources | AU-QLD-MUTCD3 | Settled in Phase 2: see C41. |
 | C27 | IN | Helmets required for rider and passenger (treated as `✔` in the Phase 0 inventory) | Reg 5(9) applies only "wherever provided by or under the law"; the 2019 Act's s.44 is not in the S.O. 3110(E) commencement list | IN-MVDR2017 5(9), IN-SO3110 | Card is `needs_review` until the start date is confirmed. |
 | C28 | IN | One yellow kerb line = no parking at certain hours | IRC:35 §13.2.2 says certain hours; reg 22(2)(j) bans parking at a continuous yellow line and mentions no hours | IN-IRC35, IN-MVDR2017 | Card states both, and says not to park if no times are shown. |
 | C29 | SG | Double zigzag: no stopping at any time | True, but a driver held up by traffic is excepted | SG-SSO-R33 Schedule Part III | Shown as an exception in Full Rule Mode. |
@@ -102,6 +101,11 @@ Rule: when a primary source contradicts the spec, the source wins. Details and e
 | C38 | MY | One kind of zebra crossing | White: drivers must stop. Yellow (with lights): whoever arrives first goes first | MY-MKN-JPJ; MY-ATJ2D §3.3.2.3 | Two cards, plus a rule card comparing them. |
 | C39 | MY | Give way line is a double row (Singapore) | One row, 200 mm wide | MY-ATJ2D §3.3.2.2 | Drawn as one row, also in the junction picture. |
 | C40 | MY | Do not enter the yellow box unless the exit is clear | The manual only bans "parking or waiting" | MY-ATJ2D §3.3.3.8 | Card bans waiting and parking, and advises checking for room first. |
+| C41 | AU | Road works signs orange, or yellow (C26) | Both. The NSW handbook shows workers and controllers on orange boards, and ROADWORK AHEAD on yellow | AU-NSW-RUH pp. 171–172 | Both drawn, with a note that other states may differ. |
+| C42 | AU | Hook turns: Victoria, mainly central Melbourne (spec) | The rules only say "where signed". The place was found in secondary sources only | AU-ARR r. 34; AU-VIC-RR r. 34 | Card says "where the sign is shown" and names no city. |
+| C43 | AU | Crossing warnings are plain yellow | The NSW handbook shows crossing and children signs in yellow-green | AU-NSW-RUH pp. 116, 168 | Drawn yellow-green, as their own group. |
+| C44 | AU | Pedestrians look right first | A national education guide says right, left, right. A search snippet says South Australia teaches left first; the page could not be opened | AU-RSERGA | Card teaches right first. South Australia is still open. |
+| C45 | AU | Emergency vehicles: one rule | Moving ones: national rule. Stopped ones: 40 km/h in Victoria; in NSW it depends on the speed limit | AU-ARR rr. 78–79; AU-VIC-RR r. 79A; AU-NSW-RUH p. 179 | Two cards; the second is marked `Local Rules Vary`. |
 
 ## Coverage at end of Phase 0
 
@@ -140,12 +144,25 @@ Page numbers for the Basic Theory handbook are the printed ones; the PDF's own c
 
 Page numbers for the three manuals are the printed ones. The Act was read as at 1 February 2013.
 
+## Australia: what was left out, and why
+
+| Item | Reason |
+|---|---|
+| Hospital, fuel and brown tourist signs, and a full guide sign colour list | No official picture was seen. The guide card shows only the freeway and visitor information signs that were |
+| Horn prohibited sign, yellow box junction | None found. Horn use is limited by a rule, not a sign; KEEP CLEAR does the job of the box |
+| Painted STOP, SLOW and SCHOOL, speed hump marking, merge arrow | Probably in AS 1742.2, which has to be bought. Not found in free sources |
+| Pictures for the red-light camera and speed camera signs | NSW confirms the signs, the design was not seen, so the cards show the neutral outline |
+| Tram lanes and tram stops, truck lanes, "give way to buses" sign | In the rules, but not among the topics asked for. Can be added if wanted |
+
+Page numbers for the model rules and the NSW handbook are the printed ones; the handbook PDF's own count is two higher. The model rules were read as at 9 June 2023.
+
 ## Other topics only one region lacks
 
-Compared with the Phase 0 inventory after Malaysia was added. The sources were not searched again.
+Compared with the Phase 0 inventory after Australia was added. The sources were not searched again.
 
 | Region | Topics | Reason |
 |---|---|---|
+| Australia | horn prohibited, painted SLOW, speed hump marking, yellow box | Not found; see the Australia table |
 | India | bicycle helmets, no turning, school zone sign, speed camera sign | No rule or design found in Phase 0. School speed is covered by the school rule card |
 | Singapore | school zones rule | Covered by the school zone sign card |
 | Singapore | yellow bars, coloured and hazard kerbs, give way triangle, painted speed number and KEEP CLEAR, solid beside broken line, no U-turn, railway crossing sign | Not found, or not used there; see the Singapore table |

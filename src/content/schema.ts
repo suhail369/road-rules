@@ -18,7 +18,7 @@ export const LocalText = z.strictObject({ en: z.string().min(1), hi: z.string().
 
 /** Names of colours in a region's token file. Specs can only use these names, never raw colours. */
 export const COLOUR_TOKENS = [
-  "signRed", "signBlue", "signDeepBlue", "signGreen", "signBrown", "signYellow", "signOrange", "signWhite", "signBlack",
+  "signRed", "signBlue", "signDeepBlue", "signGreen", "signBrown", "signYellow", "signLime", "signOrange", "signWhite", "signBlack",
   "asphalt", "markWhite", "markYellow", "markBlue", "markGreen", "markRed", "kerb", "verge", "footpath",
 ] as const;
 export const ColourToken = z.enum(COLOUR_TOKENS);
@@ -39,6 +39,7 @@ export const PICTOGRAMS = [
   "car_skid", "horse", "steam_train", "u_turn_arch", "bus_side", "bus_exit", "sun", "exclamation",
   "walker_ms", "bend_left_ms", "bend_right_ms", "cow_ms", "deer_ms", "slow_board_ms", "children_lines", "elephant", "tram", "hump", "roundabout_ring", "motorcycle_side", "chevron_right",
   "rail_crossbuck_ms", "school_board_ms", "camera_board_ms", "oku_parking_ms",
+  "no_left_au", "no_right_au", "no_u_turn_au", "curve_right_au", "turn_right_au", "crossing_legs_au", "crossing_ahead_au", "children_au", "skid_au", "hump_au", "kangaroo_au", "stock_au", "rail_lights_au", "rail_ahead_au", "no_entry_au", "limit_board_au", "no_stopping_au", "no_parking_au", "clearway_au", "one_way_au", "u_turn_ok_au", "roadwork_ahead_au", "left_only_au", "ahead_only_au", "keep_left_au", "keep_right_au", "hook_turn_au", "bus_lane_au", "bus_only_au", "transit_t2_au", "transit_t3_au", "shared_zone_au", "school_zone_au", "school_board_au", "crossbuck_au", "road_worker_au", "accessible_au", "info_i_au",
 ] as const;
 
 export const SignFace = z.strictObject({
@@ -121,16 +122,24 @@ export const MarkingSpec = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("merge_pair") }),
   z.strictObject({ type: z.literal("bars") }),
   z.strictObject({ type: z.literal("hatch") }),
-  z.strictObject({ type: z.literal("ladder") }),
+  z.strictObject({ type: z.literal("ladder"), /** Two lines on each side instead of one. */ double: z.boolean().default(false) }),
   z.strictObject({ type: z.literal("stop_line") }),
   z.strictObject({ type: z.literal("give_way_line"), triangle: z.boolean().default(true), rows: z.union([z.literal(1), z.literal(2)]).default(2), /** Triangle with a thick filled top, as in Malaysia. */ solidTop: z.boolean().default(false) }),
-  z.strictObject({ type: z.literal("bicycle_lane"), surface: ColourToken.default("markGreen"), line: ColourToken.default("markWhite") }),
+  z.strictObject({ type: z.literal("bicycle_lane"), surface: ColourToken.default("markGreen"), line: ColourToken.default("markWhite"), /** Word painted with the bicycle. */ word: z.string().optional() }),
   z.strictObject({ type: z.literal("bus_lane"), word: z.array(z.string()), lang: z.string(), colour: ColourToken.default("markWhite"), vehicle: VehicleKind.default("bus") }),
   z.strictObject({ type: z.literal("roundel"), value: z.string(), ring: ColourToken.default("markWhite") }),
   z.strictObject({ type: z.literal("parking_bay"), word: z.string(), lang: z.string(), surface: ColourToken, vehicle: VehicleKind.optional() }),
   z.strictObject({ type: z.literal("object_stripes") }),
   z.strictObject({ type: z.literal("motorcycle_box") }),
   z.strictObject({ type: z.literal("accessible_bay") }),
+  /** Zebra crossing with one zigzag line in the lane before it, as in New South Wales. */
+  z.strictObject({ type: z.literal("zigzag_approach") }),
+  /** Stop line, posts and flags of a school crossing. */
+  z.strictObject({ type: z.literal("flag_crossing"), flag: ColourToken, words: z.array(z.string()).length(2), lang: z.string() }),
+  /** Pairs of triangles along both edges, and a painted speed number. */
+  z.strictObject({ type: z.literal("dragons_teeth"), value: z.string() }),
+  /** Waiting area for bicycles between two stop lines at traffic lights. */
+  z.strictObject({ type: z.literal("bicycle_box"), surface: ColourToken }),
   z.strictObject({ type: z.literal("rail_approach"), word: z.string(), lang: z.string() }),
 ]);
 
@@ -144,14 +153,16 @@ export const SceneSpec = z.strictObject({
   })).optional(),
   gear: z.enum(["seatbelt", "helmet", "horn", "bicycle_helmet", "look_both_ways", "look_right_first", "school_zone"]).optional(),
   actors: z.array(z.strictObject({
-    kind: VehicleKind, x: z.number(), y: z.number(), rotate: z.number().default(0), focus: z.boolean().default(false),
+    kind: VehicleKind, x: z.number(), y: z.number(), rotate: z.number().default(0), /** Bus with its rear warning lights on. */ flashing: z.boolean().optional(), focus: z.boolean().default(false),
   })).default([]),
   paths: z.array(z.strictObject({ points: z.array(Point).min(2).max(4), allowed: z.boolean(), step: z.number().int().optional() })).default([]),
   crossing: z.boolean().default(false),
   /** Stripe colour of the crossing; white unless the region says otherwise. */
   crossingColour: ColourToken.optional(),
   /** Rows of blocks in the give way line of the "side_road" layout. */
-  giveWayRows: z.union([z.literal(1), z.literal(2)]).default(2),
+  giveWayRows: z.union([z.literal(0), z.literal(1), z.literal(2)]).default(2),
+  /** Stripe colour of the gate at a level crossing; black unless the region says otherwise. */
+  boomColour: ColourToken.optional(),
   animated: z.boolean().default(false),
 });
 

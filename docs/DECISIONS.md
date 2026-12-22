@@ -53,6 +53,16 @@ Choices made while building it (open to change):
 - **Topics only one region lacks** are now a list in the content report, not warnings: nearly all are real differences. The list is meant to be read by a person after each region.
 - Archived copies of the road works department manuals are linked, because the original host no longer answers.
 
+### D7. Australia is the third Phase 2 region
+Go-ahead given 2026-12-22. Work stops for review after it.
+
+Choices made while building it (open to change):
+- **The national model rules are the base.** Each state passes its own version, so cards add a "Local rules vary" note where Victoria, NSW, Queensland or South Australia was seen to differ. The other states and territories were not read.
+- **NSW-only cards say so**: clearway line, white zigzag, dragon's teeth, school bus lights and camera signs.
+- **Region-only cards** the sources clearly support: clearway sign and line, hook turn sign, shared zone sign, school crossing with flags, bicycle box, dragon's teeth, passing a stopped emergency vehicle.
+- **Where hook turns are used is not stated**: "mostly central Melbourne" was found only in secondary sources.
+- Designs are drawn after the pictures in the model rules and the NSW handbook, because the national standard, AS 1742, has to be bought.
+
 ### Defaults applied in Phase 1
 The recommended defaults were offered and not objected to, so they are in use:
 - "Look first" for India teaches "look both ways", marked as being checked.
