@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 const TABS = ["signs", "lines", "symbols", "rules"];
 const showAll = (page: Page) => page.addStyleTag({ content: ".rise{opacity:1!important;transform:none!important;transition:none!important}" });
 
-for (const region of ["india", "singapore"]) for (const tab of TABS) for (const q of ["", "?mode=full", "?lang=hi", "?mode=full&lang=hi"]) {
+for (const region of ["india", "singapore", "malaysia"]) for (const tab of TABS) for (const q of ["", "?mode=full", "?lang=hi", "?mode=full&lang=hi"]) {
   test(`axe, network and width: ${region}/${tab}${q}`, async ({ page }) => {
     const outside: string[] = [], errors: string[] = [];
     page.on("request", (r) => { if (!r.url().startsWith("http://localhost:4173") && !r.url().startsWith("data:")) outside.push(r.url()); });
@@ -93,6 +93,16 @@ test("on a phone the current topic is visible in the pill bar", async ({ page })
   await page.goto("/india/rules?lang=hi");
   await expect(page.locator(".card").first()).toBeVisible();
   // Scroll the page only. Scrolling the link itself would move the bar and hide a failure.
+  await page.evaluate(() => scrollTo(0, 600));
+  await expect(page.locator(".tabs [aria-current]")).toBeInViewport({ ratio: 1 });
+});
+
+test("the current topic stays in view when the web font arrives late", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.route("**/*.woff2", async (route) => { await new Promise((r) => setTimeout(r, 700)); await route.continue(); });
+  await page.goto("/india/rules?lang=hi");
+  await page.locator(".card").first().waitFor();
+  await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => scrollTo(0, 600));
   await expect(page.locator(".tabs [aria-current]")).toBeInViewport({ ratio: 1 });
 });

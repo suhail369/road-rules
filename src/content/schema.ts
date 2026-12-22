@@ -37,13 +37,15 @@ export const PICTOGRAMS = [
   "block_ahead", "block_left", "block_right", "block_keep_left", "block_split", "block_turn_left", "block_turn_right",
   "no_turn_left", "no_turn_right", "two_cars", "bend_left", "bend_right", "walker_lines", "children_pair", "elders",
   "car_skid", "horse", "steam_train", "u_turn_arch", "bus_side", "bus_exit", "sun", "exclamation",
+  "walker_ms", "bend_left_ms", "bend_right_ms", "cow_ms", "deer_ms", "slow_board_ms", "children_lines", "elephant", "tram", "hump", "roundabout_ring", "motorcycle_side", "chevron_right",
+  "rail_crossbuck_ms", "school_board_ms", "camera_board_ms", "oku_parking_ms",
 ] as const;
 
 export const SignFace = z.strictObject({
   shape: SignShape,
   fill: ColourToken,
   border: ColourToken,
-  /** Thin contrasting line outside the border, as on a STOP sign. */
+  /** Contrasting edge outside the border, as on a STOP sign or a yellow diamond. */
   outline: ColourToken.optional(),
   /** Words on the sign face, exactly as the real sign shows them. Not translated. */
   legend: z.strictObject({ lines: z.array(z.string()).min(1).max(5), lang: z.string(), colour: ColourToken, /** Coloured panel behind the words. */ panel: ColourToken.optional() }).optional(),
@@ -58,7 +60,7 @@ export const SignFace = z.strictObject({
   /** Coloured square behind the sign, as on Singapore zone signs. */
   backing: ColourToken.optional(),
   /** Word plate fixed under the sign. */
-  plate: z.strictObject({ lines: z.array(z.string()).min(1).max(3), lang: z.string(), fill: ColourToken, colour: ColourToken }).optional(),
+  plate: z.strictObject({ lines: z.array(z.string()).min(1).max(3), lang: z.string(), fill: ColourToken, colour: ColourToken, /** Line just inside the edge. */ border: ColourToken.optional() }).optional(),
   /** Speed limit disc fixed under the sign. */
   limit: z.string().optional(),
   /** Red count-down stripes on the post plate at railway crossings. */
@@ -97,7 +99,7 @@ export const RoadSegmentSpec = z.strictObject({
   lines: z.array(LineSpec),
   leftEdge: z.enum(["verge", "footpath", "median"]).default("verge"),
   rightEdge: z.enum(["verge", "footpath", "median"]).default("verge"),
-  kerbPaint: z.enum(["plain", "yellow", "black_white"]).default("plain"),
+  kerbPaint: z.enum(["plain", "yellow", "black_white", "black_yellow"]).default("plain"),
   vehicles: z.array(Mover).default([]),
   moves: z.array(MovePath).default([]),
   /** Small direction arrows showing which way each lane flows. */
@@ -108,8 +110,8 @@ export const RoadSegmentSpec = z.strictObject({
 export const MarkingSpec = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("arrows"), lanes: z.array(z.array(z.enum(["left", "straight", "right"])).min(1)).min(1).max(3) }),
   z.strictObject({ type: z.literal("deflection"), towards: z.enum(["left", "right"]) }),
-  z.strictObject({ type: z.literal("words"), lines: z.array(z.string()).min(1).max(2), lang: z.string(), surface: ColourToken.optional(), ruled: z.boolean().default(false), stopLines: z.boolean().default(false) }),
-  z.strictObject({ type: z.literal("zebra"), beacons: z.boolean().default(false), zigzag: z.boolean().default(false) }),
+  z.strictObject({ type: z.literal("words"), lines: z.array(z.string()).min(1).max(2), lang: z.string(), surface: ColourToken.optional(), colour: ColourToken.default("markWhite"), ruled: z.boolean().default(false), stopLines: z.boolean().default(false) }),
+  z.strictObject({ type: z.literal("zebra"), beacons: z.boolean().default(false), zigzag: z.boolean().default(false), stripe: ColourToken.default("markWhite") }),
   z.strictObject({ type: z.literal("box"), fill: z.enum(["hatch", "cross"]).default("hatch") }),
   z.strictObject({ type: z.literal("hump"), style: z.enum(["checks", "yellow_black"]).default("checks") }),
   z.strictObject({ type: z.literal("bus_box"), word: z.string(), lang: z.string() }),
@@ -121,12 +123,15 @@ export const MarkingSpec = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("hatch") }),
   z.strictObject({ type: z.literal("ladder") }),
   z.strictObject({ type: z.literal("stop_line") }),
-  z.strictObject({ type: z.literal("give_way_line"), triangle: z.boolean().default(true) }),
+  z.strictObject({ type: z.literal("give_way_line"), triangle: z.boolean().default(true), rows: z.union([z.literal(1), z.literal(2)]).default(2), /** Triangle with a thick filled top, as in Malaysia. */ solidTop: z.boolean().default(false) }),
   z.strictObject({ type: z.literal("bicycle_lane"), surface: ColourToken.default("markGreen"), line: ColourToken.default("markWhite") }),
-  z.strictObject({ type: z.literal("bus_lane"), word: z.array(z.string()), lang: z.string() }),
-  z.strictObject({ type: z.literal("roundel"), value: z.string() }),
+  z.strictObject({ type: z.literal("bus_lane"), word: z.array(z.string()), lang: z.string(), colour: ColourToken.default("markWhite"), vehicle: VehicleKind.default("bus") }),
+  z.strictObject({ type: z.literal("roundel"), value: z.string(), ring: ColourToken.default("markWhite") }),
   z.strictObject({ type: z.literal("parking_bay"), word: z.string(), lang: z.string(), surface: ColourToken, vehicle: VehicleKind.optional() }),
   z.strictObject({ type: z.literal("object_stripes") }),
+  z.strictObject({ type: z.literal("motorcycle_box") }),
+  z.strictObject({ type: z.literal("accessible_bay") }),
+  z.strictObject({ type: z.literal("rail_approach"), word: z.string(), lang: z.string() }),
 ]);
 
 const Point = z.strictObject({ x: z.number(), y: z.number() });
@@ -143,6 +148,10 @@ export const SceneSpec = z.strictObject({
   })).default([]),
   paths: z.array(z.strictObject({ points: z.array(Point).min(2).max(4), allowed: z.boolean(), step: z.number().int().optional() })).default([]),
   crossing: z.boolean().default(false),
+  /** Stripe colour of the crossing; white unless the region says otherwise. */
+  crossingColour: ColourToken.optional(),
+  /** Rows of blocks in the give way line of the "side_road" layout. */
+  giveWayRows: z.union([z.literal(1), z.literal(2)]).default(2),
   animated: z.boolean().default(false),
 });
 

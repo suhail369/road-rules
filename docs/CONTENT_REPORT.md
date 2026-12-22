@@ -14,6 +14,31 @@ None.
 
 None.
 
+### Topics only one region lacks (20)
+
+Reasons are in the "what was left out" tables below.
+
+- india: bicycle_helmets
+- india: no_turn_sign
+- india: school_zone_sign
+- india: speed_camera_sign
+- malaysia: bus_lane_sign
+- malaysia: flashing_amber_signal
+- malaysia: kerbside_parking_line_double
+- malaysia: kerbside_zigzag_no_parking
+- malaysia: merge_arrow
+- malaysia: one_way_sign
+- singapore: bar_marking_rumble
+- singapore: coloured_curbs
+- singapore: give_way_triangle_marking
+- singapore: kerb_hazard_marking
+- singapore: no_u_turn_sign
+- singapore: painted_speed_limit_roundel
+- singapore: painted_word_keep_clear
+- singapore: railway_crossing_sign
+- singapore: school_zones
+- singapore: solid_broken_combination
+
 ### Review status
 
 | Region | Tab | Verified | Being checked | Hindi not yet reviewed |
@@ -26,6 +51,10 @@ None.
 | singapore | lines | 14 | 0 | 14 |
 | singapore | symbols | 13 | 3 | 16 |
 | singapore | rules | 16 | 2 | 18 |
+| malaysia | signs | 31 | 1 | 32 |
+| malaysia | lines | 13 | 0 | 13 |
+| malaysia | symbols | 18 | 0 | 18 |
+| malaysia | rules | 13 | 3 | 16 |
 
 ## Source conflicts (spec vs primary source, or primary vs primary)
 
@@ -68,6 +97,11 @@ Rule: when a primary source contradicts the spec, the source wins. Details and e
 | C33 | SG | Yellow box has a hatch of many lines | The handbook shows one X from corner to corner | SG-TP-BTT §53(k) | Drawn as a single X. |
 | C34 | SG | No overtaking sign as arrows (India) | Two cars side by side | SG-TP-BTT p. 13 | Own drawing. |
 | C35 | SG | Bus lanes are part-day or full-day | A third type, the bus-only lane (red line, all times), was added on 20 April 2026. The handbook, dated 2 January 2026, does not have it | SG-SSO-R33 r.7(11AA), r.8(1B) | Added as its own card. |
+| C36 | MY | At junctions with no signs, give way to the right | ATJ 2B's text is garbled at this point ("which is on his left"), and the Road Traffic Rules 1959 could not be opened | MY-ATJ2B §2.2 | Card tells drivers to slow down and look both ways, names no side, and shows "Being checked". |
+| C37 | MY | Look-first and roundabout direction unverified (Phase 0) | Right, left, right again; clockwise arrows | MY-MOE-SPI3 p. 38; MY-ATJ2A WD 31; MY-ATJ2D Fig. 3.13 | Both now confirmed and shown. |
+| C38 | MY | One kind of zebra crossing | White: drivers must stop. Yellow (with lights): whoever arrives first goes first | MY-MKN-JPJ; MY-ATJ2D §3.3.2.3 | Two cards, plus a rule card comparing them. |
+| C39 | MY | Give way line is a double row (Singapore) | One row, 200 mm wide | MY-ATJ2D §3.3.2.2 | Drawn as one row, also in the junction picture. |
+| C40 | MY | Do not enter the yellow box unless the exit is clear | The manual only bans "parking or waiting" | MY-ATJ2D §3.3.3.8 | Card bans waiting and parking, and advises checking for room first. |
 
 ## Coverage at end of Phase 0
 
@@ -94,3 +128,24 @@ US `✔` cells for signs and markings rest on the Texas MUTCD as a proxy for the
 | Pictures for the speed camera sign and the disabled drivers' parking lot | The words are confirmed, the design was not seen, so the cards show the neutral outline |
 
 Page numbers for the Basic Theory handbook are the printed ones; the PDF's own count is one higher.
+
+## Malaysia: what was left out, and why
+
+| Item | Reason |
+|---|---|
+| One-way, bus lane, hospital, fuel and red light camera signs | Not found in the manuals that could be opened. Hospital and fuel are probably in ATJ 2E, which could not |
+| Double yellow lines, yellow zigzag lines, merge arrow, painted STOP and SCHOOL | Not found in ATJ 2D |
+| Flashing amber | The Traffic Signals Rules 1959 could not be opened |
+| Picture for the road works sign | The colour (orange) is confirmed; the pictures are in ATJ 2C, which could not be opened |
+
+Page numbers for the three manuals are the printed ones. The Act was read as at 1 February 2013.
+
+## Other topics only one region lacks
+
+Compared with the Phase 0 inventory after Malaysia was added. The sources were not searched again.
+
+| Region | Topics | Reason |
+|---|---|---|
+| India | bicycle helmets, no turning, school zone sign, speed camera sign | No rule or design found in Phase 0. School speed is covered by the school rule card |
+| Singapore | school zones rule | Covered by the school zone sign card |
+| Singapore | yellow bars, coloured and hazard kerbs, give way triangle, painted speed number and KEEP CLEAR, solid beside broken line, no U-turn, railway crossing sign | Not found, or not used there; see the Singapore table |

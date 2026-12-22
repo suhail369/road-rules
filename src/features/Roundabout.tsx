@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { RegionConfig } from "../content/schema";
 import { ui } from "../i18n/ui";
 import { RoundaboutBase } from "../render/Scene";
@@ -33,7 +33,8 @@ export function Roundabout({ config, alt }: { config: RegionConfig; alt: string 
     return () => cancelAnimationFrame(frame);
   }, [playing]);
 
-  useEffect(() => {
+  // Before paint, so the car never shows at its starting guess and then jumps.
+  useLayoutEffect(() => {
     const p = path.current;
     if (!p) return;
     const len = p.getTotalLength(), l = at * len;

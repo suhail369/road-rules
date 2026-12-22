@@ -44,8 +44,14 @@ export function RegionPage() {
   // On narrow screens the pill bar scrolls sideways; keep the current topic in view.
   const topics = useRef<HTMLUListElement>(null);
   useEffect(() => {
-    const ul = topics.current, a = ul?.querySelector<HTMLElement>("[aria-current]");
-    if (ul && a) ul.scrollLeft += a.getBoundingClientRect().left - ul.getBoundingClientRect().left - (ul.clientWidth - a.offsetWidth) / 2;
+    const centre = () => {
+      const ul = topics.current, a = ul?.querySelector<HTMLElement>("[aria-current]");
+      if (ul && a) ul.scrollLeft += a.getBoundingClientRect().left - ul.getBoundingClientRect().left - (ul.clientWidth - a.offsetWidth) / 2;
+    };
+    centre();
+    // Words change width when the web font arrives, which can push the topic out of view again.
+    document.fonts.addEventListener("loadingdone", centre);
+    return () => document.fonts.removeEventListener("loadingdone", centre);
   }, [tab, lang, Boolean(data)]);
 
   if (!entry) return <Navigate to={`/india/signs${search}`} replace />;

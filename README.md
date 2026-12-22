@@ -1,6 +1,6 @@
 # World Road Rules
 
-A picture-led guide to road signs, street lines, painted symbols and core traffic rules, in English and Hindi. India and Singapore are built; four more regions follow.
+A picture-led guide to road signs, street lines, painted symbols and core traffic rules, in English and Hindi. India, Singapore and Malaysia are built; three more regions follow.
 
 A learning guide, not legal advice.
 
@@ -16,7 +16,7 @@ Needs Node 20.19 or newer (`.nvmrc` says 22).
 | `npm run validate` | Check all content and rewrite the results section of `docs/CONTENT_REPORT.md` |
 | `npm test` | Unit tests |
 | `npm run test:e2e` | Build, then browser and accessibility tests |
-| `npx playwright test -c playwright.shots.ts` | Review screenshots of the last build, in `screenshots/`. Put `REGION=singapore` in front for another region (default is India) |
+| `npx playwright test -c playwright.shots.ts` | Review screenshots of the last build, in `screenshots/`. Put `REGION=singapore,malaysia` in front for other regions (default is India) |
 
 `dist/` is a static site. The host must serve `index.html` for unknown paths such as `/india/lines`.
 

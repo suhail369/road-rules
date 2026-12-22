@@ -41,13 +41,13 @@ export function RoundaboutBase() {
 export function Scene({ spec }: { spec: SceneSpec }) {
   const { c } = useTokens();
   const white = c("markWhite");
-  const zebra = (x: number, y: number, w: number) => Array.from({ length: Math.floor(w / 9) }, (_, i) => <rect key={i} x={x + i * 9} y={y} width="4.6" height="16" fill={white} />);
+  const zebra = (x: number, y: number, w: number) => Array.from({ length: Math.floor(w / 9) }, (_, i) => <rect key={i} x={x + i * 9} y={y} width="4.6" height="16" fill={c(spec.crossingColour ?? "markWhite")} />);
   let base: ReactNode = null;
   switch (spec.layout) {
     case "straight":
       base = (<><rect width="240" height="180" fill={c("footpath")} /><rect x="50" width="140" height="180" fill={c("asphalt")} />
         <path d="M50 0V180M190 0V180" stroke={c("kerb")} strokeWidth="5" />
-        {spec.crossing ? <><path d="M120 0V56M120 116V180" stroke={white} strokeWidth="3" /><g>{Array.from({ length: 8 }, (_, i) => <rect key={i} x={56 + i * 16.6} y="68" width="8.3" height="34" fill={white} />)}</g><path d="M54 116H118M122 56H186" stroke={white} strokeWidth="4.4" /></>
+        {spec.crossing ? <><path d="M120 0V56M120 116V180" stroke={white} strokeWidth="3" /><g>{Array.from({ length: 8 }, (_, i) => <rect key={i} x={56 + i * 16.6} y="68" width="8.3" height="34" fill={c(spec.crossingColour ?? "markWhite")} />)}</g><path d="M54 116H118M122 56H186" stroke={white} strokeWidth="4.4" /></>
           : <path d="M120 0V180" stroke={white} strokeWidth="3" strokeDasharray="22 11" />}</>);
       break;
     case "crossroads":
@@ -58,7 +58,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
     case "side_road":
       base = (<><rect width="240" height="180" fill={c("verge")} /><path d="M0 34H240V122H0ZM78 122H132V180H78Z" fill={c("asphalt")} />
         <path d="M0 78H240" stroke={white} strokeWidth="2.6" strokeDasharray="11 6" /><path d="M105 136V180" stroke={white} strokeWidth="2" />
-        <path d="M80 125H104M80 131H104" stroke={white} strokeWidth="2.6" strokeDasharray="6 3" /></>);
+        <path d={spec.giveWayRows === 1 ? "M80 128H104" : "M80 125H104M80 131H104"} stroke={white} strokeWidth="2.6" strokeDasharray="6 3" /></>);
       break;
     case "divider_gap":
       base = (<><rect width="240" height="180" fill={c("footpath")} /><rect x="36" width="168" height="180" fill={c("asphalt")} /><path d="M36 0V180M204 0V180" stroke={c("kerb")} strokeWidth="5" />

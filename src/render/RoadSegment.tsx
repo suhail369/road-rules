@@ -24,8 +24,8 @@ export function RoadSegment({ spec }: { spec: RoadSegmentSpec }) {
       <g key={side}>
         <rect x={x} width={X0} height={H} fill={c(kind === "footpath" ? "footpath" : "verge")} />
         {kind === "footpath" && <path d={Array.from({ length: 6 }, (_, i) => `M${x} ${15 + i * 30}h${X0}`).join("")} stroke="#000" strokeOpacity=".08" />}
-        {kind !== "verge" && <rect x={kx} width="7" height={H} fill={paint === "yellow" ? c("markYellow") : paint === "black_white" ? c("signWhite") : c("kerb")} />}
-        {kind !== "verge" && paint === "black_white" && Array.from({ length: 8 }, (_, i) => <rect key={i} x={kx} y={i * 24} width="7" height="12" fill={c("signBlack")} />)}
+        {kind !== "verge" && <rect x={kx} width="7" height={H} fill={paint === "yellow" || paint === "black_yellow" ? c("markYellow") : paint === "black_white" ? c("signWhite") : c("kerb")} />}
+        {kind !== "verge" && (paint === "black_white" || paint === "black_yellow") && Array.from({ length: 8 }, (_, i) => <rect key={i} x={kx} y={i * 24} width="7" height="12" fill={c("signBlack")} />)}
         {kind !== "verge" && <path d={`M${kx} 0v${H}M${kx + 7} 0v${H}`} stroke="#000" strokeOpacity=".25" strokeWidth=".8" />}
       </g>
     );

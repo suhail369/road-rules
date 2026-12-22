@@ -1,5 +1,5 @@
 import type { SignFace, SignSpec } from "../content/schema";
-import { pictograms } from "./pictograms";
+import { fullBoard, pictograms } from "./pictograms";
 import { polygon, useTokens } from "./shared";
 
 const octagon = (r: number): [number, number][] =>
@@ -55,7 +55,10 @@ function Face({ face }: { face: SignFace }) {
       legendSize = 44;
       break;
     case "diamond":
-      plate = <path d="M50 2 98 50 50 98 2 50Z" fill={fill} stroke={border} strokeWidth="2.4" strokeLinejoin="round" />;
+      plate = face.outline ? (<><path d="M50 4 96 50 50 96 4 50Z" fill={c(face.outline)} stroke={c(face.outline)} strokeWidth="7" strokeLinejoin="round" />
+        <path d="M50 5.5 94.5 50 50 94.5 5.5 50Z" fill={fill} stroke={border} strokeWidth="3" strokeLinejoin="round" /></>)
+        : <path d="M50 2 98 50 50 98 2 50Z" fill={fill} stroke={border} strokeWidth="2.4" strokeLinejoin="round" />;
+      if (face.outline) art = { x: 25, y: 25, k: 50 / 60 };
       legendSize = 17;
       break;
     case "none":
@@ -71,7 +74,7 @@ function Face({ face }: { face: SignFace }) {
           art = { x: face.layout === "row" && both ? box.x : 50 - side / 2, y: face.layout === "row" || !both ? 50 - side / 2 : box.y - 2, k: side / 60 };
           if (both) box = face.layout === "row" ? { ...box, x: box.x + side + 4, w: box.w - side - 4 } : { ...box, y: box.y + side - 2, h: box.h - side + 2 };
         }
-        fitted = fitLines(lines, box.w, box.h);
+        fitted = fitLines(lines, box.w, box.h, face.legend?.lang);
         legendX = box.x + box.w / 2;
         legendY = box.y + box.h / 2;
         plate = (<><rect x={x} y={y} width={w} height={h} rx="4.5" fill={c(face.outline ?? face.border)} /><rect x={x + 1} y={y + 1} width={w - 2} height={h - 2} rx="3.8" fill={border} />
@@ -90,14 +93,27 @@ function Face({ face }: { face: SignFace }) {
       }
   }
 
+  // Whole boards are drawn in the 100 x 100 box itself, not in the 60 x 60 symbol box.
+  if (face.pictogram && fullBoard.has(face.pictogram.name)) art = { x: 0, y: 0, k: 1 };
   const Pic = face.pictogram ? pictograms[face.pictogram.name] : null;
   const lines = face.legend?.lines ?? [];
   const gap = legendSize * 0.98;
+  // Long words on an eight-sided sign are narrowed, as the real condensed lettering is. The first line stays the biggest.
+  let wide = null;
+  if (face.shape === "octagon" && face.legend && Math.max(...lines.map((l) => ems(l))) * legendSize > 84) {
+    const sizes = lines.length > 1 ? lines.map((_, i) => (i ? 11 : 27)) : [32];
+    let y = 50 - sizes.reduce((a, b) => a + b, 0) / 2;
+    wide = <g fontFamily={t.fonts.sign} fontWeight="700" textAnchor="middle" fill={c(face.legend.colour)}>{lines.map((l, i) => {
+      const s = sizes[i]!, room = i === lines.length - 1 && i > 0 ? 60 : i ? 80 : 84;
+      y += s;
+      return <text key={i} lang={face.legend!.lang} fontSize={s} transform={`translate(50 ${y - s * 0.14}) scale(${Math.min(1, room / (ems(l, face.legend!.lang) * s)).toFixed(3)} 1)`}>{l}</text>;
+    })}</g>;
+  }
   const sign = (
     <g>
       {plate}
-      {Pic && face.pictogram && <g transform={`translate(${art.x} ${art.y}) scale(${art.k})`}>{Pic({ colour: c(face.pictogram.colour), red, white: c("signWhite") })}</g>}
-      {face.legend && (
+      {Pic && face.pictogram && <g fontFamily={t.fonts.sign} transform={`translate(${art.x} ${art.y}) scale(${art.k})`}>{Pic({ colour: c(face.pictogram.colour), red, white: c("signWhite") })}</g>}
+      {face.legend && wide ? wide : face.legend && (
         <text lang={face.legend.lang} fontFamily={t.fonts.sign} fontWeight="700" textAnchor="middle" fill={c(face.legend.colour)} fontSize={legendSize}>
           {fitted.length ? stack(lines, fitted, legendX, legendY) : lines.map((l, i) => <tspan key={i} x={legendX} y={legendY + (i - (lines.length - 1) / 2) * gap + legendSize * 0.33}>{l}</tspan>)}
         </text>
@@ -119,8 +135,9 @@ function Face({ face }: { face: SignFace }) {
       {face.backing ? (<><rect width="100" height="100" rx="6" fill={c("signBlack")} /><rect x="1.4" y="1.4" width="97.2" height="97.2" rx="5" fill={c(face.backing)} /><g transform="translate(6 3) scale(.88)">{sign}</g></>) : sign}
       {face.plate && (<>
         <rect y={plateY} width="100" height={PLATE} rx="6" fill={c(face.plate.fill)} />
+        {face.plate.border && <rect x="2.6" y={plateY + 2.6} width="94.8" height={PLATE - 5.2} rx="4.4" fill="none" stroke={c(face.plate.border)} strokeWidth="3" />}
         <text lang={face.plate.lang} fontFamily={t.fonts.sign} fontWeight="700" textAnchor="middle" fill={c(face.plate.colour)}>
-          {stack(face.plate.lines, fitLines(face.plate.lines, 90, PLATE - 8), 50, plateY + PLATE / 2)}
+          {stack(face.plate.lines, fitLines(face.plate.lines, face.plate.border ? 82 : 90, PLATE - (face.plate.border ? 14 : 8), face.plate.lang), 50, plateY + PLATE / 2)}
         </text></>)}
       {face.limit && (<>
         <rect x="24" y={limitY} width="52" height={LIMIT} rx="4" fill={c("signWhite")} stroke={c("signBlack")} strokeWidth=".8" />
@@ -130,10 +147,10 @@ function Face({ face }: { face: SignFace }) {
   );
 }
 /** Rough width of bold text in ems: capitals and digits are wider than small letters. */
-const ems = (l: string) => [...l].reduce((n, ch) => n + (/[A-Z0-9]/.test(ch) ? 0.7 : /[ .,:il-]/.test(ch) ? 0.34 : 0.57), 0);
+const ems = (l: string, lang?: string) => [...l].reduce((n, ch) => n + (lang === "ms" && /[MNOGWK]/.test(ch) ? 0.82 : /[A-Z0-9]/.test(ch) ? 0.7 : /[ .,:il-]/.test(ch) ? 0.34 : 0.57), 0);
 /** Each line gets the largest size that fits the width; on boards with three or more lines, long ones end up smaller, as on real signs. */
-const fitLines = (lines: string[], w: number, h: number) => {
-  const sizes = lines.map((l) => Math.min(24, w / ems(l)));
+const fitLines = (lines: string[], w: number, h: number, lang?: string) => {
+  const sizes = lines.map((l) => Math.min(24, w / ems(l, lang)));
   const cap = Math.min(...sizes) * (lines.length > 2 ? 1.7 : 1);
   const capped = sizes.map((x) => Math.min(x, cap));
   const k = Math.min(1, h / (capped.reduce((a, b) => a + b, 0) * 1.12));

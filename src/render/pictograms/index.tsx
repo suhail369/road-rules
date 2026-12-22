@@ -20,6 +20,20 @@ const Arrow = ({ d, head, colour, w = 7 }: { d: string; head: string; colour: st
   <g><path d={d} fill="none" stroke={colour} strokeWidth={w} /><path d={head} fill={colour} /></g>
 );
 
+/** Seated figure in a wheelchair, 60 x 60, facing right. Also used as a road marking. */
+export const WheelchairArt = ({ colour }: { colour: string }) => (
+  <g><circle cx="25" cy="6" r="5.4" fill={colour} /><path d="M25 14V34H42L48 51 55 48M25 22H40" fill="none" stroke={colour} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><path d="M20 26A16 16 0 1 0 41 45" fill="none" stroke={colour} strokeWidth="4.6" strokeLinecap="round" /></g>
+);
+/** Rider on a small motorbike, 60 x 60, facing left. Also used as a road marking. */
+export const Motorbike = ({ colour }: { colour: string }) => (
+  <g>
+    <g fill="none" stroke={colour} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="46" r="8.4" strokeWidth="3.6" /><circle cx="48" cy="46" r="8.4" strokeWidth="3.6" /><path d="M12 46 19 26M14 24 21 26" strokeWidth="3.6" /><path d="M32 17 21 25" strokeWidth="4" /><path d="M36 33 27 36 28 46" strokeWidth="5" />
+    </g>
+    <path d="M17 29 22 27 25 40H33L35 34H53C54 37 53 40 50 41L42 45H22Z" fill={colour} /><path d="M31 13C36 12 41 16 41 22L42 34H33Z" fill={colour} /><circle cx="33" cy="6.4" r="6" fill={colour} />
+  </g>
+);
+
 /** Barbed block arrow pointing up. Turned with rotate, never mirrored. */
 const Block = ({ colour, turn = 0, at = "" }: { colour: string; turn?: number; at?: string }) => (
   <g transform={at || undefined}><path transform={`rotate(${turn} 30 30)`} d="M30 3 50 24V37L36 22.5V57H24V22.5L10 37V24Z" fill={colour} /></g>
@@ -181,5 +195,73 @@ export const pictograms: Record<PictogramName, (p: P) => ReactNode> = {
     </g>
   ),
   exclamation: ({ colour }) => <g fill={colour}><path d="M22 6C22-2 38-2 38 6L33 40H27Z" /><circle cx="30" cy="51" r="6.5" /></g>,
+  walker_ms: ({ colour }) => (
+    <g><Walker colour={colour} x={30} y={-1} k={1.28} /><path d="M-1 39H18M43 39H61M15 54H46" stroke={colour} strokeWidth="1.9" strokeDasharray="5 2.6" /></g>
+  ),
+  bend_left_ms: ({ colour }) => <path fill={colour} d="M46 57V31C46 19 38 13 27 13H19L11 18.8 19 24.6H26C32 24.6 34.6 27 34.6 33V57L40.3 51Z" />,
+  bend_right_ms: ({ colour }) => <path fill={colour} d="M14 57V31C14 19 22 13 33 13H41L49 18.8 41 24.6H34C28 24.6 25.4 27 25.4 33V57L19.7 51Z" />,
+  cow_ms: ({ colour }) => <path fill={colour} d="M5 21C6 18 9 17 14 17H36C41 17 43 15 47 14L44 9 49 12H53L58 8 56 14 60 20 58 23 52 22 48 28C47 32 45 34 43 35L44 51H40L38 38 35 38 35 51H31L30 36C25 38 20 38 17 35L15 41 16 51H12L10 41 8 33 7 25 6 35 3 38 4 25Z" />,
+  deer_ms: ({ colour }) => (
+    <g><path fill={colour} d="M8 32C9 28 14 27 20 27H31C36 26 38 23 39 17L42 14 40 11 45 13 50 11 49 14 54 18 53 20 47 21 46 28C45 33 43 36 41 38L42 57H39L37 41 34 40 35 57H32L30 39C26 39 22 38 19 37L16 43 14 49 15 57H12L10 48 12 39C9 38 8 35 8 32Z" />
+      <S colour={colour} w={1.8}><path d="M43 13 39 6 35 4M40.5 8 42 2M48 13 51 6 56 4M50 8 48 2" /></S></g>
+  ),
+  slow_board_ms: ({ colour }) => (
+    <g textAnchor="middle" fontWeight="700" fill={colour}>
+      <path d="M5 57H95" stroke={colour} strokeWidth="2.4" /><text lang="ms" x="50" y="31" fontSize="13">KURANGKAN</text><text lang="ms" x="50" y="49" fontSize="13">LAJU</text><text lang="ms" x="50" y="79" fontSize="17">40 km/j</text>
+    </g>
+  ),
+  children_lines: ({ colour }) => (
+    <g><g transform="translate(4 -3) scale(.96)"><Walker colour={colour} x={18} y={3} k={1.24} /><Walker colour={colour} x={41} y={9} k={1.08} /><path d="M37 23H45L50 39H32Z" fill={colour} /></g>
+      <path d="M-3 39H7M54 39H63M13 54H47" stroke={colour} strokeWidth="1.8" strokeDasharray="5 2.6" /></g>
+  ),
+  elephant: ({ colour }) => (
+    <path fill={colour} d="M4 31C3 19 10 12 20 11 27 8 34 10 38 12 41 8 49 8 53 13 56 17 57 21 57 26 58 32 57 37 57 42 57 47 60 47 60 44L60 50C56 53 53 50 53 45L52 34C51 36 49 37 47 37L49 41 45 39C44 37 43 36 42 35L43 50H35L34 41C29 43 24 43 20 41L19 50H11L12 41C9 39 8 36 7 33L6 43 3 45Z" />
+  ),
+  tram: ({ colour, white }) => (
+    <g fill={colour} transform="translate(-1 2) scale(1.04)">
+      <path d="M2 42C3 33 8 26 14 24H57V42Z" /><path d="M7 33C9 30 12 28 15 27H18V33ZM22 28H29V34H22ZM32 28H39V34H32ZM42 28H48V40H42ZM50 28H55V34H50Z" fill={white} />
+      <path d="M20 17H50V19H20Z" /><path d="M30 24 36 18 42 24" fill="none" stroke={colour} strokeWidth="1.6" /><path d="M0 46H60V49H0Z" /><path d="M10 42H20V45H10ZM40 42H50V45H40Z" />
+    </g>
+  ),
+  hump: ({ colour }) => <path fill={colour} d="M2 38V34H8C16 22 44 22 52 34H58V38Z" />,
+  roundabout_ring: ({ colour }) => {
+    // Three bands running clockwise, each with a notched tail and a pointed front.
+    const p = (deg: number, r: number) => { const a = (deg * Math.PI) / 180; return `${(30 + r * Math.sin(a)).toFixed(2)} ${(30 - r * Math.cos(a)).toFixed(2)}`; };
+    return <g fill={colour}>{[-52, 68, 188].map((a) => <path key={a} d={`M${p(a, 28)}A28 28 0 0 1 ${p(a + 105, 28)}L${p(a + 118, 24)}L${p(a + 105, 20)}A20 20 0 0 0 ${p(a, 20)}L${p(a + 13, 24)}Z`} />)}</g>;
+  },
+  motorcycle_side: ({ colour }) => <Motorbike colour={colour} />,
+  chevron_right: ({ colour }) => <path fill={colour} d="M2 2H30L54 30 30 58H2L26 30Z" />,
+  rail_crossbuck_ms: ({ colour, red, white }) => {
+    const board = (a: number, edge: boolean) => <path key={`${a}-${edge}`} d="M2 50 6 41H94L98 50 94 59H6Z" transform={`rotate(${a} 50 50)`} fill={white} stroke={edge ? red : white} strokeWidth={edge ? 5 : 1} strokeLinejoin="round" />;
+    const inner = (a: number) => <path key={a} d="M6 50 8.4 44.4H91.6L94 50 91.6 55.6H8.4Z" transform={`rotate(${a} 50 50)`} fill={white} />;
+    const word = (s: string, a: number, x: number, w: number) => <text lang="ms" transform={`rotate(${a} 50 50)`} x={x} y="52.8" textLength={w} textAnchor="start" fontSize="7.8" fontWeight="700" fill={colour}>{s}</text>;
+    return <g>{[board(-26, true), board(26, true), inner(-26), inner(26)]}{word("LINTASAN", 26, 13, 74)}{word("KERETA", -26, 9.5, 31.5)}{word("API", -26, 66, 20)}</g>;
+  },
+  school_board_ms: ({ colour, red, white }) => (
+    <g textAnchor="middle" fontWeight="700" fill={colour}>
+      <path d="M29.5 19H70.5M29.5 76H70.5" stroke={colour} strokeWidth="2" /><path d="M29.6 77H70.4V95C70.4 96 69.6 96.4 69 96.4H31C30.4 96.4 29.6 96 29.6 95Z" fill={white} />
+      <text lang="ms" x="50" y="14.6" fontSize="7.6">SEKOLAH</text><text lang="ms" x="50" y="29" fontSize="6.4">HAD LAJU</text>
+      <circle cx="50" cy="48" r="14.4" fill={red} /><circle cx="50" cy="48" r="11" fill={white} /><text x="50" y="52.4" fontSize="12.4">30</text>
+      <text lang="ms" x="50" y="85" fontSize="4">6.30 pg - 7.30 pg</text><text lang="ms" x="50" y="92.4" fontSize="4">6.30 ptg - 7.30 ptg</text>
+    </g>
+  ),
+  camera_board_ms: ({ colour, red, white }) => (
+    <g textAnchor="middle" fontWeight="700" fill={colour}>
+      <rect x="27.6" y="15" width="44.8" height="23" rx="2.6" fill={white} stroke={colour} strokeWidth=".5" />
+      <path d="M38.6 17.6 47.6 26.6 38.6 35.6 29.6 26.6Z" fill={white} stroke={colour} strokeWidth="1" /><path d="M36.6 20.6H40.6V23.6H36.6Z" fill="none" stroke={colour} strokeWidth=".9" /><path d="M34 26H37V24.4H40.2V26H43.2V31H34Z" />
+      <circle cx="61" cy="26.5" r="8.6" fill={red} /><circle cx="61" cy="26.5" r="6.4" fill={white} /><text x="61" y="29.2" fontSize="7.4">50</text>
+      <text lang="ms" x="50" y="54" fontSize="9.4">ZON</text><text lang="ms" x="50" y="71" fontSize="9.4">OPERASI</text><text lang="ms" x="50" y="88" fontSize="9.4">KAMERA</text>
+    </g>
+  ),
+  oku_parking_ms: ({ colour }) => (
+    <g fill={colour}>
+      <path fillRule="evenodd" d="M40 9H52C58 9 61.5 12.4 61.5 18S58 27 52 27H47V37H40ZM47 14.4V21.6H51C53.4 21.6 54.6 20.4 54.6 18S53.4 14.4 51 14.4Z" />
+      <rect x="31" y="42" width="38" height="36" rx="2" fill="none" stroke={colour} strokeWidth="1.8" /><g transform="translate(35 45) scale(.5)"><WheelchairArt colour={colour} /></g>
+      <text lang="ms" x="50" y="90.4" textAnchor="middle" fontWeight="700" fontSize="7.6">PEMANDU OKU</text>
+    </g>
+  ),
   no_entry_bar: ({ colour }) => <path d="M-6 21h72v18H-6z" fill={colour} />,
 };
+
+/** Symbols that fill a whole board and are drawn in the 100 x 100 sign box. */
+export const fullBoard = new Set<PictogramName>(["slow_board_ms", "rail_crossbuck_ms", "school_board_ms", "camera_board_ms", "oku_parking_ms"]);

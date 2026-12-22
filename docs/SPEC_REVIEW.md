@@ -27,7 +27,7 @@ Contradictions are also logged in [CONTENT_REPORT.md](CONTENT_REPORT.md).
 | Australia | Left ✔ | km/h ✔ | Clockwise ✔ (derived) | Right ✔ (with caveat) | Vic Road Safety Road Rules r115 (drive left of central island). Look right: road-safety education source; a search snippet says SA teaches left first (page 403, unverified). |
 | Singapore | Left ✔ | km/h ✔ | Clockwise ✔ (derived) | Right ✔ | R20 r.3, r.11(3) give way to the right at roundabouts; Traffic Police kerb drill "Look Right… Look Left… Look Right Again". No source uses the word "clockwise". |
 | Europe | Right ✔ | km/h ✔ | Counter-clockwise ✔ | Left **unverified** | DE StVO §2, SE Trafikförordning. No national authority guidance found saying "look left first"; it is only implied by keep-right traffic. |
-| Malaysia | Left ✔ (indirect) | km/h ✔ | Clockwise **unverified** | Right **unverified** | Road Traffic Rules 1959 not found online. Keep-left inferred from JPJ offence list (overtaking on the left) and JKR manuals. |
+| Malaysia | Left ✔ (indirect) | km/h ✔ | Clockwise ✔ (Phase 2) | Right ✔ (Phase 2) | See C37 in CONTENT_REPORT.md. Road Traffic Rules 1959 not found online. Keep-left inferred from JPJ offence list (overtaking on the left) and JKR manuals. |
 
 **Suggested spec fix:** keep the table, but mark India / Europe / Malaysia "look first" and Malaysia roundabout direction as `needs_review` until a primary is found. For India, consider teaching "look both ways, and keep looking" with a `Local Rules Vary` note, since official sources disagree.
 

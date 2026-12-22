@@ -1,9 +1,9 @@
 import { test } from "@playwright/test";
 
-const region = process.env.REGION ?? "india";
-/** REGION=singapore picks the region. Files are named region-width-tab-language. */
-for (const [w, scale] of [[1280, 1], [375, 2]] as const) for (const tab of ["signs", "lines", "symbols", "rules"]) for (const q of ["", "?mode=full&lang=hi"]) {
-  test(`${w} ${tab} ${q}`, async ({ browser, baseURL }) => {
+const regions = (process.env.REGION ?? "india").split(",");
+/** REGION=singapore,malaysia picks the regions. Files are named region-width-tab-language. */
+for (const region of regions) for (const [w, scale] of [[1280, 1], [375, 2]] as const) for (const tab of ["signs", "lines", "symbols", "rules"]) for (const q of ["", "?mode=full&lang=hi"]) {
+  test(`${region} ${w} ${tab} ${q}`, async ({ browser, baseURL }) => {
     const page = await browser.newPage({ viewport: { width: w, height: 800 }, deviceScaleFactor: w === 375 ? 1 : scale, reducedMotion: "reduce" });
     await page.goto(`${baseURL}/${region}/${tab}${q}`);
     await page.locator(".card").first().waitFor();

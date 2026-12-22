@@ -44,6 +44,15 @@ Choices made while building it (open to change):
 - **Shared heading:** "speed breakers" became "road bumps" in English, since Singapore does not use the Indian term. The Hindi is unchanged.
 - Each region now lists only the colours it uses; the validator rejects a drawing that names any other.
 
+### D6. Malaysia is the second Phase 2 region
+Go-ahead given 2026-12-22. Work stops for review after it.
+
+Choices made while building it (open to change):
+- **Region-only cards** the sources clearly support: left turn on red sign, keep-left board, motorcycle lane and red waiting box, roundabout and hump signs, arrowhead boards, slow down board, AWAS board, disabled parking sign, yellow crossing, KERETAPI marking, AWAS and PERLAHAN on the road, emergency lane.
+- **White and yellow crossings are separate cards**, because who goes first differs.
+- **Topics only one region lacks** are now a list in the content report, not warnings: nearly all are real differences. The list is meant to be read by a person after each region.
+- Archived copies of the road works department manuals are linked, because the original host no longer answers.
+
 ### Defaults applied in Phase 1
 The recommended defaults were offered and not objected to, so they are in use:
 - "Look first" for India teaches "look both ways", marked as being checked.

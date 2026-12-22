@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import india from "../../src/content/regions/india";
+import malaysia from "../../src/content/regions/malaysia";
 import singapore from "../../src/content/regions/singapore";
 import type { ContentItem } from "../../src/content/schema";
 import { validateRegion } from "../../src/content/validate";
@@ -11,7 +12,7 @@ const base = items.find((i) => i.id === "india-lines-broken-line")!;
 const sign = items.find((i) => i.id === "india-signs-stop-sign")!;
 const check = (change: Partial<ContentItem>, from = base) => validateRegion(config, [{ ...from, ...change }]);
 
-describe.each([["India", india], ["Singapore", singapore]])("%s content", (_name, { config, items }) => {
+describe.each([["India", india], ["Singapore", singapore], ["Malaysia", malaysia]])("%s content", (_name, { config, items }) => {
   it("has no validation errors or warnings", () => {
     const r = validateRegion(config, items);
     expect(r.errors).toEqual([]);
@@ -27,6 +28,9 @@ describe("evidence", () => {
       const i = singapore.items.find((x) => x.id === `singapore-${slug}`)!;
       expect([i.visual.kind, i.reviewStatus]).toEqual(["pending", "needs_review"]);
     }
+  });
+  it("keeps Malaysian rules open where the 1959 rules were not read", () => {
+    for (const slug of ["priority-to-right", "emergency-vehicle-response", "seatbelts"]) expect(malaysia.items.find((x) => x.id === `malaysia-rules-${slug}`)!.reviewStatus).toBe("needs_review");
   });
   it("never marks a sign verified while its design rests on the replaced 2012 code", () => {
     expect(items.filter((i) => i.sources.some((s) => s.title.startsWith("IRC:67-2012")) && i.reviewStatus === "verified")).toEqual([]);

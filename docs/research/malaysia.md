@@ -195,3 +195,8 @@ Secondary sources used only as leads (not cited as evidence): Scribd uploads of 
 8. The WD 31 roundabout-ahead arrow direction needs a higher-resolution look. If the arrows clearly show clockwise flow, that would give a primary basis for roundabout_direction.
 9. Yellow box meaning: ATJ 2D says it prohibits "parking or waiting". Does any rule (RTR 1959) say "do not enter unless your exit is clear"? Simple-Mode wording must not overstate it.
 10. Zebra colours: signalised crossings use yellow/black and unsignalised use white/black. This is unusual and worth showing in the app.
+
+### Settled in Phase 2 (2026-12-22)
+- 6 and 8: "look right first" comes from the Ministry of Education circular (MY-MOE-SPI3); the WD 31 arrows run clockwise at high resolution.
+- 9: the card's wording keeps to "do not wait or park" and only advises checking for room.
+- 1 to 5 are still open.
