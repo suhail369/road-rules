@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { SceneSpec } from "../content/schema";
-import { FOCUS_BODY, INK, OVERLAY, Route, useTokens } from "./shared";
+import { CentreLine, FOCUS_BODY, INK, OVERLAY, Route, useTokens } from "./shared";
 import { Vehicle } from "./Vehicle";
 
 type Lamp = NonNullable<SceneSpec["signals"]>[number];
@@ -27,19 +27,18 @@ function SignalHead({ lamp, x, y, k = 1 }: { lamp: Lamp; x: number; y: number; k
 
 export function RoundaboutBase() {
   const { c } = useTokens();
-  const white = c("markWhite");
   return (
     <g>
       <rect width="240" height="180" fill={c("verge")} />
       <path d="M94 0H146V180H94ZM0 64H240V116H0Z" fill={c("asphalt")} /><circle cx="120" cy="90" r="66" fill={c("asphalt")} />
-      <path d="M120 0V22M120 158V180M0 90H52M188 90H240" stroke={white} strokeWidth="2.6" />
+      <CentreLine d="M120 0V22M120 158V180M0 90H52M188 90H240" w={2.6} />
       <circle cx="120" cy="90" r="24" fill={c("verge")} stroke={c("kerb")} strokeWidth="4" />
     </g>
   );
 }
 
 export function Scene({ spec }: { spec: SceneSpec }) {
-  const { c } = useTokens();
+  const { c, mx, centre, right } = useTokens();
   const white = c("markWhite");
   const zebra = (x: number, y: number, w: number) => Array.from({ length: Math.floor(w / 9) }, (_, i) => <rect key={i} x={x + i * 9} y={y} width="4.6" height="16" fill={c(spec.crossingColour ?? "markWhite")} />);
   let base: ReactNode = null;
@@ -47,17 +46,17 @@ export function Scene({ spec }: { spec: SceneSpec }) {
     case "straight":
       base = (<><rect width="240" height="180" fill={c("footpath")} /><rect x="50" width="140" height="180" fill={c("asphalt")} />
         <path d="M50 0V180M190 0V180" stroke={c("kerb")} strokeWidth="5" />
-        {spec.crossing ? <><path d="M120 0V56M120 116V180" stroke={white} strokeWidth="3" /><g>{Array.from({ length: 8 }, (_, i) => <rect key={i} x={56 + i * 16.6} y="68" width="8.3" height="34" fill={c(spec.crossingColour ?? "markWhite")} />)}</g><path d="M54 116H118M122 56H186" stroke={white} strokeWidth="4.4" /></>
-          : <path d="M120 0V180" stroke={white} strokeWidth="3" strokeDasharray="22 11" />}</>);
+        {spec.crossing ? <><CentreLine d="M120 0V56M120 116V180" w={3} /><g>{Array.from({ length: 8 }, (_, i) => <rect key={i} x={56 + i * 16.6} y="68" width="8.3" height="34" fill={c(spec.crossingColour ?? "markWhite")} />)}</g><path d={`M${mx(54, 64)} 116h64M${mx(122, 64)} 56h64`} stroke={white} strokeWidth="4.4" /></>
+          : <path d="M120 0V180" stroke={centre} strokeWidth="3" strokeDasharray="22 11" />}</>);
       break;
     case "crossroads":
       base = (<><rect width="240" height="180" fill={c("verge")} /><path d="M84 0H156V180H84ZM0 54H240V126H0Z" fill={c("asphalt")} />
-        <path d="M120 0V40M120 140V180M0 90H70M170 90H240" stroke={white} strokeWidth="2.6" strokeDasharray="11 6" />
-        {spec.crossing && <>{zebra(87, 132, 68)}<path d="M86 154H119" stroke={white} strokeWidth="4" /></>}</>);
+        <path d={`M120 0V40M120 ${right && spec.crossing ? 156 : 140}V180M0 90H70M170 90H240`} stroke={centre} strokeWidth="2.6" strokeDasharray="11 6" />
+        {spec.crossing && <>{zebra(87, 132, 68)}<path d={`M${mx(86, 33)} 154h33`} stroke={white} strokeWidth="4" /></>}</>);
       break;
     case "side_road":
       base = (<><rect width="240" height="180" fill={c("verge")} /><path d="M0 34H240V122H0ZM78 122H132V180H78Z" fill={c("asphalt")} />
-        <path d="M0 78H240" stroke={white} strokeWidth="2.6" strokeDasharray="11 6" /><path d="M105 136V180" stroke={white} strokeWidth="2" />
+        <path d="M0 78H240" stroke={centre} strokeWidth="2.6" strokeDasharray="11 6" /><CentreLine d="M105 136V180" w={2} />
         {spec.giveWayRows !== 0 && <path d={spec.giveWayRows === 1 ? "M80 128H104" : "M80 125H104M80 131H104"} stroke={white} strokeWidth="2.6" strokeDasharray="6 3" />}</>);
       break;
     case "divider_gap":
@@ -66,10 +65,10 @@ export function Scene({ spec }: { spec: SceneSpec }) {
       break;
     case "roundabout": base = <RoundaboutBase />; break;
     case "level_crossing":
-      base = (<><rect width="240" height="180" fill={c("verge")} /><rect x="76" width="88" height="180" fill={c("asphalt")} /><path d="M120 0V40M120 124V180" stroke={white} strokeWidth="3" />
+      base = (<><rect width="240" height="180" fill={c("verge")} /><rect x="76" width="88" height="180" fill={c("asphalt")} /><CentreLine d="M120 0V40M120 124V180" w={3} />
         {Array.from({ length: 16 }, (_, i) => <rect key={i} x={4 + i * 15.5} y="50" width="6" height="42" fill="#8a7d70" />)}
         <path d="M0 58H240M0 84H240" stroke="#2f2f33" strokeWidth="4" />
-        <path d="M66 108H122" stroke="#ffffff" strokeWidth="6" /><path d="M66 108H122" stroke={spec.boomColour ? c(spec.boomColour) : INK} strokeWidth="6" strokeDasharray="9 9" /><rect x="58" y="101" width="11" height="14" rx="2" fill={INK} /></>);
+        <path d={`M${mx(66, 56)} 108h56`} stroke="#ffffff" strokeWidth="6" /><path d={`M${mx(66, 56)} 108h56`} stroke={spec.boomColour ? c(spec.boomColour) : INK} strokeWidth="6" strokeDasharray="9 9" /><rect x={mx(58, 11)} y="101" width="11" height="14" rx="2" fill={INK} /></>);
       break;
     case "hill":
       base = (<><rect width="240" height="180" fill={c("verge")} /><path d="M0 180V152L240 48V180Z" fill="#b9beb2" /><path d="M0 152 240 48" stroke={c("asphalt")} strokeWidth="9" />
@@ -134,16 +133,19 @@ function Gear({ kind }: { kind: NonNullable<SceneSpec["gear"]> }) {
         <circle cx="124" cy="32" r="12" fill={skin} /><path d="M108 28C108 8 142 6 144 28Z" fill={FOCUS_BODY} stroke={INK} strokeWidth="2" /><path d="M116 28 122 44 132 28" fill="none" stroke={INK} strokeWidth="2" />
       </g>);
     case "look_right_first":
+    case "look_left_first": {
+      const f = kind === "look_left_first" ? -1 : 1;
       return (<g>
         <rect width="240" height="58" fill="#55585c" /><rect y="58" width="240" height="7" fill="#c9c9c4" />
         <circle cx="120" cy="88" r="17" fill={INK} /><path d="M98 180V132C98 118 108 111 120 111S142 118 142 132V180Z" fill={FOCUS_BODY} />
-        {([[186, 1, 1], [54, -1, 2], [186, 1, 3]] as const).map(([x, s, n], i) => (
-          <g key={n} transform={`translate(${x} ${i === 2 ? 146 : 96})`}>
+        {([1, 2, 3] as const).map((n) => [n === 2 ? -f : f, n] as const).map(([s, n], i) => (
+          <g key={n} transform={`translate(${120 + s * 66} ${i === 2 ? 146 : 96})`}>
             <path d={`M${s * -26} 0H${s * 28}M${s * 16} -11 ${s * 28} 0 ${s * 16} 11`} fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
             <circle cx={s * -20} r="11" fill="#fff" stroke={INK} strokeWidth="2" /><text x={s * -20} y="5" textAnchor="middle" fontSize="14" fontWeight="700" fill={INK}>{n}</text>
           </g>
         ))}
       </g>);
+    }
     case "look_both_ways":
       return (<g>
         <rect y="140" width="240" height="40" fill="#55585c" /><rect y="133" width="240" height="7" fill="#c9c9c4" />

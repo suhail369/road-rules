@@ -4,13 +4,13 @@ import { FOCUS_BODY, INK, OTHER_BODY } from "./shared";
 const GLASS = "#3b3f46";
 
 /** Top-down road user, centred on (0,0) and facing up. "focus" marks the one the card is about. */
-export function Vehicle({ kind, x, y, rotate = 0, focus = false, flashing = false, k = 1 }: { kind: VehicleKind; x: number; y: number; rotate?: number; focus?: boolean; flashing?: boolean; k?: number }) {
-  const body = focus ? FOCUS_BODY : OTHER_BODY;
+export function Vehicle({ kind, x, y, rotate = 0, focus = false, flashing = false, stopArm = false, k = 1 }: { kind: VehicleKind; x: number; y: number; rotate?: number; focus?: boolean; flashing?: boolean; stopArm?: boolean; k?: number }) {
+  const body = focus ? FOCUS_BODY : stopArm ? "#ffc21a" : OTHER_BODY;
   const st = { stroke: INK, strokeWidth: 1.2 };
   let art;
   switch (kind) {
     case "bus":
-      art = <g><rect x="-11" y="-29" width="22" height="58" rx="3.5" fill={body} {...st} /><rect x="-9" y="-27" width="18" height="6" rx="1.5" fill={GLASS} /><path d="M-6 -14H6M-6 0H6M-6 14H6" stroke={INK} strokeOpacity=".45" strokeWidth="4" strokeLinecap="round" />{flashing && <path d="M-9 33V39M9 33V39M-14 31-18 35M14 31 18 35" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />}</g>;
+      art = <g><rect x="-11" y="-29" width="22" height="58" rx="3.5" fill={body} {...st} /><rect x="-9" y="-27" width="18" height="6" rx="1.5" fill={GLASS} /><path d="M-6 -14H6M-6 0H6M-6 14H6" stroke={INK} strokeOpacity=".45" strokeWidth="4" strokeLinecap="round" />{flashing && <path d="M-9 33V39M9 33V39M-14 31-18 35M14 31 18 35" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />}{stopArm && <><path d="M-11 -12H-17" stroke={INK} strokeWidth="2.4" /><path d="M-27 -15.3-24.3 -18H-19.7L-17 -15.3V-10.7L-19.7 -8H-24.3L-27 -10.7Z" fill="#c1301c" stroke="#ffffff" strokeWidth="1.4" /><path d="M-9 -33-11 -37M9 -33 11 -37M-9 33-11 37M9 33 11 37" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" /></>}</g>;
       break;
     case "motorcycle":
       art = <g><rect x="-2" y="-14" width="4" height="28" rx="2" fill={INK} /><path d="M-7 -7H7" stroke={INK} strokeWidth="2.2" strokeLinecap="round" /><ellipse cx="0" cy="2" rx="6" ry="4.4" fill={body} {...st} /><circle cx="0" cy="0" r="3.6" fill={focus ? "#ffffff" : INK} stroke={INK} /></g>;

@@ -3,6 +3,7 @@ import australia from "../../src/content/regions/australia";
 import india from "../../src/content/regions/india";
 import malaysia from "../../src/content/regions/malaysia";
 import singapore from "../../src/content/regions/singapore";
+import us from "../../src/content/regions/us";
 import type { ContentItem } from "../../src/content/schema";
 import { validateRegion } from "../../src/content/validate";
 import { roundaboutPath } from "../../src/features/Roundabout";
@@ -13,7 +14,7 @@ const base = items.find((i) => i.id === "india-lines-broken-line")!;
 const sign = items.find((i) => i.id === "india-signs-stop-sign")!;
 const check = (change: Partial<ContentItem>, from = base) => validateRegion(config, [{ ...from, ...change }]);
 
-describe.each([["India", india], ["Singapore", singapore], ["Malaysia", malaysia], ["Australia", australia]])("%s content", (_name, { config, items }) => {
+describe.each([["India", india], ["Singapore", singapore], ["Malaysia", malaysia], ["Australia", australia], ["United States", us]])("%s content", (_name, { config, items }) => {
   it("has no validation errors or warnings", () => {
     const r = validateRegion(config, items);
     expect(r.errors).toEqual([]);

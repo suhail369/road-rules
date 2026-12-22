@@ -317,3 +317,12 @@ Status key:
 9. **Emergency-vehicle rule wording**: FL uses "closest edge of the curb". Decide the Simple Mode phrasing, e.g. "Pull over to the side, usually the right, and stop."
 10. **Bicycle-helmet "no federal law"** and local ordinances: find a federal (NHTSA/CPSC) statement if the app will say this.
 11. School signs are fluorescent yellow-green. The spec's design tokens for "US warning = yellow" need a second colour for school, pedestrian and bicycle signs.
+
+## (e) Phase 2 follow-up (2026-12-22)
+
+- **The main limitation above is mostly gone.** The full national manual, 11th Edition, December 2023, was opened from an archived copy, and the cited sections were read: https://web.archive.org/web/20261211141640/https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/mutcd11thedition.pdf. Section and figure numbers on the cards were checked in it.
+- **Revision 1 (December 2025) is still unread.** Archived copies of its parts returned only error pages.
+- **Correction:** the note that turning on a red arrow is allowed after stopping is Texas text. The national manual says stop and do not turn, unless a sign or another signal allows it (4A.03).
+- **Camera signs** are in the national manual (2B.69, Figure 2B-32).
+- **More Florida statutes read**: 316.075, .083, .0875, .121, .122, .130, .1515, .1575, .1895, .1945, .2065 and .211.
+- Still open: other states' rules; a federal statement on bicycle helmets; the Vehicle Code of California (blocked).

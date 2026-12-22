@@ -40,6 +40,7 @@ export const PICTOGRAMS = [
   "walker_ms", "bend_left_ms", "bend_right_ms", "cow_ms", "deer_ms", "slow_board_ms", "children_lines", "elephant", "tram", "hump", "roundabout_ring", "motorcycle_side", "chevron_right",
   "rail_crossbuck_ms", "school_board_ms", "camera_board_ms", "oku_parking_ms",
   "no_left_au", "no_right_au", "no_u_turn_au", "curve_right_au", "turn_right_au", "crossing_legs_au", "crossing_ahead_au", "children_au", "skid_au", "hump_au", "kangaroo_au", "stock_au", "rail_lights_au", "rail_ahead_au", "no_entry_au", "limit_board_au", "no_stopping_au", "no_parking_au", "clearway_au", "one_way_au", "u_turn_ok_au", "roadwork_ahead_au", "left_only_au", "ahead_only_au", "keep_left_au", "keep_right_au", "hook_turn_au", "bus_lane_au", "bus_only_au", "transit_t2_au", "transit_t3_au", "shared_zone_au", "school_zone_au", "school_board_au", "crossbuck_au", "road_worker_au", "accessible_au", "info_i_au",
+  "turn_left_us", "curve_left_us", "walker_us", "deer_us", "skid_us", "children_us", "worker_us", "ring_us", "lane_ends_us", "yield_us", "all_way_us", "speed_limit_us", "do_not_enter_us", "no_left_us", "no_right_us", "no_u_turn_us", "no_parking_us", "no_parking_time_us", "no_standing_us", "no_stopping_us", "one_way_arrow_us", "one_way_us", "left_only_us", "ahead_only_us", "keep_right_us", "bus_lane_us", "hov_us", "move_over_us", "signal_camera_us", "limit_camera_us", "school_limit_us", "no_passing_us", "speed_hump_us", "road_work_us", "rail_ahead_us", "crossbuck_us", "hospital_us", "gas_us", "wrong_way_us", "guide_us", "accessible_us",
 ] as const;
 
 export const SignFace = z.strictObject({
@@ -111,10 +112,25 @@ export const RoadSegmentSpec = z.strictObject({
 export const MarkingSpec = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("arrows"), lanes: z.array(z.array(z.enum(["left", "straight", "right"])).min(1)).min(1).max(3) }),
   z.strictObject({ type: z.literal("deflection"), towards: z.enum(["left", "right"]) }),
-  z.strictObject({ type: z.literal("words"), lines: z.array(z.string()).min(1).max(2), lang: z.string(), surface: ColourToken.optional(), colour: ColourToken.default("markWhite"), ruled: z.boolean().default(false), stopLines: z.boolean().default(false) }),
+  /** Slanted arrows in a lane that ends. */
+  z.strictObject({ type: z.literal("lane_reduction") }),
+  /** Lane between the two directions, used from both sides to turn left. */
+  z.strictObject({ type: z.literal("two_way_left") }),
+  /** Two parallel lines above, bars along the road below: the two families of crosswalk. */
+  z.strictObject({ type: z.literal("crosswalks") }),
+  /** Row of solid triangles across the lane, pointing at the driver. */
+  z.strictObject({ type: z.literal("yield_triangles") }),
+  z.strictObject({ type: z.literal("hov_lane") }),
+  z.strictObject({ type: z.literal("shared_lane") }),
+  /** Numbered stretches of painted curb, top to bottom. */
+  z.strictObject({ type: z.literal("curb_colours"), colours: z.array(ColourToken).min(2).max(6) }),
+  /** Split where a road divides; the V shapes point at oncoming drivers. */
+  z.strictObject({ type: z.literal("gore") }),
+  z.strictObject({ type: z.literal("rail_x"), letter: z.string() }),
+  z.strictObject({ type: z.literal("words"), lines: z.array(z.string()).min(1).max(2), lang: z.string(), surface: ColourToken.optional(), colour: ColourToken.default("markWhite"), ruled: z.boolean().default(false), stopLines: z.boolean().default(false), arrow: z.enum(["straight", "left", "right"]).optional() }),
   z.strictObject({ type: z.literal("zebra"), beacons: z.boolean().default(false), zigzag: z.boolean().default(false), stripe: ColourToken.default("markWhite") }),
-  z.strictObject({ type: z.literal("box"), fill: z.enum(["hatch", "cross"]).default("hatch") }),
-  z.strictObject({ type: z.literal("hump"), style: z.enum(["checks", "yellow_black"]).default("checks") }),
+  z.strictObject({ type: z.literal("box"), fill: z.enum(["hatch", "cross"]).default("hatch"), colour: ColourToken.default("markYellow") }),
+  z.strictObject({ type: z.literal("hump"), style: z.enum(["checks", "yellow_black", "chevrons"]).default("checks") }),
   z.strictObject({ type: z.literal("bus_box"), word: z.string(), lang: z.string() }),
   z.strictObject({ type: z.literal("bus_lane_lines"), lines: z.array(ColourToken).min(1).max(2), ticks: ColourToken }),
   z.strictObject({ type: z.literal("red_surface") }),
@@ -126,7 +142,7 @@ export const MarkingSpec = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("stop_line") }),
   z.strictObject({ type: z.literal("give_way_line"), triangle: z.boolean().default(true), rows: z.union([z.literal(1), z.literal(2)]).default(2), /** Triangle with a thick filled top, as in Malaysia. */ solidTop: z.boolean().default(false) }),
   z.strictObject({ type: z.literal("bicycle_lane"), surface: ColourToken.default("markGreen"), line: ColourToken.default("markWhite"), /** Word painted with the bicycle. */ word: z.string().optional() }),
-  z.strictObject({ type: z.literal("bus_lane"), word: z.array(z.string()), lang: z.string(), colour: ColourToken.default("markWhite"), vehicle: VehicleKind.default("bus") }),
+  z.strictObject({ type: z.literal("bus_lane"), word: z.array(z.string()), lang: z.string(), colour: ColourToken.default("markWhite"), surface: ColourToken.optional(), vehicle: VehicleKind.default("bus") }),
   z.strictObject({ type: z.literal("roundel"), value: z.string(), ring: ColourToken.default("markWhite") }),
   z.strictObject({ type: z.literal("parking_bay"), word: z.string(), lang: z.string(), surface: ColourToken, vehicle: VehicleKind.optional() }),
   z.strictObject({ type: z.literal("object_stripes") }),
@@ -149,11 +165,11 @@ export const SceneSpec = z.strictObject({
   layout: z.enum(["straight", "crossroads", "side_road", "roundabout", "divider_gap", "level_crossing", "hill", "signals", "gear"]),
   /** Lamps for the "signals" layout and for a signal head beside a junction. */
   signals: z.array(z.strictObject({
-    lamp: z.enum(["red", "amber", "green", "green_arrow_left", "red_arrow_right", "amber_arrow_right", "green_arrow_right", "bus_b"]), flashing: z.boolean().default(false),
+    lamp: z.enum(["red", "amber", "green", "green_arrow_left", "red_arrow_left", "amber_arrow_left", "red_arrow_right", "amber_arrow_right", "green_arrow_right", "bus_b"]), flashing: z.boolean().default(false),
   })).optional(),
-  gear: z.enum(["seatbelt", "helmet", "horn", "bicycle_helmet", "look_both_ways", "look_right_first", "school_zone"]).optional(),
+  gear: z.enum(["seatbelt", "helmet", "horn", "bicycle_helmet", "look_both_ways", "look_right_first", "look_left_first", "school_zone"]).optional(),
   actors: z.array(z.strictObject({
-    kind: VehicleKind, x: z.number(), y: z.number(), rotate: z.number().default(0), /** Bus with its rear warning lights on. */ flashing: z.boolean().optional(), focus: z.boolean().default(false),
+    kind: VehicleKind, x: z.number(), y: z.number(), rotate: z.number().default(0), /** Bus with its rear warning lights on. */ flashing: z.boolean().optional(), /** Yellow school bus with its stop sign out. */ stopArm: z.boolean().optional(), focus: z.boolean().default(false),
   })).default([]),
   paths: z.array(z.strictObject({ points: z.array(Point).min(2).max(4), allowed: z.boolean(), step: z.number().int().optional() })).default([]),
   crossing: z.boolean().default(false),
@@ -216,6 +232,10 @@ export const ContentItem = z.strictObject({
 export const RegionTokens = z.strictObject({
   /** Only the colours this region uses. The validator rejects a drawing that names a missing one. */
   colours: z.partialRecord(ColourToken, z.string().regex(/^#[0-9a-f]{6}$/)),
+  /** Side of the road traffic keeps to in the drawings. */
+  side: z.enum(["left", "right"]).default("left"),
+  /** Paint between opposite directions. */
+  centre: ColourToken.default("markWhite"),
   /** Border width as a share of sign size. */
   borderRatio: z.strictObject({ circle: z.number(), triangle: z.number(), octagon: z.number(), rectangle: z.number() }),
   /** Road paint widths in millimetres. */
@@ -260,6 +280,6 @@ export type VehicleKind = z.infer<typeof VehicleKind>;
 export type PictogramName = (typeof PICTOGRAMS)[number];
 export type SourceRef = z.infer<typeof SourceRef>;
 export type ContentItem = z.input<typeof ContentItem>;
-export type RegionTokens = z.infer<typeof RegionTokens>;
-export type RegionConfig = z.infer<typeof RegionConfig>;
+export type RegionTokens = z.input<typeof RegionTokens>;
+export type RegionConfig = z.input<typeof RegionConfig>;
 export interface RegionContent { config: RegionConfig; items: ContentItem[] }

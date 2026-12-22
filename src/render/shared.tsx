@@ -7,7 +7,17 @@ export function useTokens() {
   const t = useContext(TokensContext);
   if (!t) throw new Error("TokensContext is missing");
   const c = (name: ColourToken) => t.colours[name] ?? "#888888";
-  return { t, c };
+  /** Mirrors an x in a 240-wide drawing written for left traffic. Only positions use it; art and words are never flipped. */
+  const right = t.side === "right";
+  const mx = (x: number, w = 0) => (right ? 240 - x - w : x);
+  return { t, c, right, mx, centre: c(t.centre ?? "markWhite") };
+}
+
+/** Unbroken paint between opposite directions. US manual, 3B.01: never one solid yellow line, so yellow is drawn double. */
+export function CentreLine({ d, w }: { d: string; w: number }) {
+  const { t, c, centre } = useTokens();
+  if (t.centre !== "markYellow") return <path d={d} stroke={centre} strokeWidth={w} />;
+  return <><path d={d} stroke={centre} strokeWidth={w * 2.4} /><path d={d} stroke={c("asphalt")} strokeWidth={w * 0.8} /></>;
 }
 
 /** Diagram colours that belong to the app, not to any road standard. */

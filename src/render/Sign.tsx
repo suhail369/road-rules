@@ -61,6 +61,15 @@ function Face({ face }: { face: SignFace }) {
       if (face.outline) art = { x: 25, y: 25, k: 50 / 60 };
       legendSize = 17;
       break;
+    case "pentagon": {
+      const p = (d: number) => `M50 ${3 + d * 1.36}L${97 - d} ${46 + d * 0.42}V${97 - d}H${3 + d}V${46 + d * 0.42}Z`;
+      plate = (<><path d={p(0)} fill={c(face.outline ?? face.fill)} stroke={c(face.outline ?? face.fill)} strokeWidth="4" strokeLinejoin="round" /><path d={p(2.4)} fill={fill} stroke={border} strokeWidth="2.8" strokeLinejoin="round" /></>);
+      art = { x: 23, y: 33, k: 54 / 60 };
+      break;
+    }
+    case "pennant":
+      plate = (<><path d="M4 16 96 50 4 84Z" fill={c(face.outline ?? face.fill)} stroke={c(face.outline ?? face.fill)} strokeWidth="6" strokeLinejoin="round" /><path d="M5 17.6 92.6 50 5 82.4Z" fill={fill} stroke={border} strokeWidth="2.6" strokeLinejoin="round" /></>);
+      break;
     case "none":
       art = { x: 0, y: 40, k: 100 / 60 };
       break;

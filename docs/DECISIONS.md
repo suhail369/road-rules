@@ -63,6 +63,16 @@ Choices made while building it (open to change):
 - **Where hook turns are used is not stated**: "mostly central Melbourne" was found only in secondary sources.
 - Designs are drawn after the pictures in the model rules and the NSW handbook, because the national standard, AS 1742, has to be bought.
 
+### D8. The United States is the fourth Phase 2 region
+Go-ahead given 2026-12-22. Work stops for review after it.
+
+Choices made while building it (open to change):
+- **Signs and lines follow the national manual** (MUTCD 11th Edition, December 2023). The whole manual was opened from an archived copy and the cited sections were read. Revision 1 (December 2025) could not be opened.
+- **Behaviour rules are state law, so cards name their state.** Florida statutes are the base because they could be read in full; California and New York are added where they agree or differ. Other states were not read.
+- **American words** are used on US cards: yield, crosswalk, pass, curb, gas, railroad. Shared page headings keep their spelling.
+- **Region-only cards** the sources clearly support: all-way plate, wrong way, no turn on red, no standing, move over, lane ends, broken white lane line, two solid white lines, centre left-turn lane, do not block box, shared lane, bicycle box, left turn yield, flashing red light, stopped emergency vehicles.
+- **Drawings for right-hand traffic** are laid out by position, never by flipping, so no text or sign is mirrored.
+
 ### Defaults applied in Phase 1
 The recommended defaults were offered and not objected to, so they are in use:
 - "Look first" for India teaches "look both ways", marked as being checked.

@@ -4,10 +4,10 @@ import { expect, test, type Page } from "@playwright/test";
 const TABS = ["signs", "lines", "symbols", "rules"];
 const showAll = (page: Page) => page.addStyleTag({ content: ".rise{opacity:1!important;transform:none!important;transition:none!important}" });
 
-for (const region of ["india", "singapore", "malaysia", "australia"]) for (const tab of TABS) for (const q of ["", "?mode=full", "?lang=hi", "?mode=full&lang=hi"]) {
-  test(`axe, network and width: ${region}/${tab}${q}`, async ({ page }) => {
+for (const region of ["india", "singapore", "malaysia", "australia", "us"]) for (const tab of TABS) for (const q of ["", "?mode=full", "?lang=hi", "?mode=full&lang=hi"]) {
+  test(`axe, network and width: ${region}/${tab}${q}`, async ({ page, baseURL }) => {
     const outside: string[] = [], errors: string[] = [];
-    page.on("request", (r) => { if (!r.url().startsWith("http://localhost:4173") && !r.url().startsWith("data:")) outside.push(r.url()); });
+    page.on("request", (r) => { if (!r.url().startsWith(`${baseURL}/`) && !r.url().startsWith("data:")) outside.push(r.url()); });
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     await page.goto(`/${region}/${tab}${q}`);
@@ -81,7 +81,7 @@ test("the roundabout loop can be paused", async ({ page }) => {
 });
 
 test("a region that is not built says so", async ({ page }) => {
-  await page.goto("/us/signs");
+  await page.goto("/europe/signs");
   await expect(page.getByText("This region is coming later")).toBeVisible();
   await page.goto("/about");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("About this guide");

@@ -8,10 +8,10 @@ import type { ColourToken } from "../../content/schema";
  */
 export interface AuProps { colour: string; red: string; white: string; c: (name: ColourToken) => string }
 
-const Line = ({ d, colour, w }: { d: string; colour: string; w: number }) => <path d={d} fill="none" stroke={colour} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+export const Line = ({ d, colour, w }: { d: string; colour: string; w: number }) => <path d={d} fill="none" stroke={colour} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
 
 /** A word squeezed or stretched to an exact width, so it always fits its board. */
-const Word = ({ x = 50, y, size, w, fill, children }: { x?: number; y: number; size: number; w: number; fill?: string; children: string }) => (
+export const Word = ({ x = 50, y, size, w, fill, children }: { x?: number; y: number; size: number; w: number; fill?: string; children: string }) => (
   <text lang="en" x={x} y={y} fontSize={size} fontWeight="700" textAnchor="middle" textLength={w} lengthAdjust="spacingAndGlyphs" fill={fill}>{children}</text>
 );
 const Ring = ({ x = 50, y, r, n, p }: { x?: number; y: number; r: number; n: string; p: AuProps }) => (

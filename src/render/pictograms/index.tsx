@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { PictogramName } from "../../content/schema";
 import { australiaArt, australiaBoards, type AuProps } from "./australia";
+import { unitedStatesArt, unitedStatesBoards } from "./unitedStates";
 
 type P = AuProps;
 
@@ -262,8 +263,8 @@ export const pictograms: Record<PictogramName, (p: P) => ReactNode> = {
     </g>
   ),
   no_entry_bar: ({ colour }) => <path d="M-6 21h72v18H-6z" fill={colour} />,
-  ...australiaArt,
+  ...australiaArt, ...unitedStatesArt,
 };
 
 /** Symbols that fill a whole board and are drawn in the 100 x 100 sign box. */
-export const fullBoard = new Set<PictogramName>(["slow_board_ms", "rail_crossbuck_ms", "school_board_ms", "camera_board_ms", "oku_parking_ms", ...australiaBoards]);
+export const fullBoard = new Set<PictogramName>(["slow_board_ms", "rail_crossbuck_ms", "school_board_ms", "camera_board_ms", "oku_parking_ms", ...australiaBoards, ...unitedStatesBoards]);

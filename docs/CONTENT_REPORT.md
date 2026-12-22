@@ -14,14 +14,11 @@ None.
 
 None.
 
-### Topics only one region lacks (15)
+### Topics only one region lacks (13)
 
 Reasons are in the "what was left out" tables below.
 
-- australia: horn_prohibited_sign
-- australia: painted_word_slow
 - australia: speed_hump_marking
-- australia: yellow_box_junction
 - india: bicycle_helmets
 - india: no_turn_sign
 - india: school_zone_sign
@@ -29,10 +26,11 @@ Reasons are in the "what was left out" tables below.
 - malaysia: bus_lane_sign
 - malaysia: one_way_sign
 - singapore: no_u_turn_sign
-- singapore: painted_word_keep_clear
 - singapore: railway_crossing_sign
 - singapore: school_zones
 - singapore: solid_broken_combination
+- us: kerbside_parking_line_single
+- us: priority_to_right
 
 ### Review status
 
@@ -42,6 +40,10 @@ Reasons are in the "what was left out" tables below.
 | india | lines | 19 | 0 | 19 |
 | india | symbols | 17 | 0 | 17 |
 | india | rules | 20 | 2 | 22 |
+| us | signs | 38 | 0 | 38 |
+| us | lines | 13 | 0 | 13 |
+| us | symbols | 16 | 0 | 16 |
+| us | rules | 22 | 0 | 22 |
 | australia | signs | 33 | 2 | 35 |
 | australia | lines | 11 | 0 | 11 |
 | australia | symbols | 12 | 0 | 12 |
@@ -106,6 +108,12 @@ Rule: when a primary source contradicts the spec, the source wins. Details and e
 | C43 | AU | Crossing warnings are plain yellow | The NSW handbook shows crossing and children signs in yellow-green | AU-NSW-RUH pp. 116, 168 | Drawn yellow-green, as their own group. |
 | C44 | AU | Pedestrians look right first | A national education guide says right, left, right. A search snippet says South Australia teaches left first; the page could not be opened | AU-RSERGA | Card teaches right first. South Australia is still open. |
 | C45 | AU | Emergency vehicles: one rule | Moving ones: national rule. Stopped ones: 40 km/h in Victoria; in NSW it depends on the speed limit | AU-ARR rr. 78–79; AU-VIC-RR r. 79A; AU-NSW-RUH p. 179 | Two cards; the second is marked `Local Rules Vary`. |
+| C46 | US | Turning on a red arrow is allowed after stopping (Phase 0 note) | That is Texas text only. The national manual, California and New York say do not turn on a red arrow unless a sign allows it | US-MUTCD11 s. 4A.03; US-CA-DH; US-NY-DM4; US-TMUTCD25 s. 4A.03 | Card says do not turn; Texas is named in `Local Rules Vary`. |
+| C47 | US | A single solid yellow line marks the centre of a two-way road (California handbook) | The national manual does not allow a single solid yellow centre line | US-MUTCD11 s. 3B.01 par. 05; US-CA-DH | No such card. Solid yellow is shown only as a double line, beside a broken line, or as a left edge line. |
+| C48 | US | A solid lane line means do not cross | One solid white line only discourages crossing. Two solid white lines prohibit it | US-MUTCD11 s. 3B.06 | Two separate cards. |
+| C49 | US | Camera signs unverified (Phase 0) | The national manual has them. Texas kept the section title and deleted the text | US-MUTCD11 s. 2B.69, Figure 2B-32 | Both cards verified and marked `Local Rules Vary`. |
+| C50 | US | Yellow box junction | The marking is white, and may be an outline, crossed lines or words | US-MUTCD11 s. 3B.26, Figure 3B-24 | Own topic, "Do not block box", drawn white. |
+| C51 | US | Curb colours have fixed meanings | The national manual leaves the colours to local agencies | US-MUTCD11 s. 3B.18; US-CA-DH | One card, labelled as California's. |
 
 ## Coverage at end of Phase 0
 
@@ -156,13 +164,27 @@ Page numbers for the three manuals are the printed ones. The Act was read as at 
 
 Page numbers for the model rules and the NSW handbook are the printed ones; the handbook PDF's own count is two higher. The model rules were read as at 9 June 2023.
 
+## United States: what was left out, and why
+
+| Item | Reason |
+|---|---|
+| Changes made by Revision 1 of the national manual (December 2025) | Not read. The federal site did not answer and the archived copies could not be downloaded. The cards rest on the 11th Edition of December 2023 |
+| Horn prohibited sign, priority road sign, painted STOP and SLOW as own cards | No such sign or no clear national use was found, or the topic is covered by the sign card |
+| Single and double kerbside parking lines, zigzags | Not used. Painted curbs and signs do this job |
+| Priority to the right as a general rule | Only a tie-break when two cars arrive together; covered by the "no signs" and all-way stop cards |
+| Single solid yellow centre line | The national manual does not allow it (C47) |
+| Rules of states other than Florida, California, New York and one Texas point | Not read. Cards name the state they come from |
+
+Page and figure numbers are those printed in the manual. Three tables of the Insurance Institute for Highway Safety are quoted by name for state counts; they are secondary and never the only source of a card.
+
 ## Other topics only one region lacks
 
-Compared with the Phase 0 inventory after Australia was added. The sources were not searched again.
+Compared with the Phase 0 inventory after the United States was added. The sources were not searched again.
 
 | Region | Topics | Reason |
 |---|---|---|
 | Australia | horn prohibited, painted SLOW, speed hump marking, yellow box | Not found; see the Australia table |
+| United States | single kerbside parking line, priority to the right | Not used there; see the United States table |
 | India | bicycle helmets, no turning, school zone sign, speed camera sign | No rule or design found in Phase 0. School speed is covered by the school rule card |
 | Singapore | school zones rule | Covered by the school zone sign card |
 | Singapore | yellow bars, coloured and hazard kerbs, give way triangle, painted speed number and KEEP CLEAR, solid beside broken line, no U-turn, railway crossing sign | Not found, or not used there; see the Singapore table |
