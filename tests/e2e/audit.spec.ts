@@ -10,6 +10,7 @@ for (const r of regions) for (const tab of TAB_IDS) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`/${r.id}/${tab}?mode=full`);
     await expect(page.locator(".card")).toHaveCount(mine.length);
+    await expect(page.locator(".rule").first()).toBeVisible(); // The page file is in Simple; wait until it has switched to Full rule.
     const seen = await page.evaluate(() => [...document.querySelectorAll(".card")].map((c) => {
       const svg = c.querySelector(".pic svg[role=img]"), id = svg?.getAttribute("aria-labelledby");
       return {

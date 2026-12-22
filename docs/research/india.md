@@ -275,3 +275,14 @@ Abbreviations: MVDR = IN-MVDR2017; IRC35, IRC67-12, IRC65 as above.
 8. **Traffic signal design** (red/amber/green arrows) needs IRC:93-1985, which is old, paywalled and not opened.
 9. **IRC:35 internal inconsistencies** (§2.6.2 vs Table A.1 colours; HM numbering in §11.4.2 and §7.6.1 vs Table A.3) mean the Annexure tables should be preferred for colours. Confirm that this is acceptable.
 10. **Accessible parking symbol** (wheelchair) design: IRC67-12 §19 covers signs for persons with disabilities but was not read in detail; IRC35 shows only the word "DISABLED".
+
+## (e) Re-check, 2026-12-22
+
+All 89 India cards were read again against the 2017 Driving Regulations (IN-MVDR2017), IRC:35-2015 and IRC:67-2012.
+
+- **New source:** IN-MVA1988, Motor Vehicles Act, 1988, [copy on the High Court of Tripura website](https://www.thc.nic.in/Central%20Governmental%20Acts/Motor%20Vehicles%20Act,%201988..pdf). Read: s.3, 4, 112, 119, 122, 123, 128, 129, 134, 185. This settles the second half of open question 3.
+- **Corrected:** horn, helmets, and the notes on the school and road-works signs. See the conflict log in [CONTENT_REPORT.md](../CONTENT_REPORT.md).
+- **Added, 20 rules:** lane discipline, wrong way, turning, U-turn, police officer, roundabout lane and signal, breakdown, crash, footpath, speed limits, safe distance, phone, alcohol, licence and age, two on a motorbike, headlights, where not to stop, reversing, tunnel, processions and animals.
+- **Added, 9 signs:** no left or right turn, height and weight limit, cycles only, speed breaker, crossroads, roundabout, traffic lights, narrow road, steep hill. Drawn from the 2012 plates, so "Being checked".
+- **Not added:** the phone amendment G.S.R. 586(E) of 2020 was seen only in search results. The phone card uses regulations 5(11) and 37(1).
+- **Open question 5:** the speed limits card says what is not confirmed. Secondary reports: [LiveLaw, 2021](https://www.livelaw.in/news-updates/over-speeding-main-cause-for-road-accidents-madras-high-court-quashes-notification-increasing-speed-limits-181689), [LawChakra, 2024](https://lawchakra.in/supreme-court/speed-limits-on-highway-supreme-court/). On the sign changes: [TrafficInfraTech](https://trafficinfratech.com/whats-new-in-irc-67-2022/).

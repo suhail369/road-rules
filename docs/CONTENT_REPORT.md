@@ -14,27 +14,28 @@ None.
 
 None.
 
-### Topics only one region lacks (8)
+### Topics only one region lacks (9)
 
 Reasons are in the "what was left out" tables below.
 
 - europe: uncontrolled_intersection_give_way
 - india: bicycle_helmets
-- india: no_turn_sign
 - malaysia: one_way_sign
 - singapore: no_u_turn_sign
 - singapore: railway_crossing_sign
+- singapore: roundabout_ahead_sign
 - singapore: solid_broken_combination
+- singapore: speed_hump_sign
 - us: priority_to_right
 
 ### Review status
 
 | Region | Tab | Verified | Being checked | Hindi not yet reviewed |
 |---|---|---|---|---|
-| india | signs | 0 | 27 | 27 |
+| india | signs | 0 | 36 | 36 |
 | india | lines | 19 | 0 | 19 |
 | india | symbols | 17 | 0 | 17 |
-| india | rules | 20 | 2 | 22 |
+| india | rules | 39 | 3 | 42 |
 | us | signs | 38 | 0 | 38 |
 | us | lines | 13 | 0 | 13 |
 | us | symbols | 16 | 0 | 16 |
@@ -116,6 +117,10 @@ Rule: when a primary source contradicts the spec, the source wins. Details and e
 | C52 | EUR | White lines; "no yellow" implied for normal use | The treaty allows white or yellow. Switzerland paints crossings, bicycle lanes and bus lanes yellow; Norway uses yellow between opposite directions | EU-FI-HE20 Art. 29(2); EU-CH-SSV Art. 74a, 74b, 77; EU-NO-SKILT § 21(3) | White is drawn as the usual colour, with a Swiss yellow crossing card and notes. |
 | C53 | EUR | Turning on red not mentioned | Not allowed on a red light alone. Germany lets drivers turn right after stopping where a green-arrow plate is fixed | EU-FI-HE20 Art. 23; EU-DE-STVO § 37(2) no. 1 | One card, with the German exception. |
 | C54 | EUR | Cars in the roundabout go first | Only where a give way or stop sign stands with the roundabout sign; always in Sweden | EU-FI-HE20 D-03.1; EU-DE-STVO § 8(1a); EU-SE-TRF 3 kap 22 § | The card says so and has a Local Rules Vary note. |
+| C55 | IN | Horn card named silence zones only | Also no horn in residential areas, or continuously; air horns are for emergency vehicles | IN-MVDR2017 23(4) | Card corrected. |
+| C56 | IN | Helmet card rested on the 2019 Act | The 1988 Act, s.129, already requires helmets; s.44 of the 2019 Act is not in the list of sections started on 1 September 2019 | IN-MVA1988 s.129, IN-SO3110 | Card cites the 1988 Act. The age of four stays "Being checked". 40 km/h child limit added. |
+| C57 | IN | S.O. 1522(E) speed limits | Cancelled by the Madras High Court in August 2021; news reports say the Supreme Court set that aside in 2024. The orders were not read | IN-SO1522 | `needs_review`. |
+| C58 | IN | School and road-works signs on white | A trade article says the 2022 code changed the background of both | IRC:67-2022 not read | `needs_review`, with its own note. |
 
 ## Coverage at end of Phase 0
 
@@ -203,7 +208,7 @@ Compared with the Phase 0 inventory after Continental Europe was added. The sour
 | Australia | horn prohibited, painted SLOW, speed hump marking, yellow box | Not found; see the Australia table |
 | Continental Europe | "no signs" junction as a tie-break | The rule there is priority to the right; see that card |
 | United States | single kerbside parking line, priority to the right | Not used there; see the United States table |
-| India | bicycle helmets, no turning, school zone sign, speed camera sign | No rule or design found in Phase 0. School speed is covered by the school rule card |
+| India | bicycle helmets, school zone sign, speed camera sign | No rule or design found in Phase 0. School speed is covered by the school rule card |
 | Singapore | school zones rule | Covered by the school zone sign card |
 | Singapore | yellow bars, coloured and hazard kerbs, give way triangle, painted speed number and KEEP CLEAR, solid beside broken line, no U-turn, railway crossing sign | Not found, or not used there; see the Singapore table |
 

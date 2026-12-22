@@ -21,7 +21,9 @@ _Written by `npm run validate`. Do not edit this section by hand._
 | `clearway_sign` | — | — | ✔ | — | — | — |
 | `closed_road_sign` | — | — | — | — | ✔ | — |
 | `compulsory_sound_horn_sign` | ? | — | — | — | — | — |
+| `crossroads_ahead_sign` | ? | — | — | — | — | — |
 | `cycle_and_foot_path_signs` | — | — | — | — | ✔ | — |
+| `cycle_track_sign` | ? | — | — | — | — | — |
 | `cyclists_ahead_sign` | — | — | — | — | ✔ | — |
 | `danger_sign` | — | — | — | — | — | ✔ |
 | `end_of_limit_sign` | — | — | — | — | ✔ | — |
@@ -31,7 +33,7 @@ _Written by `npm run validate`. Do not edit this section by hand._
 | `give_way_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `give_way_to_buses_sign` | — | — | — | ✔ | — | — |
 | `guide_sign_colours` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
-| `height_weight_limit_sign` | — | — | — | — | ✔ | — |
+| `height_weight_limit_sign` | ? | — | — | — | ✔ | — |
 | `home_zone_sign` | — | — | — | — | ✔ | — |
 | `hook_turn_only_sign` | — | — | ✔ | — | — | — |
 | `horn_prohibited_sign` | ? | — | — | ✔ | ✔ | ✔ |
@@ -44,13 +46,14 @@ _Written by `npm run validate`. Do not edit this section by hand._
 | `motorcycle_lane_sign` | — | — | — | — | — | ✔ |
 | `motorway_sign` | — | — | — | — | ✔ | — |
 | `move_over_sign` | — | ✔ | — | — | — | — |
+| `narrow_road_sign` | ? | — | — | — | — | — |
 | `no_entry_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `no_parking_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `no_passing_zone_pennant` | — | ✔ | — | — | — | — |
 | `no_standing_sign` | ? | ✔ | — | — | — | — |
 | `no_stopping_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `no_turn_on_red_sign` | — | ✔ | — | — | — | — |
-| `no_turn_sign` | — | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `no_turn_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `no_u_turn_sign` | ? | ✔ | ✔ | — | ✔ | ✔ |
 | `one_way_sign` | ? | ✔ | ✔ | ✔ | ✔ | — |
 | `other_danger_sign` | — | — | — | — | ✔ | — |
@@ -68,7 +71,7 @@ _Written by `npm run validate`. Do not edit this section by hand._
 | `red_light_camera_sign` | — | ✔ | ? | ✔ | — | — |
 | `right_priority_crossroads_sign` | — | — | — | — | ✔ | — |
 | `road_works_sign` | ? | ✔ | ✔ | ✔ | ✔ | ? |
-| `roundabout_ahead_sign` | — | ✔ | ✔ | — | ✔ | ✔ |
+| `roundabout_ahead_sign` | ? | ✔ | ✔ | — | ✔ | ✔ |
 | `roundabout_sign` | — | — | — | — | ✔ | — |
 | `school_children_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `school_zone_sign` | — | ✔ | ✔ | ✔ | — | ✔ |
@@ -79,12 +82,13 @@ _Written by `npm run validate`. Do not edit this section by hand._
 | `slow_down_sign` | — | — | — | — | — | ✔ |
 | `snow_chains_sign` | — | — | — | — | ✔ | — |
 | `speed_camera_sign` | — | ✔ | ? | ? | — | ✔ |
-| `speed_hump_sign` | — | ✔ | ✔ | — | ✔ | ✔ |
+| `speed_hump_sign` | ? | ✔ | ✔ | — | ✔ | ✔ |
 | `speed_limit_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `speed_zone_sign` | — | — | — | — | ✔ | — |
+| `steep_hill_sign` | ? | — | — | — | — | — |
 | `stop_sign` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `town_name_sign` | — | — | — | — | ✔ | — |
-| `traffic_lights_ahead_sign` | — | — | — | — | ✔ | — |
+| `traffic_lights_ahead_sign` | ? | — | — | — | ✔ | — |
 | `tram_crossing_sign` | — | — | — | — | ✔ | — |
 | `transit_lane_sign` | — | ✔ | ✔ | — | — | — |
 | `turn_left_on_red_sign` | — | — | ✔ | — | — | ✔ |
@@ -172,9 +176,12 @@ _Written by `npm run validate`. Do not edit this section by hand._
 
 | conceptId | IN | US | AU | SG | EUR | MY |
 |---|---|---|---|---|---|---|
+| `accident_duty` | ✔ | — | — | — | — | — |
 | `all_way_stop_rule` | — | ✔ | — | — | — | — |
 | `bicycle_helmets` | — | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `breakdown_warning` | ✔ | — | — | — | — | — |
 | `dont_block_junction` | ✔ | — | — | — | ✔ | — |
+| `drink_driving` | ✔ | — | — | — | — | — |
 | `emergency_corridor` | — | — | — | — | ✔ | — |
 | `emergency_lane_rule` | — | — | — | — | — | ✔ |
 | `emergency_vehicle_response` | ✔ | ✔ | ✔ | ✔ | ✔ | ? |
@@ -182,31 +189,47 @@ _Written by `npm run validate`. Do not edit this section by hand._
 | `flashing_green_arrow` | ✔ | — | — | — | — | — |
 | `flashing_red_signal` | ✔ | ✔ | — | — | — | — |
 | `flashing_yellow_arrow` | — | ✔ | ✔ | — | — | — |
+| `footpath_no_driving` | ✔ | — | — | — | — | — |
 | `green_b_bus_signal` | — | — | — | ✔ | — | — |
+| `headlights` | ✔ | — | — | — | — | — |
 | `hook_turn` | — | — | ✔ | — | — | — |
 | `horn_use` | ✔ | — | — | — | — | — |
+| `lane_discipline` | ✔ | — | — | — | — | — |
 | `left_turn_yield` | — | ✔ | — | — | ✔ | — |
 | `level_crossing_rule` | ✔ | ✔ | ✔ | — | ✔ | — |
+| `licence_and_age` | ✔ | — | — | — | — | — |
 | `motorcycle_filtering` | ✔ | — | — | — | — | — |
 | `motorcycle_helmets` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `never_wrong_way` | ✔ | — | — | — | — | — |
 | `overtaking_side` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `pedestrian_crossing_priority` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `pedestrian_look_first` | ? | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `phone_while_driving` | ✔ | — | — | — | — | — |
+| `police_direction` | ✔ | — | — | — | — | — |
 | `priority_to_right` | ✔ | — | ✔ | ✔ | ✔ | ? |
+| `processions_and_animals` | ✔ | — | — | — | — | — |
 | `rag_arrows` | — | ✔ | ✔ | ✔ | ✔ | — |
 | `red_and_yellow_together` | — | — | — | — | ✔ | — |
+| `reversing` | ✔ | — | — | — | — | — |
 | `roundabout_direction` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `roundabout_entry_give_way` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `roundabout_lane_signal` | ✔ | — | — | — | — | — |
+| `safe_distance` | ✔ | — | — | — | — | — |
 | `school_bus_stop_rule` | — | ✔ | ✔ | — | ✔ | — |
 | `school_zones` | ✔ | ✔ | ✔ | — | — | ✔ |
 | `seatbelts` | ✔ | ✔ | ✔ | ? | ✔ | ? |
+| `speed_limits` | ? | — | — | — | — | — |
 | `stopped_emergency_vehicle` | — | ✔ | ✔ | — | — | — |
 | `traffic_light_basics` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `traffic_side` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `tunnel_rule` | ✔ | — | — | — | — | — |
 | `turn_on_red` | ✔ | ✔ | ✔ | ? | ✔ | ✔ |
-| `u_turn_rule` | — | — | — | ✔ | — | — |
+| `turning_lanes_signals` | ✔ | — | — | — | — | — |
+| `two_on_a_motorbike` | ✔ | — | — | — | — | — |
+| `u_turn_rule` | ✔ | — | — | ✔ | — | — |
 | `uncontrolled_intersection_give_way` | ✔ | ✔ | ✔ | ✔ | — | ✔ |
 | `uphill_priority` | ✔ | — | — | — | — | — |
+| `where_not_to_stop` | ✔ | — | — | — | — | — |
 
 ## Phase 0 research
 

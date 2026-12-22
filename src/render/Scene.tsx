@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { SceneSpec } from "../content/schema";
+import { DrivingGear } from "./Gear";
 import { CentreLine, FOCUS_BODY, INK, OVERLAY, Route, useTokens } from "./shared";
 import { Vehicle } from "./Vehicle";
 
@@ -153,7 +154,7 @@ function Gear({ kind }: { kind: NonNullable<SceneSpec["gear"]> }) {
         {[[72, -1], [168, 1]].map(([x, s]) => <path key={x} d={`M${x} 40h${s! * 30}m${-s! * 11} -11 l${s! * 11} 11 l${-s! * 11} 11`} fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />)}
       </g>);
     default:
-      return null;
+      return <DrivingGear kind={kind} />;
   }
 }
 

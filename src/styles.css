@@ -47,9 +47,16 @@ html:not([lang="hi"]) button[lang="hi"] { font-family: "Kohinoor Devanagari", "N
 .seg button:hover { background: #f1f3f4; }
 .seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
 .pick { position: relative; width: 250px; min-width: 0; }
-.pick select { appearance: none; min-height: 44px; border: 1px solid var(--field); border-radius: 100px; background: #fff; padding: 0 40px 0 18px; font-weight: 500; font-size: .9375rem; color: var(--blue-text); cursor: pointer; width: 100%; text-overflow: ellipsis; transition: background-color .2s, border-color .2s; }
-.pick select:hover { background: #f4f8fe; border-color: var(--blue); }
-.pick::after { content: ""; position: absolute; right: 18px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border: solid var(--blue-text); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+.pick-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; border: 1px solid var(--field); border-radius: 100px; background: #fff; padding: 0 40px 0 16px; font-weight: 500; font-size: .9375rem; color: var(--blue-text); cursor: pointer; text-align: left; transition: background-color .2s, border-color .2s; }
+.pick-btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick-btn:hover { background: #f4f8fe; border-color: var(--blue); }
+.pick-btn::after { content: ""; position: absolute; right: 18px; bottom: 20px; width: 7px; height: 7px; border: solid var(--blue-text); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+.flag { width: 27px; height: 18px; flex: none; }
+.pick-list { position: absolute; z-index: 25; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: calc(100vw - 32px); max-height: min(60vh, 340px); overflow-y: auto; list-style: none; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--lift); font-weight: 400; text-align: left; }
+.pick-list li { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 12px; border-radius: 12px; cursor: pointer; }
+.pick-list li.at { background: var(--blue-50); box-shadow: inset 0 0 0 2px var(--blue); }
+.pick-list li[aria-selected="true"] { font-weight: 500; }
+.tick { width: 20px; height: 20px; margin-left: auto; flex: none; color: var(--blue-text); }
 .facts { background: var(--blue-50); }
 .facts ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 28px; padding-block: 14px; font-weight: 500; }
 
@@ -155,9 +162,9 @@ html[lang="hi"] .simple { line-height: 1.7; }
 
 /* compare */
 .places { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 24px; margin-top: 32px; }
-.place-pick { display: grid; gap: 8px; text-align: left; font-weight: 500; }
-.place-pick .pick { width: min(300px, 100vw - 32px); }
-.place-pick select { min-height: 52px; font-size: 1.0625rem; }
+.places .pick { width: min(300px, 100vw - 32px); display: grid; gap: 8px; text-align: left; font-weight: 500; }
+.places .pick-btn { min-height: 52px; font-size: 1.0625rem; }
+.places .pick-btn::after { bottom: 24px; }
 .lead.small { font-size: 1rem; color: var(--ink-3); }
 .place { font-weight: 500; font-size: .875rem; color: var(--ink-3); }
 .changes { list-style: none; max-width: 864px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -183,7 +190,7 @@ html[lang="hi"] .simple { line-height: 1.7; }
 @media (max-width: 640px) {
   .pair { grid-template-columns: 1fr; gap: 16px; }
   .changes > li { padding: 18px 16px; gap: 10px; }
-  .place-pick, .place-pick .pick { width: 100%; }
+  .places .pick { width: 100%; }
 }
 @media (max-width: 480px) { .changes > li:not(.brief) { grid-template-columns: 1fr; } .change-side { padding: 12px; } .value { font-size: 1rem; overflow-wrap: break-word; } }
 
@@ -216,8 +223,8 @@ footer a { display: inline-flex; align-items: center; min-height: 24px; }
 @media (max-width: 860px) {
   .top-in { gap: 8px 12px; padding: 8px 16px; }
   .pick { width: 180px; }
-  .pick select { padding: 0 30px 0 14px; }
-  .pick::after { right: 14px; }
+  .top .pick-btn { padding: 0 28px 0 12px; gap: 8px; }
+  .top .pick-btn::after { right: 13px; }
   .facts ul { gap: 2px 20px; font-size: .9375rem; }
 }
 @media (max-width: 760px) {

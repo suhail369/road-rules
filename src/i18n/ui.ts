@@ -113,4 +113,5 @@ export const subNames: Record<Subcategory, LocalText> = {
   roundabouts: { en: "Roundabouts", hi: "गोल चक्कर" },
   emergency_vehicles: { en: "Emergency vehicles", hi: "आपातकालीन गाड़ियाँ" },
   pedestrians_safety: { en: "Walking and staying safe", hi: "पैदल चलना और सुरक्षा" },
+  driving_safety: { en: "Safe driving", hi: "सुरक्षित ड्राइविंग" },
 };

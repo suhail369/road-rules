@@ -9,6 +9,7 @@ import { Sign } from "../render/Sign";
 import { Card } from "./Card";
 import { facts, onlyIn, pairs, type Side } from "./differences";
 import { Footer, Header } from "./Header";
+import { PlacePicker } from "./PlacePicker";
 import { store, usePrefs } from "./prefs";
 import { Reveal } from "./Reveal";
 import { SpeechProvider } from "./speech";
@@ -41,11 +42,6 @@ export function Compare() {
     setSaid(comparing(name(x), name(y), lang));
     navigate(`/compare/${x}/${y}/${tab}${search}`, { preventScrollReset: true });
   };
-  const picker = (label: string, value: string, onPick: (id: string) => void) => (
-    <label className="place-pick"><span>{label}</span>
-      <span className="pick"><select value={value} onChange={(e) => onPick(e.target.value)}>{regions.map((r) => <option key={r.id} value={r.id}>{t(r.name)}</option>)}</select></span>
-    </label>
-  );
   return (
     <>
       <Header region={null} tab={tab} />
@@ -55,8 +51,8 @@ export function Compare() {
           <h1>{t(ui.compare)}</h1>
           <p className="lead">{t(ui.compareLead)}</p>
           <div className="places">
-            {picker(t(ui.iKnow), from, (id) => go(id, to))}
-            {picker(t(ui.imGoing), to, (id) => go(from, id))}
+            <PlacePicker label={t(ui.iKnow)} value={from} onPick={(id) => go(id, to)} />
+            <PlacePicker label={t(ui.imGoing)} value={to} onPick={(id) => go(from, id)} />
           </div>
           {[a, b].map((r) => r?.config.scopeNote && <p key={r.config.id} className="lead small">{t(r.config.scopeNote)}</p>)}
         </div>

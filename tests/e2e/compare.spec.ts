@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { choose } from "./place";
 
 const PAIRS = ["india/us", "us/india", "australia/europe", "europe/malaysia", "malaysia/singapore", "singapore/australia"];
 
@@ -28,15 +29,14 @@ test("choosing places changes the address, announces it and keeps the topic", as
   await page.getByRole("link", { name: "Compare with another place" }).click();
   await expect(page).toHaveURL(/\/compare\/singapore\/us\/signs$/);
   await page.getByRole("link", { name: "Street lines" }).click();
-  const know = page.getByLabel("I know the rules in"), going = page.getByLabel("I'm going to");
-  await going.focus();
-  await going.selectOption("australia");
+  const know = page.getByRole("combobox", { name: "I know the rules in" }), going = page.getByRole("combobox", { name: "I'm going to" });
+  await choose(going, "Australia");
   await expect(page).toHaveURL(/\/compare\/singapore\/australia\/lines$/);
   await expect(page.getByRole("status").filter({ hasText: "Comparing Singapore with Australia" })).toHaveCount(1);
   await expect(going).toBeFocused();
   await expect(page.getByText("Stays the same:")).toBeVisible();
   await expect(page.locator(".stays")).toContainText("Traffic keeps left");
-  await know.selectOption("australia"); // already the destination, so the two swap
+  await choose(know, "Australia"); // already the destination, so the two swap
   await expect(page).toHaveURL(/\/compare\/australia\/singapore\/lines$/);
   await expect(page.getByRole("heading", { name: "New for you in Singapore" })).toBeVisible();
 });

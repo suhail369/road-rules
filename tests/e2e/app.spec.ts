@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { choose } from "./place";
 
 const TABS = ["signs", "lines", "symbols", "rules"];
 const showAll = (page: Page) => page.addStyleTag({ content: ".rise{opacity:1!important;transform:none!important;transition:none!important}" });
@@ -117,7 +118,7 @@ test("cards below the fold rise in when scrolled to, and all end up visible", as
 test("changing region keeps the topic, moves focus to the title and announces it", async ({ page }) => {
   await page.goto("/india/lines");
   await expect(page.locator(".card").first()).toBeVisible();
-  await page.getByLabel("Region").selectOption("singapore");
+  await choose(page.getByRole("combobox", { name: "Region" }), "Singapore");
   await expect(page).toHaveURL(/\/singapore\/lines/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Read the road in Singapore");
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
@@ -125,4 +126,42 @@ test("changing region keeps the topic, moves focus to the title and announces it
   await expect(page.locator("#singapore-lines-double-solid-centre-line")).toBeVisible();
   await page.goto("/");
   await expect(page).toHaveURL(/\/singapore\/signs$/);
+});
+
+test("the place menu shows a flag beside every name and works from the keyboard", async ({ page }) => {
+  await page.goto("/india/signs");
+  const picker = page.getByRole("combobox", { name: "Region" });
+  await expect(picker).toContainText("India");
+  await expect(picker.locator("svg[data-flag='india']")).toBeVisible();
+  await picker.focus();
+  await page.keyboard.press("ArrowDown");
+  const options = page.getByRole("option");
+  await expect(options).toHaveCount(6);
+  for (const o of await options.all()) await expect(o.locator("svg[data-flag]")).toHaveCount(1);
+  await expect(page.getByRole("option", { selected: true })).toContainText("India");
+  const axe = await new AxeBuilder({ page }).include(".pick").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
+  expect(axe.violations.map((v) => v.id)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(options).toHaveCount(0);
+  await expect(picker).toBeFocused();
+  await page.keyboard.press("m");
+  await expect(page.locator(".pick-list .at")).toContainText("Malaysia");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/malaysia\/signs/);
+  await expect(picker.locator("svg[data-flag='malaysia']")).toBeVisible();
+});
+
+for (const width of [320, 375, 1280]) test(`the open place menu stays on the screen at ${width}px, in Hindi too`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 640 });
+  for (const url of ["/india/signs", "/india/signs?lang=hi", "/compare/india/us/signs"]) {
+    await page.goto(url);
+    for (const picker of await page.getByRole("combobox").all()) {
+      await picker.click();
+      const box = (await page.getByRole("listbox").boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      await page.keyboard.press("Escape");
+    }
+  }
 });

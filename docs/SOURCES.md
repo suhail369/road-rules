@@ -18,13 +18,14 @@ Every source that a card or a region page links to. "Cards" counts the cards tha
 
 | Title | Publisher | Edition | Accessed | Primary? | Cards |
 |---|---|---|---|---|---|
-| [Motor Vehicles (Driving) Regulations, 2017](https://morth.gov.in/backend/old_files/notifications_document/Motor-Vehicle-Driving-Regulation-2017-H-E.pdf) | Ministry of Road Transport and Highways | G.S.R. 634(E), 23 June 2017 | 2026-12-21 | Y | 56 |
+| [Motor Vehicles (Driving) Regulations, 2017](https://morth.gov.in/backend/old_files/notifications_document/Motor-Vehicle-Driving-Regulation-2017-H-E.pdf) | Ministry of Road Transport and Highways | G.S.R. 634(E), 23 June 2017 | 2026-12-21 | Y | 83 |
 | [IRC:35-2015 Code of Practice for Road Markings](https://law.resource.org/pub/in/bis/irc/irc.gov.in.035.2015.pdf) | Indian Roads Congress | Second Revision, 2015 | 2026-12-21 | Y | 36 |
-| [IRC:67-2012 Code of Practice for Road Signs](https://law.resource.org/pub/in/bis/irc/irc.gov.in.067.2012.pdf) | Indian Roads Congress | Third Revision, 2012 (replaced by IRC:67-2022) | 2026-12-21 | Y | 27 |
+| [IRC:67-2012 Code of Practice for Road Signs](https://law.resource.org/pub/in/bis/irc/irc.gov.in.067.2012.pdf) | Indian Roads Congress | Third Revision, 2012 (replaced by IRC:67-2022) | 2026-12-21 | Y | 36 |
 | [IRC:65-2017 Guidelines for Planning and Design of Roundabouts](https://law.resource.org/pub/in/bis/irc/irc.gov.in.065.2017.pdf) | Indian Roads Congress | First Revision, 2017 | 2026-12-21 | Y | 2 |
-| [Motor Vehicles (Amendment) Act, 2019](https://morth.gov.in/backend/old_files/notifications_document/Motor%20Vehicles%20%28Amendment%29%20Act%202019.pdf) | Ministry of Law and Justice | No. 32 of 2019 | 2026-12-21 | Y | 5 |
+| [Motor Vehicles Act, 1988](https://www.thc.nic.in/Central%20Governmental%20Acts/Motor%20Vehicles%20Act,%201988..pdf) | Government of India (copy on the High Court of Tripura website) | Act 59 of 1988 | 2026-12-22 | Y | 5 |
+| [Motor Vehicles (Amendment) Act, 2019](https://morth.gov.in/backend/old_files/notifications_document/Motor%20Vehicles%20%28Amendment%29%20Act%202019.pdf) | Ministry of Law and Justice | No. 32 of 2019 | 2026-12-21 | Y | 7 |
 | [Central Motor Vehicles (Second Amendment) Rules, 2022](https://morth.gov.in/backend/old_files/notifications_document/GSR%20126%28E%29%2015%20Feb%202022%20safety%20features%20for%20child.pdf) | Ministry of Road Transport and Highways | G.S.R. 126(E), 15 February 2022 | 2026-12-21 | Y | 1 |
-| [S.O. 1522(E): maximum speed limits](https://morth.gov.in/backend/old_files/notifications_document/Draft_Notification_no_S_O_1522E_dated_6_4_2018_regarding_Revised_Speed_Limits.pdf) | Ministry of Road Transport and Highways | 6 April 2018 | 2026-12-21 | Y | 1 |
+| [S.O. 1522(E): maximum speed limits](https://morth.gov.in/backend/old_files/notifications_document/Draft_Notification_no_S_O_1522E_dated_6_4_2018_regarding_Revised_Speed_Limits.pdf) | Ministry of Road Transport and Highways | 6 April 2018 | 2026-12-21 | Y | 2 |
 | [Guidelines for Road/Pavement Marking (circular)](https://morth.gov.in/backend/old_files/circulars_document/Guidelines_for_Road_Pavement_Marking_circular_dated_07.01.2019.pdf) | Ministry of Road Transport and Highways | 7 January 2019 | 2026-12-21 | Y | 1 |
 | [Traffic Awareness and Road Safety (student book)](https://scert.goa.gov.in/wp-content/uploads/2022/04/Student-5-Traffic-Awareness-and-Road-Safety.pdf) | SCERT, Government of Goa | 2021 print | 2026-12-21 | N | 1 |
 | [Guidelines for Pedestrians](https://www.kolkatatrafficpolice.gov.in/guidelines_for_pedestrians.html) | Kolkata Traffic Police | — | 2026-12-21 | N | 1 |

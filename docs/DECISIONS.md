@@ -141,3 +141,9 @@ See the end of [SPEC_REVIEW.md](SPEC_REVIEW.md).
 | Paywalled standards | Get IRC:67-2022 first, since India is now the default; AS 1742 can wait |
 | Blocked sites | User downloads them by hand when convenient; not needed to start India |
 | Concept merges | Accept |
+
+### D14. Place menu with flags, and more India rules (2026-12-22)
+The user asked for a check of every India rule, for missing ones, and for a flag beside each place name.
+- The place menu is our own list, not a `<select>`, because a `<select>` cannot show pictures and flag emoji do not appear on Windows. It follows the select-only combobox pattern: arrows, Home, End, letters, Enter and Escape work.
+- Flags are inline drawings. Continental Europe is not a country, so it shows the flag of Europe.
+- The rules tab has a new group, "Safe driving". It shows only where a region has cards in it, so only in India for now.

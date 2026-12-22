@@ -1,6 +1,7 @@
 import type { RegionConfig, RegionContent } from "../../schema";
 import { indiaTokens } from "../../../render/tokens/india";
 import { refs, tx } from "./helpers";
+import { driving } from "./driving";
 import { lines } from "./lines";
 import { rules } from "./rules";
 import { signs } from "./signs";
@@ -18,8 +19,8 @@ export const config: RegionConfig = {
     { groupId: "warning", shape: "triangle", colourRole: "red_border", heading: tx(["Red-edged triangles", "लाल किनारे वाले तिकोन"]), accent: tx(["warn you about what is ahead", "आगे की बात की चेतावनी देते हैं"]) },
     { groupId: "information", shape: "rectangle", colourRole: "information", heading: tx(["Rectangles", "चौकोर बोर्ड"]), accent: tx(["give information and directions", "जानकारी और दिशा बताते हैं"]) },
   ],
-  references: [refs.mvdr, refs.irc35, refs.irc67, refs.irc65, refs.act, refs.child, refs.speed, refs.circular],
+  references: [refs.mvdr, refs.irc35, refs.irc67, refs.irc65, refs.act88, refs.act, refs.child, refs.speed, refs.circular],
 };
 
-const content: RegionContent = { config, items: [...signs, ...lines, ...symbols, ...rules] };
+const content: RegionContent = { config, items: [...signs, ...lines, ...symbols, ...rules, ...driving] };
 export default content;
