@@ -1,0 +1,221 @@
+import type { ReactNode } from "react";
+import type { MarkingSpec } from "../content/schema";
+import { INK, polygon, useTokens } from "./shared";
+import { Vehicle } from "./Vehicle";
+
+type Dir = "left" | "straight" | "right";
+
+/** Painted lane arrow: a tapering stem with one head per direction. Origin is the foot; it points up. */
+export function LaneArrow({ dirs, x, y, k = 1, fill }: { dirs: Dir[]; x: number; y: number; k?: number; fill: string }) {
+  const straight = dirs.includes("straight");
+  const top = -62;
+  const side = (s: 1 | -1) => (
+    <path key={s} d={polygonPath([[s * -3.2, -18], [s * 3, -30], [s * 13, -37], [s * 13, -47], [s * 26, -31], [s * 13, -17], [s * 13, -27], [s * 3.2, -14]])} />
+  );
+  return (
+    <g fill={fill} transform={`translate(${x} ${y}) scale(${k})`}>
+      {straight ? <polygon points={polygon([[-4.6, 30], [4.6, 30], [3.1, top + 4], [-3.1, top + 4]])} />
+        : ([-1, 1] as const).filter((s) => dirs.includes(s < 0 ? "left" : "right")).map((s) => (
+          <polygon key={s} points={polygon([[s * -4.6, 30], [s * -3.4, -34], [s * 2, -46], [s * 13, -52], [s * 13, -62], [s * 27, -46], [s * 13, -30], [s * 13, -40], [s * 5, -34], [s * 3.4, -24], [s * 4.6, 30]])} />
+        ))}
+      {straight && <polygon points={polygon([[-12, top + 6], [12, top + 6], [0, top - 26]])} />}
+      {straight && dirs.includes("left") && side(-1)}
+      {straight && dirs.includes("right") && side(1)}
+    </g>
+  );
+}
+const polygonPath = (p: [number, number][]) => `M${p.map((a) => a.join(" ")).join("L")}Z`;
+
+export const BikeSymbol = ({ x, y, k = 1, stroke }: { x: number; y: number; k?: number; stroke: string }) => (
+  <g transform={`translate(${x} ${y}) scale(${k})`} fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="-17" cy="8" r="11" /><circle cx="17" cy="8" r="11" />
+    <path d="M-17 8-9 -9H10L17 8M-9 -9 0 8H-17M0 8 10 -9M-12 -14h7M-9 -9-9 -14M10 -9 8 -16h7" />
+  </g>
+);
+
+export function Marking({ spec }: { spec: MarkingSpec }) {
+  const { t, c } = useTokens();
+  const white = c("markWhite"), yellow = c("markYellow"), black = c("signBlack");
+  const road = (inner: ReactNode, sides = true) => (
+    <g>
+      <rect x={sides ? 22 : 0} width={sides ? 196 : 240} height="180" fill={c("asphalt")} />
+      {sides && <><rect width="22" height="180" fill={c("verge")} /><rect x="218" width="22" height="180" fill={c("verge")} /></>}
+      {inner}
+    </g>
+  );
+  const words = (lines: string[], lang: string, size: number, y: number, stretch = 1.7, fill = white) => (
+    <g transform={`translate(120 ${y}) scale(1 ${stretch})`}>
+      <text lang={lang} textAnchor="middle" fontFamily={t.fonts.road} fontWeight="700" fontSize={size} fill={fill}>
+        {lines.map((l, i) => <tspan key={i} x="0" y={(i - (lines.length - 1) / 2) * size * 0.98 + size * 0.33}>{l}</tspan>)}
+      </text>
+    </g>
+  );
+  const give = t.dashes.giveWay!;
+  const kx = 0.0229;
+
+  switch (spec.type) {
+    case "arrows": {
+      const n = spec.lanes.length;
+      const w = 196 / n;
+      return road(<>
+        {spec.lanes.slice(1).map((_, i) => <path key={i} d={`M${22 + w * (i + 1)} 0V180`} stroke={white} strokeWidth="3.4" strokeDasharray="22 11" />)}
+        {spec.lanes.map((d, i) => <LaneArrow key={i} dirs={d} x={22 + w * (i + 0.5)} y={118} k={1.08} fill={white} />)}
+      </>);
+    }
+    case "deflection": {
+      const s = spec.towards === "left" ? -1 : 1;
+      return road(<>
+        {[132, 52].map((y) => (
+          <path key={y} fill={white} transform={`translate(${120 - s * 14} ${y})`}
+            d={polygonPath([[-s * 4, 36], [-s * 3, 6], [s * 10, -18], [s * 3, -23], [s * 32, -42], [s * 29, -7], [s * 21, -12], [s * 6, 10], [s * 4, 36]])} />
+        ))}
+      </>);
+    }
+    case "words":
+      return road(<>
+        {spec.surface && <rect x="22" y="14" width="196" height="152" fill={c(spec.surface)} />}
+        {spec.ruled && <path d="M40 26H200M40 154H200" stroke={white} strokeWidth="4" />}
+        {spec.stopLines && <path d="M22 24H218M22 38H218" stroke={white} strokeWidth="7" />}
+        {words(spec.lines, spec.lang, spec.lines.length > 1 ? 36 : 54, spec.stopLines ? 108 : 90, spec.lines.length > 1 ? 1.45 : 1.8)}
+      </>);
+    case "zebra":
+      if (spec.zigzag) return road(<>
+        <rect y="8" width="22" height="58" fill={c("footpath")} /><rect x="218" y="8" width="22" height="58" fill={c("footpath")} />
+        {Array.from({ length: 9 }, (_, i) => <rect key={i} x={27 + i * 22} y="8" width="11" height="58" fill={white} />)}
+        <path d="M28 76H114" stroke={white} strokeWidth="4.6" />
+        {[29, 120, 211].map((x) => <path key={x} d={Array.from({ length: 5 }, (_, i) => `M${x + (i % 2 ? 3 : -3)} ${86 + i * 19}L${x + (i % 2 ? -3 : 3)} ${101 + i * 19}`).join("")} stroke={white} strokeWidth="3.4" />)}
+        <Vehicle kind="car" x={74} y={128} k={1.2} focus /><Vehicle kind="pedestrian" x={150} y={36} rotate={-90} k={1.4} />
+      </>);
+      return road(<>
+        <rect y="52" width="22" height="76" fill={c("footpath")} /><rect x="218" y="52" width="22" height="76" fill={c("footpath")} />
+        {Array.from({ length: 9 }, (_, i) => <rect key={i} x={27 + i * 22} y="52" width="11" height="76" fill={white} />)}
+        <Vehicle kind="pedestrian" x={62} y={90} rotate={90} focus k={1.5} />
+        {spec.beacons && [[11, 40], [229, 140]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="7" fill={yellow} stroke={INK} strokeWidth="1.2" />)}
+      </>);
+    case "box":
+      return road(<>
+        <rect width="240" height="180" fill={c("asphalt")} />
+        {[[0, 0], [190, 0], [0, 140], [190, 140]].map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="50" height="40" fill={c("footpath")} stroke={c("kerb")} strokeWidth="5" />)}
+        <clipPath id="in-box"><rect x="54" y="44" width="132" height="92" /></clipPath>
+        {spec.fill === "cross" ? <path d="M54 44 186 136M186 44 54 136" stroke={yellow} strokeWidth="5" /> : <g clipPath="url(#in-box)" stroke={yellow} strokeWidth="3.2">
+          {Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${-60 + i * 33} 136l92 -92M${-60 + i * 33} 44l92 92`} />)}
+        </g>}
+        <rect x="54" y="44" width="132" height="92" fill="none" stroke={yellow} strokeWidth="4.6" />
+      </>, false);
+    case "hump":
+      if (spec.style === "yellow_black") return road(<>
+        <clipPath id="in-hump"><rect x="22" y="60" width="196" height="56" /></clipPath>
+        <rect x="22" y="60" width="196" height="56" fill={yellow} />
+        <g clipPath="url(#in-hump)" stroke={black} strokeWidth="10">{Array.from({ length: 13 }, (_, i) => <path key={i} d={`M${-24 + i * 22} 122l44 -68`} />)}</g>
+        <Vehicle kind="car" x={70} y={150} focus k={1.1} />
+      </>);
+      return road(<>
+        <rect x="22" y="62" width="196" height="56" fill="#3e4144" />
+        <path d="M22 62H218M22 118H218" stroke="#000" strokeOpacity=".35" />
+        {Array.from({ length: 16 }, (_, i) => <g key={i} fill={white}><rect x={22 + i * 12.25} y={i % 2 ? 68 : 80} width="12.25" height="12" /><rect x={22 + i * 12.25} y={i % 2 ? 92 : 104} width="12.25" height="12" /></g>)}
+        {[60, 100, 140, 180].map((x) => <path key={x} d={`M${x - 9} 164h18L${x} 128z`} fill={white} />)}
+      </>);
+    case "bus_box":
+      return (
+        <g>
+          <rect width="240" height="180" fill={c("verge")} /><path d="M74 0H226V180H74V172L40 150V70L74 44Z" fill={c("asphalt")} />
+          <path d="M154 0V180" stroke={white} strokeWidth="3" strokeDasharray="16 12" /><path d="M75 60V172" stroke={white} strokeWidth="2.4" strokeDasharray="8 6" />
+          <rect x="77" y="6" width="74" height="50" fill={yellow} /><path d="M80 52C98 50 112 42 113 28" fill="none" stroke={c("asphalt")} strokeWidth="9" /><path d="M99 30 113 11 127 30Z" fill={c("asphalt")} />
+          <path d="M77 66H151M77 74H151" stroke={white} strokeWidth="3.6" strokeDasharray="8 5" />
+          <text lang={spec.lang} x="114" y="146" textAnchor="middle" fontFamily={t.fonts.road} fontWeight="700" fontSize="19" fill={white}>{spec.word}</text>
+          <path d="M104 153H124L114 173Z" fill="none" stroke={white} strokeWidth="2.6" />
+          <Vehicle kind="bus" x={57} y={110} /><Vehicle kind="car" x={114} y={103} focus />
+        </g>
+      );
+    case "bus_lane_lines":
+      return road(<>
+        {spec.lines.map((l, i) => <rect key={i} x={106 + i * 6} width="5" height="180" fill={c(l)} />)}
+        <path d="M46 24H88M46 152H88" stroke={c(spec.ticks)} strokeWidth="6" />
+        <Vehicle kind="bus" x={67} y={88} k={1.25} /><Vehicle kind="car" x={168} y={104} k={1.3} focus />
+      </>);
+    case "red_surface":
+      return road(<>
+        {[8, 122].map((y) => <g key={y}><rect x="22" y={y} width="96" height="50" fill={c("markRed")} /><path d={[10, 20, 30, 40].map((d) => `M22 ${y + d}H118`).join("")} stroke="#000" strokeOpacity=".22" /></g>)}
+        <path d="M120 0V180" stroke={white} strokeWidth="3.4" /><Vehicle kind="car" x={70} y={90} focus k={1.2} /><Vehicle kind="car" x={170} y={60} rotate={180} k={1.2} />
+      </>);
+    case "side_triangles":
+      return road(<>
+        <path d="M120 0V180" stroke={white} strokeWidth="3.4" strokeDasharray="22 14" />
+        {[14, 34, 74, 94, 134, 154].map((y) => <path key={y} d={`M26 ${y}v14l22 -7zM214 ${y}v14l-22 -7z`} fill={white} />)}
+        <Vehicle kind="car" x={82} y={112} focus k={1.2} />
+      </>);
+    case "merge_pair": {
+      const arrow = (x: number, y: number, s: 1 | -1) => (
+        <g key={`${x}-${y}`}><path d={`M${x} ${y}C${x - s * 9} ${y - 14} ${x - s * 6} ${y - 28} ${x + s * 6} ${y - 34}`} fill="none" stroke={white} strokeWidth="5.4" /><path d={`M${x - s * 1} ${y - 42}L${x + s * 18} ${y - 41}L${x + s * 8} ${y - 25}Z`} fill={white} /></g>
+      );
+      return (
+        <g>
+          <rect width="240" height="180" fill={c("verge")} /><path d="M20 180 72 0H218V180Z" fill={c("asphalt")} />
+          <path d="M168 0V180" stroke={white} strokeWidth="3.4" strokeDasharray="22 14" /><path d="M94 180 112 60" stroke={white} strokeWidth="3" strokeDasharray="16 16" />
+          {arrow(62, 118, 1)}{arrow(136, 142, -1)}{arrow(84, 58, 1)}{arrow(146, 76, -1)}
+          <Vehicle kind="car" x={58} y={152} rotate={12} focus k={0.95} />
+        </g>
+      );
+    }
+    case "bars":
+      return road(<>{Array.from({ length: 6 }, (_, i) => <rect key={i} x="26" y={22 + i * 25} width="188" height="8.5" fill={yellow} />)}</>);
+    case "hatch":
+      return road(<>
+        <clipPath id="in-hatch"><path d="M120 6 154 168H86Z" /></clipPath>
+        <path d="M120 6 154 168H86Z" fill="none" stroke={white} strokeWidth="4" strokeLinejoin="round" />
+        <g clipPath="url(#in-hatch)" stroke={white} strokeWidth="9" fill="none">{Array.from({ length: 6 }, (_, i) => <path key={i} d={`M76 ${70 + i * 28}l44 -28 44 28`} />)}</g>
+        <Vehicle kind="car" x={56} y={128} focus /><Vehicle kind="car" x={184} y={76} />
+      </>);
+    case "ladder":
+      return road(<>
+        <g stroke={white} strokeWidth="7">{Array.from({ length: 8 }, (_, i) => <path key={i} d={`M104 ${20 + i * 26}L136 ${-4 + i * 26}`} />)}</g>
+        <path d="M103 0V180M137 0V180" stroke={white} strokeWidth="4" />
+        <Vehicle kind="car" x={62} y={124} focus k={1.2} /><Vehicle kind="car" x={178} y={62} rotate={180} k={1.2} />
+      </>);
+    case "stop_line":
+      return road(<>
+        <path d="M120 78V180" stroke={white} strokeWidth="3.6" /><rect x="26" y="70" width="92" height="8" fill={white} />
+        {Array.from({ length: 9 }, (_, i) => <rect key={i} x={27 + i * 22} y="14" width="11" height="34" fill={white} />)}
+        <Vehicle kind="car" x={72} y={110} k={1.35} focus />
+      </>);
+    case "give_way_line":
+      return road(<>
+        <path d="M120 60V180" stroke={white} strokeWidth="3.6" />
+        <path d="M26 42H116.5M26 56H116.5" stroke={white} strokeWidth="5" strokeDasharray={`${give.mark * kx} ${give.gap * kx}`} />
+        {spec.triangle !== false && <path d="M58 86H86L72 166Z" fill="none" stroke={white} strokeWidth="5" strokeLinejoin="miter" />}
+        <path d="M22 0H218V30H22Z" fill="#000" fillOpacity=".08" />
+      </>);
+    case "bicycle_lane":
+      return road(<>
+        <rect x="22" width="72" height="180" fill={c(spec.surface ?? "markGreen")} /><path d="M94 0V180" stroke={c(spec.line ?? "markWhite")} strokeWidth={spec.line ? 6 : 4} />
+        <BikeSymbol x={57} y={90} k={1.05} stroke={white} /><Vehicle kind="car" x={158} y={96} k={1.35} />
+      </>);
+    case "bus_lane":
+      return road(<>
+        <path d="M112 0V180" stroke={white} strokeWidth="4.4" />
+        <g transform="translate(67 118) scale(1 1.4)"><text lang={spec.lang} textAnchor="middle" fontFamily={t.fonts.road} fontWeight="700" fontSize="28" fill={white}>{spec.word.map((l, i) => <tspan key={i} x="0" y={i * 27}>{l}</tspan>)}</text></g>
+        <Vehicle kind="bus" x={67} y={44} k={1.25} focus /><Vehicle kind="car" x={166} y={104} k={1.3} />
+      </>);
+    case "roundel":
+      return road(<><ellipse cx="120" cy="90" rx="46" ry="66" fill="none" stroke={white} strokeWidth="9" />{words([spec.value], "en", 50, 90, 1.7)}</>);
+    case "parking_bay":
+      return road(<>
+        <rect x="22" width="196" height="26" fill={c("footpath")} /><rect x="22" y="24" width="196" height="5" fill={c("kerb")} />
+        <rect x="52" y="30" width="136" height="104" fill={c(spec.surface)} />
+        <path d="M52 30V134H188V30" fill="none" stroke={white} strokeWidth="4" />
+        {spec.vehicle && <Vehicle kind={spec.vehicle} x={120} y={66} k={1.7} focus />}
+        {words([spec.word], spec.lang, 24, spec.vehicle ? 116 : 84, spec.vehicle ? 1.05 : 1.5)}
+      </>);
+    case "object_stripes":
+      return (
+        <g>
+          <rect width="240" height="180" fill={c("verge")} /><path d="M0 180 70 118H170L240 180Z" fill={c("asphalt")} />
+          <path d="M20 18H220V44H20Z" fill={c("kerb")} stroke={INK} strokeOpacity=".3" />
+          <clipPath id="in-pier"><rect x="94" y="44" width="52" height="96" /></clipPath>
+          <rect x="94" y="44" width="52" height="96" fill={yellow} />
+          <g clipPath="url(#in-pier)" stroke={black} strokeWidth="11">{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M80 ${20 + i * 31}l80 -80`} />)}</g>
+          <rect x="94" y="44" width="52" height="96" fill="none" stroke={INK} strokeWidth="1.5" />
+        </g>
+      );
+  }
+}

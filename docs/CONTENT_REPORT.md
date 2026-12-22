@@ -1,0 +1,96 @@
+# Content report
+
+Phase 0 seed (2026-12-21). From Phase 1 on, `npm run validate` regenerates the validator sections of this file (errors, warnings, verified vs needs_review counts per region × tab). The **Source conflicts** log below is kept by hand and appended to in every phase.
+
+## Validator results
+
+_Written by `npm run validate`. Do not edit this section by hand._
+
+### Errors (0)
+
+None.
+
+### Warnings (0)
+
+None.
+
+### Review status
+
+| Region | Tab | Verified | Being checked | Hindi not yet reviewed |
+|---|---|---|---|---|
+| india | signs | 0 | 27 | 27 |
+| india | lines | 19 | 0 | 19 |
+| india | symbols | 17 | 0 | 17 |
+| india | rules | 20 | 2 | 22 |
+| singapore | signs | 26 | 2 | 28 |
+| singapore | lines | 14 | 0 | 14 |
+| singapore | symbols | 13 | 3 | 16 |
+| singapore | rules | 16 | 2 | 18 |
+
+## Source conflicts (spec vs primary source, or primary vs primary)
+
+Rule: when a primary source contradicts the spec, the source wins. Details and evidence in [SPEC_REVIEW.md](SPEC_REVIEW.md); source keys in [SOURCES.md](SOURCES.md).
+
+| # | Region | Spec / other claim | What the source says | Source keys | Resolution |
+|---|---|---|---|---|---|
+| C1 | EUR | Convention on Road Signs and Signals "1968, as amended" | Replaced in full on 12 Nov 2026 (all parties except Chile, Netherlands) | EU-CN170-2026, EU-CN682-2025 | Europe sign codes from the 2006 text are `✔*` until re-mapped. |
+| C2 | EUR | Sweden, Poland, Greece use amber-ground warning triangles | Not confirmed from a national primary; Finland confirmed | EU-SE-VMF, EU-PL-2310, EU-FI-TRAFICOM-A | Scope note wording `needs_review`. |
+| C3 | EUR | No zigzags (implied by "UK zigzags out of scope") | Convention/Protocol has a **yellow** no-parking zigzag (often at bus stops); no white crossing zigzag | EU-VCRSS-2006 | Add as Europe line concept if wanted. |
+| C4 | SG | Warning signs are red-bordered triangles | Some are rectangular plates; work-zone warnings are orange diamonds | SG-TP-BTT | Grammar heading: "Most warning signs are red triangles". |
+| C5 | SG | (Example item) single yellow zigzag — no mention of pick-up/drop-off | Immediate pick-up/drop-off allowed | SG-TP-BTT §53(f), SG-OM-DRIVE | Add exception to the item. |
+| C6 | SG | Double yellow kerb lines "no parking at any time" | True, but immediate pick-up/drop-off is still allowed; not a no-stopping line | SG-OM-DRIVE, SG-SSO-R20 | Wording must not say "no stopping". |
+| C7 | SG | OneMotoring Parking URL in example item | Page moved to `/home/owning/ongoing-car-costs/parking.html` (old URL redirects) | SG-OM-PARK | Use new URL. |
+| C8 | US | Warning signs are black-on-yellow diamonds | School/school-bus warnings must be fluorescent yellow-green; pedestrian/bicycle may be | US-TMUTCD25 2C.02 | Add a second warning colour token. |
+| C9 | US | "Railroad" crossing signs | 11th Ed. terminology is "Grade Crossing" | US-TMUTCD25 | Use "Grade crossing" in Full mode; "railway crossing" fine in Simple. |
+| C10 | US | (primary vs primary) CA Driver Handbook: single solid yellow marks a two-way centre | MUTCD Standard: single solid yellow shall not be used as a centre line on two-way roads | US-CA-DH vs US-TMUTCD25 3B.01 | Follow MUTCD; don't teach "single yellow = centre line". |
+| C11 | US | Emergency vehicles: pull to the right | FL law: "closest edge of the curb" | US-FL-316126 | Simple text: "pull to the side, usually the right, and stop". |
+| C12 | IN | IRC:99-2018 (no revision tag) | It is the First Revision | IN-IRC99 | Fix citation. |
+| C13 | IN | Yellow = continuous centre/barrier lines | White continuous lines are also non-crossable; yellow centre lines on 3–4-lane undivided roads | IN-IRC35 Table A.1, Table 4.3; IN-MVDR2017 6(4) | Teach "solid line of either colour: don't cross". |
+| C14 | IN | (primary internal) IRC:35 §2.6.2 vs Table A.1 colours; §11.4.2 zigzag numbering vs Table A.3 | Inconsistent within the code | IN-IRC35 | Prefer Annexure tables; flag in item notes. |
+| C15 | IN | Black-and-yellow hazard markings on kerbs | Black-and-yellow is for obstructions in the road; kerbs are black-and-white | IN-IRC35 §14.2.1–14.2.4 | Fix content. |
+| C16 | IN | Yellow box junctions "where used" | National standard and regulation | IN-IRC35 §9.1.11, IN-MVDR2017 22(1)(viii) | Include for India. |
+| C17 | IN | Pedestrians look right first | Official sources conflict (Goa SCERT right-first; Kolkata Traffic Police left-first) | see india research | `needs_review`; decision needed. |
+| C18 | MY | ATJ 2A/85, 2B/85, 2D/85 | Superseded by Pindaan 2019 editions | MY-ATJ2A, MY-ATJ2B, MY-ATJ2D | Cite 2019 editions. |
+| C19 | MY | Guide signs green on toll expressways | Green on roads managed by Lembaga Lebuhraya Malaysia | MY-ATJ2B §1C.3.2 | Fix wording. |
+| C20 | MY | (Brief assumption) yellow centre lines | Centre lines, incl. double, are white | MY-ATJ2D Table 3.1 | Line-colour card per ATJ 2D. |
+| C21 | MY | Stop / give way wording | Stop = "BERHENTI" only; give way = triangle with optional "BERI LALUAN" plate | MY-ATJ2A, MY-ATJ2B | Draw accordingly. |
+| C22 | MY | Animal signs (tapir suggested in brief) | Cattle, horse with rider, deer, elephant; no tapir | MY-ATJ2A | Use drawn animals only. |
+| C23 | AU | School zones 40 km/h (common assumption) | Limit is whatever the sign shows; SA "when children present" | AU-ARR r23 | `Local Rules Vary`. |
+| C24 | AU | U-turns at lights banned unless signed (national) | Victoria: allowed unless a No U-turn sign | AU-VIC-RR r40 | `Local Rules Vary`. |
+| C25 | AU | Double solid centre lines: never cross | NSW handbook allows crossing to enter/leave the road; model and Vic rules don't | AU-NSW-RUH vs AU-VIC-RR | `Local Rules Vary`; check NSW statute. |
+| C26 | AU | Road-works signs orange | Not confirmed from free sources | AU-QLD-MUTCD3 | Don't draw orange until AS 1742.3 checked. |
+| C27 | IN | Helmets required for rider and passenger (treated as `✔` in the Phase 0 inventory) | Reg 5(9) applies only "wherever provided by or under the law"; the 2019 Act's s.44 is not in the S.O. 3110(E) commencement list | IN-MVDR2017 5(9), IN-SO3110 | Card is `needs_review` until the start date is confirmed. |
+| C28 | IN | One yellow kerb line = no parking at certain hours | IRC:35 §13.2.2 says certain hours; reg 22(2)(j) bans parking at a continuous yellow line and mentions no hours | IN-IRC35, IN-MVDR2017 | Card states both, and says not to park if no times are shown. |
+| C29 | SG | Double zigzag: no stopping at any time | True, but a driver held up by traffic is excepted | SG-SSO-R33 Schedule Part III | Shown as an exception in Full Rule Mode. |
+| C30 | SG | One solid white line: never cross (true in India) | May be crossed when the road ahead is clear and safe; the ban is on parking, both sides, at all times | SG-TP-BTT §53(b) | Card teaches the Singapore rule. A strong Compare item for Phase 4. |
+| C31 | SG | Flashing amber: slow down and take care | The handbook says the lights are out of order, and to give way to the right; the law only says slow down, take care, pedestrians first | SG-TP-BTT §58, SG-SSO-R33 r.11(k)(viii) | Card follows the handbook, cites both. |
+| C32 | SG | Full-day bus lanes end at 8 pm (LTA 2014 brochure) | 7.30 am to 11 pm | SG-SSO-R33 r.8(1A), SG-TP-BTT §54(b) | Law wins; the brochure is not cited. |
+| C33 | SG | Yellow box has a hatch of many lines | The handbook shows one X from corner to corner | SG-TP-BTT §53(k) | Drawn as a single X. |
+| C34 | SG | No overtaking sign as arrows (India) | Two cars side by side | SG-TP-BTT p. 13 | Own drawing. |
+| C35 | SG | Bus lanes are part-day or full-day | A third type, the bus-only lane (red line, all times), was added on 20 April 2026. The handbook, dated 2 January 2026, does not have it | SG-SSO-R33 r.7(11AA), r.8(1B) | Added as its own card. |
+
+## Coverage at end of Phase 0
+
+From [CONTENT_INVENTORY.md](CONTENT_INVENTORY.md) (85 master concepts per region):
+
+| Region | ✔ | ✔* | ? | — |
+|---|---|---|---|---|
+| IN | 41 | 13 | 14 | 17 |
+| US | 70 | 0 | 3 | 12 |
+| AU | 59 | 0 | 13 | 13 |
+| SG | 61 | 0 | 11 | 13 |
+| EUR | 47 | 12 | 11 | 15 |
+| MY | 49 | 0 | 24 | 12 |
+
+US `✔` cells for signs and markings rest on the Texas MUTCD as a proxy for the national MUTCD (FHWA unreachable).
+
+## Singapore: what was left out, and why
+
+| Item | Reason |
+|---|---|
+| Painted STOP, GIVE WAY, SCHOOL and KEEP CLEAR | Not found in a primary source |
+| Hospital and fuel signs, crossbuck, "no U-turn" sign, coloured kerbs, solid line beside broken line | Not found. U-turns are banned unless a sign allows them, so there is a "U-turn allowed" card instead |
+| Red bars across the lane (no parking between start and end) | Confirmed in R 20 r. 22(k) and the R 33 Schedule, but the picture could not be opened. Can be added if wanted |
+| Pictures for the speed camera sign and the disabled drivers' parking lot | The words are confirmed, the design was not seen, so the cards show the neutral outline |
+
+Page numbers for the Basic Theory handbook are the printed ones; the PDF's own count is one higher.

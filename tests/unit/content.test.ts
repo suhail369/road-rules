@@ -1,0 +1,74 @@
+import { describe, expect, it } from "vitest";
+import india from "../../src/content/regions/india";
+import singapore from "../../src/content/regions/singapore";
+import type { ContentItem } from "../../src/content/schema";
+import { validateRegion } from "../../src/content/validate";
+import { roundaboutPath } from "../../src/features/Roundabout";
+import { pickVoice } from "../../src/features/speech";
+
+const { config, items } = india;
+const base = items.find((i) => i.id === "india-lines-broken-line")!;
+const sign = items.find((i) => i.id === "india-signs-stop-sign")!;
+const check = (change: Partial<ContentItem>, from = base) => validateRegion(config, [{ ...from, ...change }]);
+
+describe.each([["India", india], ["Singapore", singapore]])("%s content", (_name, { config, items }) => {
+  it("has no validation errors or warnings", () => {
+    const r = validateRegion(config, items);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([]);
+    expect(r.items).toHaveLength(items.length);
+  });
+  it("covers all four tabs", () => expect(new Set(items.map((i) => i.tab)).size).toBe(4));
+});
+
+describe("evidence", () => {
+  it("never draws a sign or marking whose official picture we have not seen", () => {
+    for (const slug of ["signs-speed-camera-sign", "symbols-accessible-parking-bay"]) {
+      const i = singapore.items.find((x) => x.id === `singapore-${slug}`)!;
+      expect([i.visual.kind, i.reviewStatus]).toEqual(["pending", "needs_review"]);
+    }
+  });
+  it("never marks a sign verified while its design rests on the replaced 2012 code", () => {
+    expect(items.filter((i) => i.sources.some((s) => s.title.startsWith("IRC:67-2012")) && i.reviewStatus === "verified")).toEqual([]);
+  });
+});
+
+describe("validator catches", () => {
+  const cases: [string, () => ReturnType<typeof validateRegion>, RegExp][] = [
+    ["duplicate ids", () => validateRegion(config, [base, base]), /duplicate id/],
+    ["wrong id prefix", () => check({ id: "india-signs-broken-line" }), /prefix/],
+    ["vary without a note", () => check({ localRulesVary: true, localNote: undefined }), /localNote/],
+    ["verified without a primary source", () => check({ sources: base.sources.map((s) => ({ ...s, primary: false })) }), /primary source/],
+    ["needs_review without a note", () => check({ reviewStatus: "needs_review" }), /reviewNote/],
+    ["a colour outside the tokens", () => check({ visual: { kind: "sign", spec: { faces: [{ shape: "circle", fill: "#ff0000" as never, border: "signRed" }] } } }), /visual/],
+    ["a raw colour hidden in text", () => check({ visual: { kind: "sign", spec: { faces: [{ shape: "circle", fill: "signRed", border: "signRed", legend: { lines: ["#ff0000"], lang: "en", colour: "signWhite" } }] } } }), /hard-codes/],
+    ["a colour the region does not define", () => check({ visual: { kind: "sign", spec: { faces: [{ shape: "diamond", fill: "signOrange", border: "signBlack" }] } } }), /signOrange is not in/],
+    ["an unknown dash", () => check({ visual: { kind: "road", spec: { lines: [{ at: 0.5, colour: "markWhite", pattern: "broken", dash: "nope" }] } } }), /dash/],
+    ["a sign outside the region's grammar", () => check({ grammar: { shape: "diamond", colourRole: "yellow" } }, sign), /grammar/],
+    ["a subcategory from another tab", () => check({ subcategory: "warning" }), /subcategory/],
+  ];
+  it.each(cases)("%s", (_n, run, msg) => expect(run().errors.join("\n")).toMatch(msg));
+
+  it("long, multi-sentence and banned Simple text", () => {
+    const w = check({ simple: { text: { en: `One. Two. Motorist ${"word ".repeat(30)}.`, hi: "वाहन रोकें।" } } }).warnings.join("\n");
+    expect(w).toMatch(/3 sentences/); expect(w).toMatch(/33 words/); expect(w).toMatch(/"motorist"/); expect(w).toMatch(/"वाहन"/);
+  });
+  it("missing Hindi", () => expect(check({ title: { en: "Broken line" } }).warnings.join()).toMatch(/no Hindi for title/));
+});
+
+describe("voice choice", () => {
+  const v = (lang: string) => ({ lang }) as SpeechSynthesisVoice;
+  it("prefers the exact voice, then the same language", () => {
+    expect(pickVoice([v("en-US"), v("en-IN")], "en", "en-IN")?.lang).toBe("en-IN");
+    expect(pickVoice([v("en-US")], "en", "en-IN")?.lang).toBe("en-US");
+    expect(pickVoice([v("hi_IN")], "hi", "en-IN")?.lang).toBe("hi_IN");
+  });
+  it("never reads Hindi with an English voice", () => expect(pickVoice([v("en-US"), v("en-IN")], "hi", "en-IN")).toBeNull());
+});
+
+it("roundabout runs clockwise when traffic keeps left, the other way when it keeps right", () => {
+  expect(roundaboutPath("left")).toContain("0 1 1");
+  expect(roundaboutPath("right")).toContain("0 1 0");
+  expect(roundaboutPath("left").startsWith("M107")).toBe(true);
+  expect(roundaboutPath("right").startsWith("M133")).toBe(true);
+});

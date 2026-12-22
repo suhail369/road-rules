@@ -1,0 +1,245 @@
+/**
+ * Content schema. Zod is the single source of truth; the TypeScript types are inferred from it.
+ *
+ * Two additions to Build Spec v2 (see docs/DECISIONS.md, D2):
+ *  - every text shown to users is a LocalText { en, hi? }
+ *  - each item carries hiReview, because a verified rule can still have an unchecked translation
+ */
+import { z } from "zod";
+
+import { LANGS, REGION_IDS, SUBCATEGORIES, TAB_IDS } from "./constants";
+export { LANGS, REGION_IDS, SUBCATEGORIES, TAB_IDS };
+
+const ALL_SUBCATEGORIES = [
+  ...SUBCATEGORIES.signs, ...SUBCATEGORIES.lines, ...SUBCATEGORIES.symbols, ...SUBCATEGORIES.rules,
+] as const;
+
+export const LocalText = z.strictObject({ en: z.string().min(1), hi: z.string().min(1).optional() });
+
+/** Names of colours in a region's token file. Specs can only use these names, never raw colours. */
+export const COLOUR_TOKENS = [
+  "signRed", "signBlue", "signDeepBlue", "signGreen", "signBrown", "signYellow", "signOrange", "signWhite", "signBlack",
+  "asphalt", "markWhite", "markYellow", "markBlue", "markGreen", "markRed", "kerb", "verge", "footpath",
+] as const;
+export const ColourToken = z.enum(COLOUR_TOKENS);
+
+export const SignShape = z.enum([
+  "octagon", "inverted_triangle", "triangle", "circle", "diamond",
+  "rectangle", "square", "pentagon", "pennant", "crossbuck", "none",
+]);
+
+// ---------------------------------------------------------------- visuals
+
+export const PICTOGRAMS = [
+  "pedestrian_crossing", "school_children", "curve_left", "slippery_road", "men_at_work", "gate", "train",
+  "cattle", "deer", "horn", "letter_p", "u_turn", "overtake", "two_way_arrows", "oncoming_priority",
+  "arrow_left", "arrow_down_left", "hospital_bed", "fuel_pump", "bus_lane_board", "no_entry_bar",
+  "block_ahead", "block_left", "block_right", "block_keep_left", "block_split", "block_turn_left", "block_turn_right",
+  "no_turn_left", "no_turn_right", "two_cars", "bend_left", "bend_right", "walker_lines", "children_pair", "elders",
+  "car_skid", "horse", "steam_train", "u_turn_arch", "bus_side", "bus_exit", "sun", "exclamation",
+] as const;
+
+export const SignFace = z.strictObject({
+  shape: SignShape,
+  fill: ColourToken,
+  border: ColourToken,
+  /** Thin contrasting line outside the border, as on a STOP sign. */
+  outline: ColourToken.optional(),
+  /** Words on the sign face, exactly as the real sign shows them. Not translated. */
+  legend: z.strictObject({ lines: z.array(z.string()).min(1).max(5), lang: z.string(), colour: ColourToken, /** Coloured panel behind the words. */ panel: ColourToken.optional() }).optional(),
+  pictogram: z.strictObject({ name: z.enum(PICTOGRAMS), colour: ColourToken }).optional(),
+  /** Red bars drawn over the symbol. */
+  /** "single" runs bottom-left to top-right, "single_down" top-left to bottom-right. */
+  bar: z.enum(["single", "single_down", "cross"]).optional(),
+  /** Rectangles only: width and height out of 100. Words and symbol are fitted inside. */
+  size: z.tuple([z.number().min(20).max(100), z.number().min(20).max(100)]).optional(),
+  /** Rectangles only: symbol above the words, or beside them. */
+  layout: z.enum(["column", "row"]).optional(),
+  /** Coloured square behind the sign, as on Singapore zone signs. */
+  backing: ColourToken.optional(),
+  /** Word plate fixed under the sign. */
+  plate: z.strictObject({ lines: z.array(z.string()).min(1).max(3), lang: z.string(), fill: ColourToken, colour: ColourToken }).optional(),
+  /** Speed limit disc fixed under the sign. */
+  limit: z.string().optional(),
+  /** Red count-down stripes on the post plate at railway crossings. */
+  postStripes: z.number().int().min(1).max(3).optional(),
+});
+export const SignSpec = z.strictObject({ faces: z.array(SignFace).min(1).max(3) });
+
+export const VehicleKind = z.enum(["car", "bus", "motorcycle", "bicycle", "auto", "ambulance", "pedestrian"]);
+
+export const LineSpec = z.strictObject({
+  /** Position across the road: 0 = left kerb, 1 = right kerb. */
+  at: z.number().min(0).max(1),
+  colour: ColourToken,
+  pattern: z.enum(["solid", "broken", "zigzag"]),
+  /** Key into tokens.dashes; required for broken lines. */
+  dash: z.string().optional(),
+  count: z.union([z.literal(1), z.literal(2)]).default(1),
+  /** Key into tokens.widths. */
+  width: z.string().default("line"),
+  /** Word painted in the middle of the line, as on Indian zigzags. */
+  word: z.string().optional(),
+});
+const Mover = z.strictObject({
+  kind: VehicleKind,
+  at: z.number().min(0).max(1),
+  y: z.number().min(0).max(1),
+  heading: z.enum(["up", "down"]),
+});
+const MovePath = z.strictObject({
+  from: z.strictObject({ at: z.number(), y: z.number() }),
+  to: z.strictObject({ at: z.number(), y: z.number() }),
+  allowed: z.boolean(),
+});
+/** A straight road seen from above, drawn from the region's tokens. */
+export const RoadSegmentSpec = z.strictObject({
+  lines: z.array(LineSpec),
+  leftEdge: z.enum(["verge", "footpath", "median"]).default("verge"),
+  rightEdge: z.enum(["verge", "footpath", "median"]).default("verge"),
+  kerbPaint: z.enum(["plain", "yellow", "black_white"]).default("plain"),
+  vehicles: z.array(Mover).default([]),
+  moves: z.array(MovePath).default([]),
+  /** Small direction arrows showing which way each lane flows. */
+  flow: z.array(z.strictObject({ at: z.number(), heading: z.enum(["up", "down"]) })).default([]),
+});
+
+/** A single painted marking in one lane. */
+export const MarkingSpec = z.discriminatedUnion("type", [
+  z.strictObject({ type: z.literal("arrows"), lanes: z.array(z.array(z.enum(["left", "straight", "right"])).min(1)).min(1).max(3) }),
+  z.strictObject({ type: z.literal("deflection"), towards: z.enum(["left", "right"]) }),
+  z.strictObject({ type: z.literal("words"), lines: z.array(z.string()).min(1).max(2), lang: z.string(), surface: ColourToken.optional(), ruled: z.boolean().default(false), stopLines: z.boolean().default(false) }),
+  z.strictObject({ type: z.literal("zebra"), beacons: z.boolean().default(false), zigzag: z.boolean().default(false) }),
+  z.strictObject({ type: z.literal("box"), fill: z.enum(["hatch", "cross"]).default("hatch") }),
+  z.strictObject({ type: z.literal("hump"), style: z.enum(["checks", "yellow_black"]).default("checks") }),
+  z.strictObject({ type: z.literal("bus_box"), word: z.string(), lang: z.string() }),
+  z.strictObject({ type: z.literal("bus_lane_lines"), lines: z.array(ColourToken).min(1).max(2), ticks: ColourToken }),
+  z.strictObject({ type: z.literal("red_surface") }),
+  z.strictObject({ type: z.literal("side_triangles") }),
+  z.strictObject({ type: z.literal("merge_pair") }),
+  z.strictObject({ type: z.literal("bars") }),
+  z.strictObject({ type: z.literal("hatch") }),
+  z.strictObject({ type: z.literal("ladder") }),
+  z.strictObject({ type: z.literal("stop_line") }),
+  z.strictObject({ type: z.literal("give_way_line"), triangle: z.boolean().default(true) }),
+  z.strictObject({ type: z.literal("bicycle_lane"), surface: ColourToken.default("markGreen"), line: ColourToken.default("markWhite") }),
+  z.strictObject({ type: z.literal("bus_lane"), word: z.array(z.string()), lang: z.string() }),
+  z.strictObject({ type: z.literal("roundel"), value: z.string() }),
+  z.strictObject({ type: z.literal("parking_bay"), word: z.string(), lang: z.string(), surface: ColourToken, vehicle: VehicleKind.optional() }),
+  z.strictObject({ type: z.literal("object_stripes") }),
+]);
+
+const Point = z.strictObject({ x: z.number(), y: z.number() });
+/** A rule diagram. Positions are written per region for its own traffic side; the SVG is never flipped. */
+export const SceneSpec = z.strictObject({
+  layout: z.enum(["straight", "crossroads", "side_road", "roundabout", "divider_gap", "level_crossing", "hill", "signals", "gear"]),
+  /** Lamps for the "signals" layout and for a signal head beside a junction. */
+  signals: z.array(z.strictObject({
+    lamp: z.enum(["red", "amber", "green", "green_arrow_left", "red_arrow_right", "amber_arrow_right", "green_arrow_right", "bus_b"]), flashing: z.boolean().default(false),
+  })).optional(),
+  gear: z.enum(["seatbelt", "helmet", "horn", "bicycle_helmet", "look_both_ways", "look_right_first", "school_zone"]).optional(),
+  actors: z.array(z.strictObject({
+    kind: VehicleKind, x: z.number(), y: z.number(), rotate: z.number().default(0), focus: z.boolean().default(false),
+  })).default([]),
+  paths: z.array(z.strictObject({ points: z.array(Point).min(2).max(4), allowed: z.boolean(), step: z.number().int().optional() })).default([]),
+  crossing: z.boolean().default(false),
+  animated: z.boolean().default(false),
+});
+
+export const VisualSpec = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("sign"), spec: SignSpec }),
+  z.strictObject({ kind: z.literal("road"), spec: RoadSegmentSpec }),
+  z.strictObject({ kind: z.literal("marking"), spec: MarkingSpec }),
+  z.strictObject({ kind: z.literal("scene"), spec: SceneSpec }),
+  z.strictObject({ kind: z.literal("pending") }),
+]);
+
+// ---------------------------------------------------------------- content
+
+export const SourceRef = z.strictObject({
+  title: z.string(),
+  publisher: z.string(),
+  edition: z.string().optional(),
+  section: z.string().optional(),
+  url: z.url().optional(),
+  accessed: z.iso.date(),
+  primary: z.boolean(),
+  note: z.string().optional(),
+});
+
+export const ContentItem = z.strictObject({
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  conceptId: z.string().regex(/^[a-z0-9]+(_[a-z0-9]+)*$/),
+  region: z.enum(REGION_IDS),
+  tab: z.enum(TAB_IDS),
+  subcategory: z.enum(ALL_SUBCATEGORIES),
+  title: LocalText,
+  grammar: z.strictObject({ shape: SignShape, colourRole: z.string() }).optional(),
+  colorPatternTag: LocalText,
+  simple: z.strictObject({ text: LocalText, speechText: LocalText.optional() }),
+  full: z.strictObject({
+    rule: LocalText,
+    exceptions: z.array(LocalText).optional(),
+    timing: LocalText.optional(),
+    scope: LocalText.optional(),
+  }),
+  localRulesVary: z.boolean(),
+  localNote: LocalText.optional(),
+  visual: VisualSpec,
+  altText: LocalText,
+  sources: z.array(SourceRef),
+  reviewStatus: z.enum(["verified", "needs_review"]),
+  reviewNote: LocalText.optional(),
+  hiReview: z.enum(["draft", "reviewed"]).default("draft"),
+});
+
+export const RegionTokens = z.strictObject({
+  /** Only the colours this region uses. The validator rejects a drawing that names a missing one. */
+  colours: z.partialRecord(ColourToken, z.string().regex(/^#[0-9a-f]{6}$/)),
+  /** Border width as a share of sign size. */
+  borderRatio: z.strictObject({ circle: z.number(), triangle: z.number(), octagon: z.number(), rectangle: z.number() }),
+  /** Road paint widths in millimetres. */
+  widths: z.record(z.string(), z.number()),
+  /** Broken-line patterns in millimetres. */
+  dashes: z.record(z.string(), z.strictObject({ mark: z.number(), gap: z.number() })),
+  fonts: z.strictObject({ sign: z.string(), road: z.string() }),
+});
+
+export const RegionConfig = z.strictObject({
+  id: z.enum(REGION_IDS),
+  name: LocalText,
+  code: z.string(),
+  trafficKeeps: z.enum(["left", "right"]),
+  speedUnit: z.enum(["km/h", "mph"]),
+  roundabout: z.enum(["clockwise", "counterclockwise"]),
+  /** Null when no primary source settles it (see docs/CONTENT_REPORT.md C17). */
+  pedestrianLookFirst: z.enum(["left", "right"]).nullable(),
+  speechLang: z.string(),
+  signTextLangs: z.array(z.string()),
+  grammar: z.array(z.strictObject({ groupId: z.string(), shape: SignShape, colourRole: z.string(), heading: LocalText, /** Second, coloured half of the heading. */ accent: LocalText.optional() })),
+  tokens: RegionTokens,
+  scopeNote: LocalText.optional(),
+  references: z.array(SourceRef),
+});
+
+export type RegionId = (typeof REGION_IDS)[number];
+export type TabId = (typeof TAB_IDS)[number];
+export type Lang = (typeof LANGS)[number];
+export type Subcategory = (typeof ALL_SUBCATEGORIES)[number];
+export type LocalText = z.infer<typeof LocalText>;
+export type ColourToken = z.infer<typeof ColourToken>;
+export type SignShape = z.infer<typeof SignShape>;
+/** Specs as written in content files, before Zod fills in defaults. Renderers accept these. */
+export type SignFace = z.input<typeof SignFace>;
+export type SignSpec = z.input<typeof SignSpec>;
+export type RoadSegmentSpec = z.input<typeof RoadSegmentSpec>;
+export type MarkingSpec = z.input<typeof MarkingSpec>;
+export type SceneSpec = z.input<typeof SceneSpec>;
+export type VisualSpec = z.input<typeof VisualSpec>;
+export type VehicleKind = z.infer<typeof VehicleKind>;
+export type PictogramName = (typeof PICTOGRAMS)[number];
+export type SourceRef = z.infer<typeof SourceRef>;
+export type ContentItem = z.input<typeof ContentItem>;
+export type RegionTokens = z.infer<typeof RegionTokens>;
+export type RegionConfig = z.infer<typeof RegionConfig>;
+export interface RegionContent { config: RegionConfig; items: ContentItem[] }

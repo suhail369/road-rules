@@ -1,0 +1,70 @@
+# Decisions that change Build Spec v2
+
+This file overrides the spec where they differ.
+
+## Decided by the user (2026-12-22)
+
+### D1. India is the default region
+- A first visit to `/` opens `/india/signs`.
+- After that, the last region used (saved in `localStorage`) wins, as the spec already says. A region in the URL always wins over both.
+- India comes first in the region selector.
+
+### D2. Hindi language option
+This replaces "UI translation" in the spec's out-of-scope list (Section 1).
+
+How it will work (implementation defaults, open to change):
+- An English / हिन्दी switch in the header, available in every region. English is the starting language.
+- State lives in the URL as `?lang=hi` and is remembered in `localStorage`, like `?mode=full`.
+- Hindi covers the interface, card text (Simple and Full), picture descriptions, group headings, quiz text and the disclaimer. Source titles stay in their original language.
+- **Sign faces do not change with the language switch.** They show what the real sign shows. A Hindi card explains the sign's words in Hindi.
+- `<html lang>` follows the switch. Text in another language keeps its own `lang` attribute.
+
+What it changes in the build:
+- **Schema:** every text field shown to users holds `{ en, hi }`. Each item gets a separate Hindi review status, because a verified rule can still have an unchecked translation.
+- **Validator:** a missing Hindi text is a warning and the card falls back to English with a visible note. The English 30-word and banned-word checks do not carry over; Hindi needs its own word list.
+- **Audio:** Hindi cards use an `hi-IN` voice, then any `hi-*` voice. If there is none, the Listen button is hidden rather than reading Hindi with an English voice.
+- **Font:** Devanagari from system fonts, or a self-hosted open-licence font.
+- **Layout:** Hindi must be included in the 320 px, 200% zoom, axe and screenshot checks.
+
+Accuracy: Hindi text will be drafted by Claude. A fluent Hindi reader should check it before it counts as reviewed, because a small wording slip can change a road rule.
+
+### D3. India replaces Singapore as the Phase 1 pilot
+Singapore moves to Phase 2. This settles Q1 below.
+
+### D4. Look and motion follow the Google Classroom page
+See [STYLE_GUIDE.md](STYLE_GUIDE.md). This replaces the rule in section 7 of the spec that the accent must not be a road-sign colour: the accent is now blue. No Google logos, artwork or wording are used.
+
+### D5. Singapore is the first Phase 2 region
+Go-ahead given 2026-12-22. Work stops for review after it.
+
+Choices made while building it (open to change):
+- **Region-only cards** the sources clearly support: Silver Zone, Friendly Streets, U-turn allowed, no turning, let buses out, three kinds of bus lane, green B bus signal, right-turn arrows, U-turn rule, ERP road marking, red road near schools, triangles along the edges.
+- **Signs count as verified** where the handbook page shows the design. India's stay "being checked" because their pictures come from an older code.
+- **Missing-concept warnings** in the validator start at three built regions. With two, every normal difference would be reported.
+- **Shared heading:** "speed breakers" became "road bumps" in English, since Singapore does not use the Indian term. The Hindi is unchanged.
+- Each region now lists only the colours it uses; the validator rejects a drawing that names any other.
+
+### Defaults applied in Phase 1
+The recommended defaults were offered and not objected to, so they are in use:
+- "Look first" for India teaches "look both ways", marked as being checked.
+- All sign cards are marked as being checked, because their designs come from the 2012 code.
+- Camera signs and red or amber arrow lights are left out: no source we could open shows that they exist or what they look like.
+- The helmet card is marked as being checked: the 2017 rules point to "the law", and we could not confirm the start date of the 2019 helmet section.
+
+## Asked earlier
+
+### Q1. Should India replace Singapore as the Phase 1 pilot?
+The spec builds Singapore first. With India as the default, the home page would have no content until India is built.
+**Recommended:** build India in Phase 1 and move Singapore to Phase 2.
+**Trade-off:** 13 of India's 85 concepts, all of them road signs, rest on IRC:67-2012. The current IRC:67-2022 is paywalled and was not read. Those cards will show "Being checked" until it is obtained.
+
+### Earlier open questions, with recommended defaults
+See the end of [SPEC_REVIEW.md](SPEC_REVIEW.md).
+
+| Question | Recommended default |
+|---|---|
+| Europe base text | Use the 2006 models as `needs_review` until the 2026 text is obtained |
+| India "look first" | Teach "look both ways and keep looking"; mark as `needs_review` because official sources disagree |
+| Paywalled standards | Get IRC:67-2022 first, since India is now the default; AS 1742 can wait |
+| Blocked sites | User downloads them by hand when convenient; not needed to start India |
+| Concept merges | Accept |
