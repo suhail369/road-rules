@@ -73,8 +73,12 @@ for (const path of ["/india/signs", "/us/rules?mode=full&lang=hi", "/compare/sin
     const at = await page.evaluate(() => {
       const e = document.activeElement as HTMLElement, s = getComputedStyle(e), b = e.getBoundingClientRect();
       const all = [...document.querySelectorAll("a[href], button, select")];
-      const x = Math.min(Math.max(b.x + b.width / 2, 1), innerWidth - 1), y = Math.min(Math.max(b.y + b.height / 2, 1), innerHeight - 1), top = document.elementFromPoint(x, y);
-      return { index: all.indexOf(e), name: e.textContent!.slice(0, 40), ring: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 || s.boxShadow !== "none", covered: !(top && (e.contains(top) || top.contains(e))), onScreen: b.bottom > 0 && b.top < innerHeight };
+      // Each line of a wrapped link on its own: the middle of the box around them can be the text next to it.
+      const covered = [...e.getClientRects()].some((r) => {
+        const top = document.elementFromPoint(Math.min(Math.max(r.x + r.width / 2, 1), innerWidth - 1), Math.min(Math.max(r.y + r.height / 2, 1), innerHeight - 1));
+        return !(top && (e.contains(top) || top.contains(e)));
+      });
+      return { index: all.indexOf(e), name: e.textContent!.slice(0, 40), ring: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 || s.boxShadow !== "none", covered, onScreen: b.bottom > 0 && b.top < innerHeight };
     });
     expect(at.index, `stop ${n} is a control`).toBeGreaterThanOrEqual(0);
     expect(at, `stop ${n}: ${at.name}`).toMatchObject({ ring: true, onScreen: true, covered: false });

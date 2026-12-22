@@ -9,6 +9,7 @@ import { Sign } from "../render/Sign";
 import { Card } from "./Card";
 import { facts, onlyIn, pairs, type Side } from "./differences";
 import { Footer, Header } from "./Header";
+import { RoadScene } from "./hero/RoadScene";
 import { store, usePrefs } from "./prefs";
 import { Reveal } from "./Reveal";
 import { SpeechProvider } from "./speech";
@@ -41,26 +42,26 @@ export function Compare() {
     setSaid(comparing(name(x), name(y), lang));
     navigate(`/compare/${x}/${y}/${tab}${search}`, { preventScrollReset: true });
   };
-  const picker = (label: string, value: string, onPick: (id: string) => void) => (
-    <label className="place-pick"><span>{label}</span>
+  const picker = (label: string, value: string, data: RegionBundle | undefined | null, onPick: (id: string) => void) => (
+    <div className="place-side" data-region={value}><label className="place-pick"><span>{label}</span>
       <span className="pick"><select value={value} onChange={(e) => onPick(e.target.value)}>{regions.map((r) => <option key={r.id} value={r.id}>{t(r.name)}</option>)}</select></span>
-    </label>
+    </label><div className="place-view">{data?.config.id === value && <TokensContext.Provider value={data.config.tokens}><RoadScene key={value} config={data.config} items={data.items} /></TokensContext.Provider>}</div></div>
   );
   return (
     <>
       <Header region={null} tab={tab} />
       <p className="sr" role="status">{said}</p>
       <main id="main" tabIndex={-1}>
-        <div className="wrap hero">
+        <div className="wrap compare-top">
           <h1>{t(ui.compare)}</h1>
           <p className="lead">{t(ui.compareLead)}</p>
           <div className="places">
-            {picker(t(ui.iKnow), from, (id) => go(id, to))}
-            {picker(t(ui.imGoing), to, (id) => go(from, id))}
+            {picker(t(ui.iKnow), from, a, (id) => go(id, to))}
+            {picker(t(ui.imGoing), to, b, (id) => go(from, id))}
           </div>
           {[a, b].map((r) => r?.config.scopeNote && <p key={r.config.id} className="lead small">{t(r.config.scopeNote)}</p>)}
         </div>
-        {!a || !b ? <p className="hero" role="status">{t(ui.loading)}</p> : (
+        {!a || !b ? <p className="loading" role="status">{t(ui.loading)}</p> : (
           <SpeechProvider lang={lang} resetKey={`${from}/${to}/${tab}`}>
             <Changes from={a} to={b} />
             <Topics base={`/compare/${from}/${to}`} tab={tab} />

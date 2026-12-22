@@ -21,7 +21,7 @@ export function About() {
   useEffect(() => { document.title = `${t(ui.about)} | ${t(ui.app)}`; });
   return (
     <><Header region={store.get("region") ?? "india"} tab="signs" />
-      <main id="main" tabIndex={-1} className="wrap prose"><h1 style={{ fontSize: "clamp(2.25rem, 5vw, 3rem)" }}>{t(ui.about)}</h1>
+      <main id="main" tabIndex={-1} className="wrap prose"><h1>{t(ui.about)}</h1>
         {parts.map((x) => <section key={x.h.en}><h2>{t(x.h)}</h2>{x.p.map((p) => <p key={p.en}>{t(p)}</p>)}</section>)}
       </main><Footer /></>
   );

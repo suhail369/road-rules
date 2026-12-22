@@ -86,7 +86,7 @@ test("the About page has no accessibility problems", async ({ page }) => {
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
 });
 
-test("on a phone the current topic is visible in the pill bar", async ({ page }) => {
+test("on a phone the current topic is visible in the topic bar", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/india/rules?lang=hi");
   await expect(page.locator(".card").first()).toBeVisible();

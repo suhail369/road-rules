@@ -28,6 +28,7 @@ Needs Node 20.19 or newer (`.nvmrc` says 22).
 - `src/content/scenes/<region>.ts`: the street and questions of Point and learn. Every question names the card it rests on. Positions are written for left traffic; `kit("right")` moves them, and nothing is flipped.
 - `src/render/`: SVG drawing. Colours and line sizes come from `src/render/tokens/<region>.ts`.
 - `src/features/`: pages, cards, audio, language and detail switches.
+- `src/features/hero/`: the road at the top of each region page. Landscapes are in `scenery.tsx`.
 - `docs/`: sources, decisions, conflicts, style guide.
 
 ## Add or edit a card
@@ -72,6 +73,9 @@ If the spec and a primary source disagree, the source wins. Log it in `docs/CONT
 
 Vite allows one preview server per project. To run browser tests and screenshots at the same time, start `npx vite preview --port 4173 --strictPort` yourself and put `SERVER=running` in front of each command.
 
-## Font
+## Fonts
 
-[Google Sans](https://fonts.google.com/specimen/Google+Sans), SIL Open Font Licence 1.1, self-hosted from `@fontsource-variable/google-sans`. The app makes no outside network requests.
+Both are under the SIL Open Font Licence 1.1 and self-hosted, so the app makes no outside network requests.
+
+- [Anek](https://fonts.google.com/specimen/Anek+Devanagari), from `@fontsource-variable/anek-devanagari`: all interface text.
+- [Google Sans](https://fonts.google.com/specimen/Google+Sans), from `@fontsource-variable/google-sans`: lettering on drawn signs and roads.

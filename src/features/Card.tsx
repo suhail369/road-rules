@@ -31,7 +31,7 @@ export function Card({ item, config, level, place }: { item: ContentItem; config
   const { exceptions, timing, scope, rule } = item.full;
 
   return (
-    <article className={`card t-${item.subcategory}`} id={item.id} tabIndex={-1}>
+    <article className="card" data-region={item.region} id={item.id} tabIndex={-1}>
       {animated ? <Roundabout config={config} alt={t(item.altText)} />
         : <div className={`pic ${item.visual.kind}`}><Visual visual={item.visual} alt={t(item.altText)} /></div>}
       <div className="body">
