@@ -35,7 +35,7 @@ button, select { font: inherit; color: inherit; }
 .seg button { border: 0; background: none; border-radius: 100px; min-height: 36px; padding: 0 14px; font-weight: 500; font-size: .9375rem; color: var(--ink-2); cursor: pointer; transition: background-color .2s, color .2s; white-space: nowrap; }
 .seg button:hover { background: #f1f3f4; }
 .seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
-.pick { position: relative; width: 220px; min-width: 0; }
+.pick { position: relative; width: 250px; min-width: 0; }
 .pick select { appearance: none; min-height: 44px; border: 1px solid var(--field); border-radius: 100px; background: #fff; padding: 0 40px 0 18px; font-weight: 500; font-size: .9375rem; color: var(--blue-text); cursor: pointer; width: 100%; text-overflow: ellipsis; transition: background-color .2s, border-color .2s; }
 .pick select:hover { background: #f4f8fe; border-color: var(--blue); }
 .pick::after { content: ""; position: absolute; right: 18px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border: solid var(--blue-text); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }

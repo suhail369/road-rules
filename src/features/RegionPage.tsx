@@ -27,8 +27,8 @@ export function RegionPage() {
   useEffect(() => {
     let live = true;
     setData(cache.get(region) ?? null);
-    entry?.load?.().then((d) => { cache.set(region, d); if (live) setData(d); });
-    if (entry?.load) store.set("region", region);
+    entry?.load().then((d) => { cache.set(region, d); if (live) setData(d); });
+    if (entry) store.set("region", region);
     return () => { live = false; };
   }, [region, entry]);
 
@@ -56,11 +56,6 @@ export function RegionPage() {
 
   if (!entry) return <Navigate to={`/india/signs${search}`} replace />;
   if (!validTab) return <Navigate to={`/${region}/signs${search}`} replace />;
-  if (!entry.load) return (
-    <><Header region={region} tab={tab} />
-      <main id="main" className="wrap hero"><h1 ref={heading} tabIndex={-1}>{t(entry.name)}</h1><p className="lead"><b>{t(ui.notBuilt)}.</b> {t(ui.notBuiltText)}</p>
-        <p className="acts"><Link className="btn solid" to={`/india/${tab}${search}`}>{t(ui.openIndia)}</Link></p></main><Footer /></>
-  );
   const current = tab as TabId;
   const { config, items } = data ?? {};
   return (

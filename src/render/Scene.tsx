@@ -15,7 +15,7 @@ function SignalHead({ lamp, x, y, k = 1 }: { lamp: Lamp; x: number; y: number; k
       <rect x="-17" y="-50" width="34" height="100" rx="8" fill="#1d1d20" /><rect x="-3" y="50" width="6" height="22" fill="#77777b" />
       {[0, 1, 2].map((i) => (
         <g key={i} transform={`translate(0 ${-32 + i * 32})`}>
-          <circle r="12.5" fill={i === lit ? (arrow ? "#0c0c0d" : colours[i]) : "#3a3a3f"} />
+          <circle r="12.5" fill={lamp.lamp === "red_amber" ? (i < 2 ? colours[i] : "#3a3a3f") : i === lit ? (arrow ? "#0c0c0d" : colours[i]) : "#3a3a3f"} />
           {i === lit && arrow && <path d="M-9 0 0 -8V-3H9V3H0V8Z" transform={`rotate(${turn})`} fill={colours[i]} />}
           {i === lit && lamp.flashing && <path d="M17 -10 24 -14M19 0H27M17 10 24 14M-17 -10-24 -14M-19 0H-27M-17 10-24 14" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />}
         </g>

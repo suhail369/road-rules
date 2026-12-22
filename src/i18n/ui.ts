@@ -5,7 +5,6 @@ export const ui = {
   app: { en: "World Road Rules", hi: "दुनिया के सड़क नियम" },
   skip: { en: "Skip to content", hi: "सीधे सामग्री पर जाएँ" },
   region: { en: "Region", hi: "क्षेत्र" },
-  later: { en: "coming later", hi: "बाद में आएगा" },
   detail: { en: "Detail level", hi: "जानकारी का स्तर" },
   simple: { en: "Simple", hi: "सरल" },
   full: { en: "Full rule", hi: "पूरा नियम" },
@@ -44,10 +43,7 @@ export const ui = {
   about: { en: "About this guide", hi: "इस गाइड के बारे में" },
   disclaimer: { en: "A learning guide, not legal advice. Road rules change and differ by place. Check your local road authority.", hi: "यह सीखने की गाइड है, कानूनी सलाह नहीं। सड़क के नियम बदलते रहते हैं और जगह के हिसाब से अलग होते हैं। अपने स्थानीय सड़क प्राधिकरण से जाँच लें।" },
   loading: { en: "Loading…", hi: "लोड हो रहा है…" },
-  notBuilt: { en: "This region is coming later", hi: "यह क्षेत्र बाद में आएगा" },
-  notBuiltText: { en: "India, Singapore, Malaysia, Australia and the United States are ready. The other regions are added one at a time, after their rules are checked.", hi: "भारत, सिंगापुर, मलेशिया, ऑस्ट्रेलिया और अमेरिका तैयार हैं। बाकी क्षेत्र एक-एक करके, नियमों की जाँच के बाद जोड़े जाएँगे।" },
   notFound: { en: "Page not found", hi: "पेज नहीं मिला" },
-  openIndia: { en: "Open India", hi: "भारत खोलें" },
 } satisfies Record<string, LocalText>;
 
 export const showing = (name: string, lang: Lang) => (lang === "hi" ? `${name} दिखाया जा रहा है` : `Showing ${name}`);

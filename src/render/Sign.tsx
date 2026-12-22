@@ -45,6 +45,7 @@ function Face({ face }: { face: SignFace }) {
       plate = (<><polygon points={polygon(triangle(side - 8, cy, down))} fill={border} stroke={border} strokeWidth="8" strokeLinejoin="round" />
         <polygon points={polygon(triangle(inner, cy, down))} fill={fill} /></>);
       art = down ? { x: 34, y: 18, k: 32 / 60 } : { x: 29.5, y: 40, k: 41 / 60 };
+      if (!down && t.triangleArt) art = { x: 50 - 20.5 * t.triangleArt, y: 81 - 41 * t.triangleArt, k: (41 / 60) * t.triangleArt };
       legendY = 29.5;
       legendSize = 12.5;
       break;

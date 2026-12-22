@@ -73,6 +73,17 @@ Choices made while building it (open to change):
 - **Region-only cards** the sources clearly support: all-way plate, wrong way, no turn on red, no standing, move over, lane ends, broken white lane line, two solid white lines, centre left-turn lane, do not block box, shared lane, bicycle box, left turn yield, flashing red light, stopped emergency vehicles.
 - **Drawings for right-hand traffic** are laid out by position, never by flipping, so no text or sign is mirrored.
 
+### D9. Continental Europe is the last Phase 2 region
+Go-ahead given 2026-12-22. All six regions are now built. Work stops for review after it.
+
+Choices made while building it (open to change):
+- **Signs, lines and lights follow the treaty text in force since 12 November 2026** (Convention on Road Signs and Signals), read in a Finnish government bill that reprints it with its pictures. Some pictures in that copy were empty; Polish and Swiss official pictures were used for those.
+- **Driving rules are national law, so cards name their country.** Germany is the base because its code could be read in full. Sweden, Switzerland, Norway, Poland and France are added where they agree or differ. Other countries were not read.
+- **The treaty is a model.** Real signs differ a little from country to country, and many countries still use older pictures.
+- **Region-only cards** the sources clearly support: oncoming cars first, you before oncoming cars, closed road, who may not enter, end of a limit, minimum speed, snow chains, 30 zone, yellow warning triangles, give way to the right ahead, you go first at the next junction, trams, countdown boards, motorway, town name, living street, long dashes, temporary yellow lines, blue parking lines, bicycle crossing, red and yellow together, emergency lane in a jam.
+- **The "coming later" page was removed**, because every region is now built.
+- **The region menu is a little wider**, so "Continental Europe (EUR)" is not cut off.
+
 ### Defaults applied in Phase 1
 The recommended defaults were offered and not objected to, so they are in use:
 - "Look first" for India teaches "look both ways", marked as being checked.
@@ -92,7 +103,7 @@ See the end of [SPEC_REVIEW.md](SPEC_REVIEW.md).
 
 | Question | Recommended default |
 |---|---|
-| Europe base text | Use the 2006 models as `needs_review` until the 2026 text is obtained |
+| Europe base text | Settled: the 2026 text was found in a Finnish government bill and is used (see D9) |
 | India "look first" | Teach "look both ways and keep looking"; mark as `needs_review` because official sources disagree |
 | Paywalled standards | Get IRC:67-2022 first, since India is now the default; AS 1742 can wait |
 | Blocked sites | User downloads them by hand when convenient; not needed to start India |

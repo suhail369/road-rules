@@ -14,22 +14,17 @@ None.
 
 None.
 
-### Topics only one region lacks (13)
+### Topics only one region lacks (8)
 
 Reasons are in the "what was left out" tables below.
 
-- australia: speed_hump_marking
+- europe: uncontrolled_intersection_give_way
 - india: bicycle_helmets
 - india: no_turn_sign
-- india: school_zone_sign
-- india: speed_camera_sign
-- malaysia: bus_lane_sign
 - malaysia: one_way_sign
 - singapore: no_u_turn_sign
 - singapore: railway_crossing_sign
-- singapore: school_zones
 - singapore: solid_broken_combination
-- us: kerbside_parking_line_single
 - us: priority_to_right
 
 ### Review status
@@ -52,6 +47,10 @@ Reasons are in the "what was left out" tables below.
 | singapore | lines | 14 | 0 | 14 |
 | singapore | symbols | 13 | 3 | 16 |
 | singapore | rules | 16 | 2 | 18 |
+| europe | signs | 54 | 0 | 54 |
+| europe | lines | 13 | 0 | 13 |
+| europe | symbols | 12 | 0 | 12 |
+| europe | rules | 21 | 0 | 21 |
 | malaysia | signs | 31 | 1 | 32 |
 | malaysia | lines | 13 | 0 | 13 |
 | malaysia | symbols | 18 | 0 | 18 |
@@ -63,9 +62,9 @@ Rule: when a primary source contradicts the spec, the source wins. Details and e
 
 | # | Region | Spec / other claim | What the source says | Source keys | Resolution |
 |---|---|---|---|---|---|
-| C1 | EUR | Convention on Road Signs and Signals "1968, as amended" | Replaced in full on 12 Nov 2026 (all parties except Chile, Netherlands) | EU-CN170-2026, EU-CN682-2025 | Europe sign codes from the 2006 text are `✔*` until re-mapped. |
-| C2 | EUR | Sweden, Poland, Greece use amber-ground warning triangles | Not confirmed from a national primary; Finland confirmed | EU-SE-VMF, EU-PL-2310, EU-FI-TRAFICOM-A | Scope note wording `needs_review`. |
-| C3 | EUR | No zigzags (implied by "UK zigzags out of scope") | Convention/Protocol has a **yellow** no-parking zigzag (often at bus stops); no white crossing zigzag | EU-VCRSS-2006 | Add as Europe line concept if wanted. |
+| C1 | EUR | Convention on Road Signs and Signals "1968, as amended" | Replaced in full on 12 Nov 2026 (all parties except Chile, Netherlands) | EU-CN170-2026, EU-CN682-2025 | Done. The 2026 text was read (EU-FI-HE20) and the cards use its new codes. |
+| C2 | EUR | Sweden, Poland, Greece use amber-ground warning triangles | Poland and Finland confirmed from official pictures. Sweden and Greece not confirmed | EU-PL-2310, EU-FI-HE20, EU-SE-VMF | The card names Poland and Finland only and says others are not confirmed. |
+| C3 | EUR | No zigzags (implied by "UK zigzags out of scope") | Convention/Protocol has a **yellow** no-parking zigzag (often at bus stops); no white crossing zigzag | EU-VCRSS-2006 | Added as one card: white in Germany, yellow in Switzerland. |
 | C4 | SG | Warning signs are red-bordered triangles | Some are rectangular plates; work-zone warnings are orange diamonds | SG-TP-BTT | Grammar heading: "Most warning signs are red triangles". |
 | C5 | SG | (Example item) single yellow zigzag — no mention of pick-up/drop-off | Immediate pick-up/drop-off allowed | SG-TP-BTT §53(f), SG-OM-DRIVE | Add exception to the item. |
 | C6 | SG | Double yellow kerb lines "no parking at any time" | True, but immediate pick-up/drop-off is still allowed; not a no-stopping line | SG-OM-DRIVE, SG-SSO-R20 | Wording must not say "no stopping". |
@@ -114,6 +113,9 @@ Rule: when a primary source contradicts the spec, the source wins. Details and e
 | C49 | US | Camera signs unverified (Phase 0) | The national manual has them. Texas kept the section title and deleted the text | US-MUTCD11 s. 2B.69, Figure 2B-32 | Both cards verified and marked `Local Rules Vary`. |
 | C50 | US | Yellow box junction | The marking is white, and may be an outline, crossed lines or words | US-MUTCD11 s. 3B.26, Figure 3B-24 | Own topic, "Do not block box", drawn white. |
 | C51 | US | Curb colours have fixed meanings | The national manual leaves the colours to local agencies | US-MUTCD11 s. 3B.18; US-CA-DH | One card, labelled as California's. |
+| C52 | EUR | White lines; "no yellow" implied for normal use | The treaty allows white or yellow. Switzerland paints crossings, bicycle lanes and bus lanes yellow; Norway uses yellow between opposite directions | EU-FI-HE20 Art. 29(2); EU-CH-SSV Art. 74a, 74b, 77; EU-NO-SKILT § 21(3) | White is drawn as the usual colour, with a Swiss yellow crossing card and notes. |
+| C53 | EUR | Turning on red not mentioned | Not allowed on a red light alone. Germany lets drivers turn right after stopping where a green-arrow plate is fixed | EU-FI-HE20 Art. 23; EU-DE-STVO § 37(2) no. 1 | One card, with the German exception. |
+| C54 | EUR | Cars in the roundabout go first | Only where a give way or stop sign stands with the roundabout sign; always in Sweden | EU-FI-HE20 D-03.1; EU-DE-STVO § 8(1a); EU-SE-TRF 3 kap 22 § | The card says so and has a Local Rules Vary note. |
 
 ## Coverage at end of Phase 0
 
@@ -177,13 +179,29 @@ Page numbers for the model rules and the NSW handbook are the printed ones; the 
 
 Page and figure numbers are those printed in the manual. Three tables of the Insurance Institute for Highway Safety are quoted by name for state counts; they are secondary and never the only source of a card.
 
+## Continental Europe: what was left out, and why
+
+| Item | Reason |
+|---|---|
+| Rules of countries other than Germany, Sweden, Switzerland, Norway, Poland, Finland and France | Not read. Cards name the country they come from |
+| Yellow box junction, all-way stop, painted SLOW and SCHOOL | No basis in the treaty or in the national texts read |
+| School zones as a rule, school zone sign | No shared European rule. The children warning sign covers it |
+| Camera signs | Poland has one (D-51). No shared design, so left out |
+| Bus priority box, carpool, transit and motorcycle lanes, hook turn | Not used, or no source found |
+| Painted speed hump marking | No shared design. The warning sign is included |
+| Colours of guide signs in every country | Only Switzerland, Sweden, Germany, Norway and Poland are named on the card |
+| Lights for one lane, road tunnels, bus lane sign | In the treaty, but not among the topics asked for. Can be added if wanted |
+
+The Netherlands and Chile did not accept the 2026 treaty text. The copy of the Convention on Road Traffic that was read has the amendments up to 1993 only.
+
 ## Other topics only one region lacks
 
-Compared with the Phase 0 inventory after the United States was added. The sources were not searched again.
+Compared with the Phase 0 inventory after Continental Europe was added. The sources were not searched again.
 
 | Region | Topics | Reason |
 |---|---|---|
 | Australia | horn prohibited, painted SLOW, speed hump marking, yellow box | Not found; see the Australia table |
+| Continental Europe | "no signs" junction as a tie-break | The rule there is priority to the right; see that card |
 | United States | single kerbside parking line, priority to the right | Not used there; see the United States table |
 | India | bicycle helmets, no turning, school zone sign, speed camera sign | No rule or design found in Phase 0. School speed is covered by the school rule card |
 | Singapore | school zones rule | Covered by the school zone sign card |

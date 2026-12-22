@@ -3,12 +3,12 @@ import { TAB_IDS } from "../src/content/constants";
 import { regions } from "../src/content/registry";
 import { countStatus, validateRegion } from "../src/content/validate";
 
-const built = regions.filter((r) => r.load);
+const built = regions;
 const errors: string[] = [], warnings: string[] = [], table: string[] = [], gaps: string[] = [];
 const concepts = new Map<string, Set<string>>();
 
 for (const r of built) {
-  const { config, items } = await r.load!();
+  const { config, items } = await r.load();
   const res = validateRegion(config, items);
   errors.push(...res.errors); warnings.push(...res.warnings);
   for (const i of res.items) concepts.set(i.conceptId, (concepts.get(i.conceptId) ?? new Set()).add(r.id));

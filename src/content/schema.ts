@@ -41,6 +41,7 @@ export const PICTOGRAMS = [
   "rail_crossbuck_ms", "school_board_ms", "camera_board_ms", "oku_parking_ms",
   "no_left_au", "no_right_au", "no_u_turn_au", "curve_right_au", "turn_right_au", "crossing_legs_au", "crossing_ahead_au", "children_au", "skid_au", "hump_au", "kangaroo_au", "stock_au", "rail_lights_au", "rail_ahead_au", "no_entry_au", "limit_board_au", "no_stopping_au", "no_parking_au", "clearway_au", "one_way_au", "u_turn_ok_au", "roadwork_ahead_au", "left_only_au", "ahead_only_au", "keep_left_au", "keep_right_au", "hook_turn_au", "bus_lane_au", "bus_only_au", "transit_t2_au", "transit_t3_au", "shared_zone_au", "school_zone_au", "school_board_au", "crossbuck_au", "road_worker_au", "accessible_au", "info_i_au",
   "turn_left_us", "curve_left_us", "walker_us", "deer_us", "skid_us", "children_us", "worker_us", "ring_us", "lane_ends_us", "yield_us", "all_way_us", "speed_limit_us", "do_not_enter_us", "no_left_us", "no_right_us", "no_u_turn_us", "no_parking_us", "no_parking_time_us", "no_standing_us", "no_stopping_us", "one_way_arrow_us", "one_way_us", "left_only_us", "ahead_only_us", "keep_right_us", "bus_lane_us", "hov_us", "move_over_us", "signal_camera_us", "limit_camera_us", "school_limit_us", "no_passing_us", "speed_hump_us", "road_work_us", "rail_ahead_us", "crossbuck_us", "hospital_us", "gas_us", "wrong_way_us", "guide_us", "accessible_us",
+  "bend_left_eu", "bend_right_eu", "crossroads_eu", "side_road_eu", "ring_eu", "two_way_eu", "lights_eu", "crossing_eu", "children_eu", "bicycle_eu", "skid_eu", "hump_eu", "works_eu", "cow_eu", "deer_eu", "barrier_eu", "steam_eu", "tram_eu", "car_eu", "man_eu", "pass_cars_eu", "trumpet_eu", "oncoming_first_eu", "turn_left_eu", "turn_right_eu", "u_turn_eu", "ahead_eu", "pass_left_eu", "pass_right_eu", "family_eu", "shared_path_eu", "chains_eu", "priority_road_eu", "priority_end_eu", "you_first_eu", "height_eu", "weight_eu", "limit_end_eu", "all_end_eu", "motorway_eu", "motorway_end_eu", "one_way_eu", "one_way_side_eu", "walk_here_eu", "town_eu", "town_end_eu", "home_zone_eu", "zone_eu", "hospital_h_eu", "hospital_bed_eu", "fuel_eu", "bus_stop_eu", "rail_cross_eu", "rail_cross_double_eu", "countdown_eu",
 ] as const;
 
 export const SignFace = z.strictObject({
@@ -141,13 +142,17 @@ export const MarkingSpec = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("ladder"), /** Two lines on each side instead of one. */ double: z.boolean().default(false) }),
   z.strictObject({ type: z.literal("stop_line") }),
   z.strictObject({ type: z.literal("give_way_line"), triangle: z.boolean().default(true), rows: z.union([z.literal(1), z.literal(2)]).default(2), /** Triangle with a thick filled top, as in Malaysia. */ solidTop: z.boolean().default(false) }),
-  z.strictObject({ type: z.literal("bicycle_lane"), surface: ColourToken.default("markGreen"), line: ColourToken.default("markWhite"), /** Word painted with the bicycle. */ word: z.string().optional() }),
+  z.strictObject({ type: z.literal("bicycle_lane"), surface: ColourToken.default("markGreen"), line: ColourToken.default("markWhite"), /** Word painted with the bicycle. */ word: z.string().optional(), /** false = no arrow above the bicycle (it is only drawn for right-hand traffic). */ arrow: z.boolean().optional() }),
   z.strictObject({ type: z.literal("bus_lane"), word: z.array(z.string()), lang: z.string(), colour: ColourToken.default("markWhite"), surface: ColourToken.optional(), vehicle: VehicleKind.default("bus") }),
   z.strictObject({ type: z.literal("roundel"), value: z.string(), ring: ColourToken.default("markWhite") }),
   z.strictObject({ type: z.literal("parking_bay"), word: z.string(), lang: z.string(), surface: ColourToken, vehicle: VehicleKind.optional() }),
   z.strictObject({ type: z.literal("object_stripes") }),
   z.strictObject({ type: z.literal("motorcycle_box") }),
   z.strictObject({ type: z.literal("accessible_bay") }),
+  /** Row of parking spaces beside the kerb, drawn in one line colour. */
+  z.strictObject({ type: z.literal("bays"), colour: ColourToken, wheelchair: z.boolean().default(false) }),
+  /** Two rows of painted squares with a cyclist between them. */
+  z.strictObject({ type: z.literal("cycle_crossing") }),
   /** Zebra crossing with one zigzag line in the lane before it, as in New South Wales. */
   z.strictObject({ type: z.literal("zigzag_approach") }),
   /** Stop line, posts and flags of a school crossing. */
@@ -165,7 +170,7 @@ export const SceneSpec = z.strictObject({
   layout: z.enum(["straight", "crossroads", "side_road", "roundabout", "divider_gap", "level_crossing", "hill", "signals", "gear"]),
   /** Lamps for the "signals" layout and for a signal head beside a junction. */
   signals: z.array(z.strictObject({
-    lamp: z.enum(["red", "amber", "green", "green_arrow_left", "red_arrow_left", "amber_arrow_left", "red_arrow_right", "amber_arrow_right", "green_arrow_right", "bus_b"]), flashing: z.boolean().default(false),
+    lamp: z.enum(["red", "amber", "green", "green_arrow_left", "red_arrow_left", "amber_arrow_left", "red_arrow_right", "amber_arrow_right", "green_arrow_right", "bus_b", "red_amber"]), flashing: z.boolean().default(false),
   })).optional(),
   gear: z.enum(["seatbelt", "helmet", "horn", "bicycle_helmet", "look_both_ways", "look_right_first", "look_left_first", "school_zone"]).optional(),
   actors: z.array(z.strictObject({
@@ -238,6 +243,8 @@ export const RegionTokens = z.strictObject({
   centre: ColourToken.default("markWhite"),
   /** Border width as a share of sign size. */
   borderRatio: z.strictObject({ circle: z.number(), triangle: z.number(), octagon: z.number(), rectangle: z.number() }),
+  /** Shrinks the pictures inside warning triangles, where a region's pictures are wide. 1 = full size. */
+  triangleArt: z.number().optional(),
   /** Road paint widths in millimetres. */
   widths: z.record(z.string(), z.number()),
   /** Broken-line patterns in millimetres. */

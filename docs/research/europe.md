@@ -293,3 +293,15 @@ Sign codes (A,1; B,2a …) and article numbers are from the **pre-2026 Conventio
 8. **The 2007 party list is outdated.** Use EU-UNTC-* for current parties: Spain is a signatory only to both Vienna Conventions; the Netherlands joined the Agreement and Protocol in 2007; Norway is not a party to the Agreement or Protocol.
 9. **Default no-parking sign:** should the app use the Convention C,18 design (blue ground, red ring, one bar) as the default no-parking model? DE's Z.286 is a restricted-stopping sign with a different meaning.
 10. **Ireland's RSA Rules of the Road edition:** the garda.ie copy is probably the 2015/16 edition. Confirm against the current rsa.ie edition (403 to automated fetch).
+
+
+## Phase 2 follow-up (2026-12-22)
+
+- **The 2026 Convention text was found.** Finnish bill HE 20/2026 vp prints the whole new text in English, with pictures: https://www.finlex.fi/fi/hallituksen-esitykset/2026/20. The sections cited on the cards were read there.
+- **Sign codes changed.** The cards use the 2026 codes. Examples: crossing for pedestrians E-10.1, zone sign E-08.1, home zone E-14.1, no parking C-18.1, no stopping C-19.1, compulsory roundabout D-03.1. Codes in the tables above are the 2006 ones.
+- **The European Agreement bans the red bar** on the "who may not enter" signs and on the no overtaking sign, so they are drawn without it. Some countries still use the bar.
+- **Yellow warning triangles:** Poland and Finland confirmed from official pictures. Sweden and Greece are still open.
+- **Correction:** the Swiss yellow zigzag and kerb lines are in Article 79a of the Signalisationsverordnung, not Article 79.
+- **Look left first:** advice from the City of Cologne. It is advice, not law.
+- **Bicycle helmets:** France under 12, Sweden under 15. No rule was found in the German code.
+- Still open: rules of countries not read (for example Italy, Spain, Austria and Greece); the French code (blocked); the Convention on Road Traffic with amendments after 1993.

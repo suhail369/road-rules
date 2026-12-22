@@ -10,7 +10,7 @@ import "./styles.css";
 /** First visit opens India; later visits open the last region used. */
 function Home() {
   const { search } = usePrefs();
-  const last = regions.find((r) => r.load && r.id === store.get("region"));
+  const last = regions.find((r) => r.id === store.get("region"));
   return <Navigate to={`/${last?.id ?? "india"}/signs${search}`} replace />;
 }
 

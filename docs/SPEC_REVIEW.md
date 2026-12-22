@@ -16,7 +16,7 @@ Contradictions are also logged in [CONTENT_REPORT.md](CONTENT_REPORT.md).
 | # | Claim | Status | Notes |
 |---|---|---|---|
 | 3 | Singapore as pilot: one jurisdiction, free official sources, hardest markings | **Confirmed** | Best-sourced region in Phase 0 (61 of 85 concepts `✔`). Signs, markings and signals are all in one instrument, Road Traffic (Traffic Signs) Rules (RTA1961-R33). |
-| 4 | Europe: draw Vienna Convention model designs | **Needs a decision** | The Convention text was **replaced in full on 12 Nov 2026** (UN C.N.170.2026). The new text (ECE/TRANS/WP.1/2023/2/Rev.2) was not obtained. The Netherlands and Chile rejected it, so the Netherlands still uses the old text. See Q1 at the end. |
+| 4 | Europe: draw Vienna Convention model designs | **Done with the new text** | The Convention text was **replaced in full on 12 Nov 2026** (UN C.N.170.2026). It was read on 2026-12-22 in the Finnish bill HE 20/2026 vp, which reprints it with pictures. The Netherlands and Chile rejected it, so the Netherlands still uses the old text. |
 
 ## Section 3 — Region table
 
@@ -26,10 +26,10 @@ Contradictions are also logged in [CONTENT_REPORT.md](CONTENT_REPORT.md).
 | US | Right ✔ | mph ✔ | Counter-clockwise ✔ | Left ✔ | NY Dept of Health child pedestrian guidance "left, right, left again". |
 | Australia | Left ✔ | km/h ✔ | Clockwise ✔ (derived) | Right ✔ (with caveat) | Vic Road Safety Road Rules r115 (drive left of central island). Look right: road-safety education source; a search snippet says SA teaches left first (page 403, unverified). |
 | Singapore | Left ✔ | km/h ✔ | Clockwise ✔ (derived) | Right ✔ | R20 r.3, r.11(3) give way to the right at roundabouts; Traffic Police kerb drill "Look Right… Look Left… Look Right Again". No source uses the word "clockwise". |
-| Europe | Right ✔ | km/h ✔ | Counter-clockwise ✔ | Left **unverified** | DE StVO §2, SE Trafikförordning. No national authority guidance found saying "look left first"; it is only implied by keep-right traffic. |
+| Europe | Right ✔ | km/h ✔ | Counter-clockwise ✔ | Left ✔ | DE StVO §2, SE Trafikförordning. City of Cologne road safety advice says left, right, left. |
 | Malaysia | Left ✔ (indirect) | km/h ✔ | Clockwise ✔ (Phase 2) | Right ✔ (Phase 2) | See C37 in CONTENT_REPORT.md. Road Traffic Rules 1959 not found online. Keep-left inferred from JPJ offence list (overtaking on the left) and JKR manuals. |
 
-**Suggested spec fix:** keep the table, but mark India / Europe / Malaysia "look first" and Malaysia roundabout direction as `needs_review` until a primary is found. For India, consider teaching "look both ways, and keep looking" with a `Local Rules Vary` note, since official sources disagree.
+**Suggested spec fix:** keep the table, but mark India / Malaysia "look first" and Malaysia roundabout direction as `needs_review` until a primary is found. For India, consider teaching "look both ways, and keep looking" with a `Local Rules Vary` note, since official sources disagree.
 
 **Wording rule (traffic side vs steering wheel):** no source conflict; keep as written.
 
@@ -158,7 +158,7 @@ Contradictions are also logged in [CONTENT_REPORT.md](CONTENT_REPORT.md).
 
 ## Questions for you before Phase 1
 
-1. **Europe base text:** draw from the 2006 Convention models (marked "Being checked") until the 2026 replacement text is obtained, or try to get the 2026 text first? Recommended: proceed with 2006 models as `needs_review`; Europe is Phase 2 anyway.
+1. **Europe base text:** settled on 2026-12-22. The 2026 text was obtained and is used.
 2. **India look-first:** teach "look both ways and keep looking" with a note that official guidance differs, or show the card as "Being checked"?
 3. **Paywalled standards** (IRC:67-2022, AS 1742): buy them, or accept `needs_review` on the affected visuals?
 4. **Blocked sites** (FHWA MUTCD, SSO bot check, Légifrance, unece.org, Malaysia RTR 1959): can you download these in a browser and drop them in a folder for me? That would turn many `?` / `✔*` cells into `✔`.

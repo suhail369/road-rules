@@ -1,6 +1,6 @@
 # World Road Rules
 
-A picture-led guide to road signs, street lines, painted symbols and core traffic rules, in English and Hindi. India, Singapore, Malaysia, Australia and the United States are built; Europe follows.
+A picture-led guide to road signs, street lines, painted symbols and core traffic rules, in English and Hindi. All six regions are built: India, the United States, Australia, Singapore, Continental Europe and Malaysia.
 
 A learning guide, not legal advice.
 

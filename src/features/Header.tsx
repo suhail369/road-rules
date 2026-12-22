@@ -18,7 +18,7 @@ export function Header({ region, tab }: { region: string; tab: string }) {
           <span className="sr">{t(ui.region)}</span>
           <select value={region} onChange={(e) => navigate(`/${e.target.value}/${tab}${search}`, { state: { focusHeading: true } })}>
             {!region && <option value="">{t(ui.region)}</option>}
-            {regions.map((r) => <option key={r.id} value={r.id} disabled={!r.load}>{t(r.name)} ({r.code}){r.load ? "" : ` – ${t(ui.later)}`}</option>)}
+            {regions.map((r) => <option key={r.id} value={r.id}>{t(r.name)} ({r.code})</option>)}
           </select>
         </label>
         <div className="seg" role="group" aria-label={t(ui.detail)}>
