@@ -9,7 +9,7 @@ import type { RegionTokens } from "../../content/schema";
  * Colours: matched by eye to the pictures reprinted in the Finnish Government Bill HE 20/2026.
  */
 export const europeTokens: RegionTokens = {
-  side: "right", centre: "markWhite",
+  side: "right", centre: "markWhite", arrow: "slim", zigzag: "wide",
   colours: {
     signRed: "#df1f26", signBlue: "#0560ab", signGreen: "#0b7a46", signYellow: "#ffdc00", signWhite: "#ffffff", signBlack: "#1c1a19",
     asphalt: "#55585c", markWhite: "#fbfbf8", markYellow: "#f7c200", markBlue: "#5aa9ea",

@@ -8,6 +8,7 @@ import type { RegionTokens } from "../../content/schema";
  * are not dimensions from the LTA drawings, which we could not match to line types with certainty.
  */
 export const singaporeTokens: RegionTokens = {
+  arrow: "slim_wide",
   colours: {
     signRed: "#e31b23", signBlue: "#0092d6", signDeepBlue: "#1414d2", signGreen: "#00854a", signBrown: "#4a2413",
     signYellow: "#ffe11a", signOrange: "#f7931e", signWhite: "#ffffff", signBlack: "#161616",

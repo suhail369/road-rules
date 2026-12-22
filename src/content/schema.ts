@@ -84,9 +84,10 @@ export const LineSpec = z.strictObject({
   count: z.union([z.literal(1), z.literal(2)]).default(1),
   /** Key into tokens.widths. */
   width: z.string().default("line"),
-  /** Word painted in the middle of the line, as on Indian zigzags. */
-  /** English word painted along the line. */
+  /** English words painted along the middle of the line, as on Indian zigzags. */
   word: z.string().optional(),
+  /** Stops short of the picture edge, with a small bar across each end. */
+  ends: z.boolean().default(false),
 });
 const Mover = z.strictObject({
   kind: VehicleKind,
@@ -131,7 +132,7 @@ export const MarkingSpec = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("gore") }),
   z.strictObject({ type: z.literal("rail_x"), letter: z.string() }),
   z.strictObject({ type: z.literal("words"), lines: z.array(z.string()).min(1).max(2), lang: z.string(), surface: ColourToken.optional(), colour: ColourToken.default("markWhite"), ruled: z.boolean().default(false), stopLines: z.boolean().default(false), arrow: z.enum(["straight", "left", "right"]).optional() }),
-  z.strictObject({ type: z.literal("zebra"), beacons: z.boolean().default(false), zigzag: z.boolean().default(false), stripe: ColourToken.default("markWhite") }),
+  z.strictObject({ type: z.literal("zebra"), beacons: z.boolean().default(false), zigzag: z.boolean().default(false), stripe: ColourToken.default("markWhite"), /** Thick line before the stripes on each approach. */ stopLines: z.boolean().default(false), /** Yellow line along the edge before the crossing, as in Switzerland. */ noStopLine: z.boolean().default(false) }),
   z.strictObject({ type: z.literal("box"), fill: z.enum(["hatch", "cross"]).default("hatch"), colour: ColourToken.default("markYellow") }),
   z.strictObject({ type: z.literal("hump"), style: z.enum(["checks", "yellow_black", "chevrons"]).default("checks") }),
   z.strictObject({ type: z.literal("bus_box"), word: z.string(), lang: z.string() }),
@@ -139,15 +140,17 @@ export const MarkingSpec = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("red_surface") }),
   z.strictObject({ type: z.literal("side_triangles") }),
   z.strictObject({ type: z.literal("merge_pair") }),
-  z.strictObject({ type: z.literal("bars") }),
-  z.strictObject({ type: z.literal("hatch") }),
+  /** Yellow bars across the road. lane = only across the half that drives up to the hazard. */
+  z.strictObject({ type: z.literal("bars"), lane: z.boolean().default(false) }),
+  /** Painted island that widens ahead of the driver. chevron: V shapes point at the driver, both sides drive the same way. diagonal: the two sides drive opposite ways. */
+  z.strictObject({ type: z.literal("hatch"), fill: z.enum(["chevron", "diagonal"]).default("chevron") }),
   z.strictObject({ type: z.literal("ladder"), /** Two lines on each side instead of one. */ double: z.boolean().default(false) }),
   z.strictObject({ type: z.literal("stop_line") }),
-  z.strictObject({ type: z.literal("give_way_line"), triangle: z.boolean().default(true), rows: z.union([z.literal(1), z.literal(2)]).default(2), /** Triangle with a thick filled top, as in Malaysia. */ solidTop: z.boolean().default(false) }),
+  z.strictObject({ type: z.literal("give_way_line"), triangle: z.boolean().default(true), rows: z.union([z.literal(1), z.literal(2)]).default(2), /** Triangle with a thick filled top, as in Malaysia. */ solidTop: z.boolean().default(false), /** Thin broken line across the other half, so the edge of the major road carries on. */ continuity: z.boolean().default(false) }),
   z.strictObject({ type: z.literal("bicycle_lane"), surface: ColourToken.default("markGreen"), line: ColourToken.default("markWhite"), /** Word painted with the bicycle. */ word: z.string().optional(), /** false = no arrow above the bicycle (it is only drawn for right-hand traffic). */ arrow: z.boolean().optional() }),
   z.strictObject({ type: z.literal("bus_lane"), word: z.array(z.string()), lang: z.string(), colour: ColourToken.default("markWhite"), surface: ColourToken.optional(), vehicle: VehicleKind.default("bus") }),
   z.strictObject({ type: z.literal("roundel"), value: z.string(), ring: ColourToken.default("markWhite") }),
-  z.strictObject({ type: z.literal("parking_bay"), word: z.string(), lang: z.string(), surface: ColourToken, vehicle: VehicleKind.optional() }),
+  z.strictObject({ type: z.literal("parking_bay"), word: z.string(), lang: z.string(), surface: ColourToken, /** Painted picture above the word. */ symbol: z.enum(["auto"]).optional() }),
   z.strictObject({ type: z.literal("object_stripes") }),
   z.strictObject({ type: z.literal("motorcycle_box") }),
   z.strictObject({ type: z.literal("accessible_bay") }),
@@ -288,6 +291,10 @@ export const RegionTokens = z.strictObject({
   side: z.enum(["left", "right"]).default("left"),
   /** Paint between opposite directions. */
   centre: ColourToken.default("markWhite"),
+  /** Shape of painted lane arrows; see render/LaneArrow.tsx. */
+  arrow: z.enum(["slim", "slim_wide", "barbed", "barbed_foot", "swept"]).optional(),
+  /** Zigzag lines: joined = one thin line, strokes = separate strokes with small gaps, wide = one line that swings far out from the kerb. */
+  zigzag: z.enum(["joined", "strokes", "wide"]).optional(),
   /** Border width as a share of sign size. */
   borderRatio: z.strictObject({ circle: z.number(), triangle: z.number(), octagon: z.number(), rectangle: z.number() }),
   /** Shrinks the pictures inside warning triangles, where a region's pictures are wide. 1 = full size. */

@@ -121,6 +121,16 @@ Rule: when a primary source contradicts the spec, the source wins. Details and e
 | C56 | IN | Helmet card rested on the 2019 Act | The 1988 Act, s.129, already requires helmets; s.44 of the 2019 Act is not in the list of sections started on 1 September 2019 | IN-MVA1988 s.129, IN-SO3110 | Card cites the 1988 Act. The age of four stays "Being checked". 40 km/h child limit added. |
 | C57 | IN | S.O. 1522(E) speed limits | Cancelled by the Madras High Court in August 2021; news reports say the Supreme Court set that aside in 2024. The orders were not read | IN-SO1522 | `needs_review`. |
 | C58 | IN | School and road-works signs on white | A trade article says the 2022 code changed the background of both | IRC:67-2022 not read | `needs_review`, with its own note. |
+| C59 | IN | Centre line of a vulnerable stretch drawn as a white zigzag | The centre zigzag is yellow; only the edges are white | IRC:35-2015 Fig 11.5, Table A.3 | Drawing and text corrected. |
+| C60 | IN | No-parking lines drawn beside a plain kerb | The kerb is painted yellow along the same length; the zigzag has a short bar at each end | IRC:35-2015 §13.2.1, Figs 13.3 to 13.6 | Four cards corrected. |
+| C61 | IN | Speed hump drawn as a check pattern with loose triangles | In each lane, two triangles come first, then a block of checks, turned round for the other direction | IRC:35-2015 Fig 11.1 | Redrawn. |
+| C62 | IN, MY | Painted island filled with slanted stripes, cars on both sides going the same way | V stripes are used where traffic on both sides goes the same way; slanted stripes where it goes opposite ways | IRC:35-2015 §7.2.5, Table A.3; ATJ 2D/85 | Redrawn. Singapore keeps slanted stripes, with cars in opposite directions. |
+| C63 | IN, EU | Deflection arrow drawn as two short arrows in the lane | One long arrow in the centre line | IRC:35-2015 Figs 8.2 and 8.3 (AM17) | Redrawn. |
+| C64 | IN | Give-way marking on the left half only | One thin broken line carries on across the other half; the triangle has a thick top | IRC:35-2015 §6.2.3, Fig 6.2 | Corrected on two cards. |
+| C65 | MY | Yellow bars drawn across the whole road | Only across the half that approaches the danger | ATJ 2D/85 Fig 3.18 | Corrected. |
+| C66 | US | Hump chevrons drawn over the whole hump | The mark covers the half of the hump that drivers climb | MUTCD 11th ed. Fig 3B-26 | Corrected. |
+| C67 | EU | Kerbside yellow line runs off the picture; yellow crossing had stop lines | Short bar at each end; no stop line, but a yellow line along the edge before the crossing | EU-CH-SSV Annex 2, 6.17, 6.18, 6.25 | Corrected. |
+| C68 | AU | The number 40 in a small square | A block as wide as the lane, between the dragon's teeth | AU-NSW-RUH | Corrected. |
 
 ## Coverage at end of Phase 0
 

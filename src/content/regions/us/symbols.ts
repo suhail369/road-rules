@@ -13,7 +13,7 @@ export const symbols: ContentItem[] = [
     { slug: "speed-hump-marking", title: ["Speed hump", "स्पीड ब्रेकर"], tag: ["White · pointed arrows on a bump", "सफ़ेद · उभरे हिस्से पर नुकीले निशान"],
       simple: ["The road rises here. Slow down before you drive over it.", "यहाँ सड़क उभरी हुई है। इसके ऊपर जाने से पहले धीमे हों।"],
       rule: ["White markings show where the speed hump is. The manual has three designs.", "सफ़ेद निशान बताते हैं कि स्पीड ब्रेकर कहाँ है। किताब में इसके तीन डिज़ाइन हैं।"],
-      visual: mark({ type: "hump", style: "chevrons" }), alt: ["Raised strip across the road with a white upside-down V in each lane, pointing the way traffic goes.", "सड़क पर उभरी पट्टी, हर लेन में सफ़ेद उल्टा V, नोक गाड़ियों के जाने की दिशा में।"], src: [src("mutcd", "Section 3B.29; Figure 3B-26")] },
+      visual: mark({ type: "hump", style: "chevrons" }), alt: ["Raised strip across the road. In each lane a white arrowhead shape covers the first half of it, pointing the way traffic goes.", "सड़क पर उभरी पट्टी। हर लेन में उसके पहले आधे हिस्से पर सफ़ेद तीर की नोक जैसा निशान है, जो गाड़ियों के जाने की दिशा में है।"], src: [src("mutcd", "Section 3B.29; Figure 3B-26")] },
   ]),
   ...make("symbols", "lane_arrows", [
     { slug: "lane-arrow-straight", title: ["Straight arrow", "सीधा तीर"], tag: ["White · arrow ahead", "सफ़ेद · आगे का तीर"],

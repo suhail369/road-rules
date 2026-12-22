@@ -7,6 +7,7 @@ import type { RegionTokens } from "../../content/schema";
  * NSW Road User Handbook (02/2026), slightly softened for screens. Line widths are for drawing only.
  */
 export const australiaTokens: RegionTokens = {
+  arrow: "barbed_foot",
   colours: {
     signRed: "#e8212b", signBlue: "#1f3fd0", signGreen: "#00713d", signYellow: "#ffc90c", signLime: "#d6e021", signOrange: "#f26a21", signWhite: "#ffffff", signBlack: "#161616",
     asphalt: "#55585c", markWhite: "#fbfbf8", markYellow: "#f7d300", markGreen: "#2f8f55",

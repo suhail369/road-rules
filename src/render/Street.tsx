@@ -41,9 +41,10 @@ function Part({ p, items }: { p: StreetPart; items: ContentItem[] }) {
       const w = p.w ?? 5, len = Math.hypot(bx - ax, by - ay), nx = -(by - ay) / len, ny = (bx - ax) / len;
       const dash = p.dash ? t.dashes[p.dash] : undefined;
       if (p.zigzag) {
+        // Separate strokes with a small gap, as the zigzags before a crossing are painted.
         const n = Math.round(len / 16);
-        const pts = Array.from({ length: n + 1 }, (_, i) => { const s = i % 2 ? 5 : -5; return `${ax + ((bx - ax) * i) / n + nx * s} ${ay + ((by - ay) * i) / n + ny * s}`; });
-        return <path d={`M${pts.join("L")}`} fill="none" stroke={c(p.colour)} strokeWidth={w} />;
+        const point = (i: number, s: number) => `${ax + ((bx - ax) * i) / n + nx * s} ${ay + ((by - ay) * i) / n + ny * s}`;
+        return <path d={Array.from({ length: n }, (_, i) => `M${point(i + 0.08, i % 2 ? 5 : -5)}L${point(i + 0.92, i % 2 ? -5 : 5)}`).join("")} fill="none" stroke={c(p.colour)} strokeWidth={w} />;
       }
       return <>{(p.count === 2 ? [-w * 0.95, w * 0.95] : [0]).map((o) => <path key={o} d={`M${ax + nx * o} ${ay + ny * o}L${bx + nx * o} ${by + ny * o}`} stroke={c(p.colour)} strokeWidth={w} strokeDasharray={dash ? `${dash.mark * ALONG} ${dash.gap * ALONG}` : undefined} />)}</>;
     }

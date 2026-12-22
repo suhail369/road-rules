@@ -8,6 +8,7 @@ import type { RegionTokens } from "../../content/schema";
  * no published value; the manual only names it.
  */
 export const malaysiaTokens: RegionTokens = {
+  arrow: "barbed",
   colours: {
     signRed: "#e2231a", signBlue: "#1531c8", signGreen: "#00713d", signYellow: "#ffe600", signWhite: "#ffffff", signBlack: "#161616",
     asphalt: "#55585c", markWhite: "#fbfbf8", markYellow: "#f7d300", markRed: "#b93a31",

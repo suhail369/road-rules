@@ -147,3 +147,10 @@ The user asked for a check of every India rule, for missing ones, and for a flag
 - The place menu is our own list, not a `<select>`, because a `<select>` cannot show pictures and flag emoji do not appear on Windows. It follows the select-only combobox pattern: arrows, Home, End, letters, Enter and Escape work.
 - Flags are inline drawings. Continental Europe is not a country, so it shows the flag of Europe.
 - The rules tab has a new group, "Safe driving". It shows only where a region has cards in it, so only in India for now.
+
+### D15. Road markings drawn to each place's own plates (2026-12-22)
+The user asked for a check of all road markings, to make them more real, and to leave correct ones as they are.
+- **Lane arrows have a style per region** (`arrow` in the region tokens), because the official shapes differ. The points are in millimetres in `src/render/LaneArrow.tsx`.
+- **Zigzag lines have a style per region** (`zigzag`): separate strokes in India, one joined line in Singapore, a wide one in Continental Europe.
+- **Long arrows and words are drawn shorter than on a real road**, so that they fit in the picture. Deflection arrows are drawn twice as wide as they are, so the lean can be seen.
+- Zigzag lines with words show the whole wording and only a few strokes of the line.

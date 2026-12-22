@@ -14,7 +14,7 @@ export const symbols: ContentItem[] = [
       simple: ["In Switzerland zebra crossings are yellow. They mean the same as white ones.", "स्विट्ज़रलैंड में ज़ेब्रा क्रॉसिंग पीली होती है। मतलब सफ़ेद वाली जैसा ही है।"],
       rule: ["Swiss crossings are rows of yellow bars. Before each one, a solid yellow line at least 10 metres long bans stopping.", "स्विट्ज़रलैंड में क्रॉसिंग पीली पट्टियों की कतार है। हर एक से पहले कम से कम 10 मीटर लंबी पूरी पीली लाइन रुकना मना करती है।"],
       vary: ["Swiss law only. On paving stones the bars may be white.", "सिर्फ़ स्विट्ज़रलैंड का कानून। पत्थर वाली सड़क पर पट्टियाँ सफ़ेद हो सकती हैं।"],
-      visual: mark({ type: "zebra", stripe: "markYellow" }), alt: ["Row of wide yellow stripes across the road with a person walking over them.", "सड़क पर चौड़ी पीली पट्टियों की कतार, उन पर चलता एक व्यक्ति।"], src: [src("ch", "Article 77")] },
+      visual: mark({ type: "zebra", stripe: "markYellow", noStopLine: true }), alt: ["Row of wide yellow stripes across the road with a person walking over them. A yellow line runs along the edge of the road before the crossing, on each side.", "सड़क पर चौड़ी पीली पट्टियों की कतार, उन पर चलता एक व्यक्ति। दोनों तरफ़ क्रॉसिंग से पहले सड़क के किनारे पीली लाइन है।"], src: [src("ch", "Article 77; Annex 2, 6.17 and 6.18")] },
     { slug: "cyclist-crossing", title: ["Bicycle crossing", "साइकिल क्रॉसिंग"], tag: ["White · 2 rows of squares", "सफ़ेद · चौकोर की 2 कतारें"],
       simple: ["Bicycles cross the road here. Look both ways and be ready to let them go.", "यहाँ साइकिलें सड़क पार करती हैं। दोनों ओर देखें और उन्हें जाने देने के लिए तैयार रहें।"],
       rule: ["Two broken lines, best made of squares, mark a crossing for cyclists. It must look different from a pedestrian crossing.", "दो टूटी लाइनें, बेहतर हो तो चौकोर टुकड़ों की, साइकिल क्रॉसिंग दिखाती हैं। यह पैदल क्रॉसिंग से अलग दिखनी चाहिए।"],
@@ -42,7 +42,7 @@ export const symbols: ContentItem[] = [
     { slug: "merge-arrow", title: ["Move over arrow", "लेन बदलने का तीर"], tag: ["White · slanted arrow", "सफ़ेद · तिरछा तीर"],
       simple: ["Your lane ends soon, or a solid line is coming. Move the way the arrow points.", "आपकी लेन जल्द ख़त्म होगी या आगे पूरी लाइन है। तीर की दिशा में हट जाएँ।"],
       rule: ["In Germany this arrow announces a solid line or the end of a lane. In Switzerland it means you must leave the lane the way it points.", "जर्मनी में यह तीर आगे की पूरी लाइन या लेन का अंत बताता है। स्विट्ज़रलैंड में इसका मतलब है कि तीर की दिशा में लेन छोड़नी है।"],
-      visual: mark({ type: "deflection", towards: "right" }), alt: ["Two slanted white arrows on the road that lean to the right.", "सड़क पर दो तिरछे सफ़ेद तीर, जो दाईं ओर झुके हैं।"], src: [src("de", "Annex 2, sign 297.1"), src("ch", "Article 74(3)")] },
+      visual: mark({ type: "deflection", towards: "right" }), alt: ["A long white arrow in the centre line that leans to the right, with a car in the right lane.", "बीच की लाइन में दाईं ओर झुका एक लंबा सफ़ेद तीर, और दाईं लेन में एक कार।"], src: [src("de", "Annex 2, sign 297.1"), src("ch", "Article 74(3)")] },
   ]),
   ...make("symbols", "dedicated_lanes", [
     { slug: "bicycle-lane-symbol", title: ["Bicycle lane", "साइकिल लेन"], tag: ["White bicycle · own lane", "सफ़ेद साइकिल · अलग लेन"],

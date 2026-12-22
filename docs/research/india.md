@@ -286,3 +286,9 @@ All 89 India cards were read again against the 2017 Driving Regulations (IN-MVDR
 - **Added, 9 signs:** no left or right turn, height and weight limit, cycles only, speed breaker, crossroads, roundabout, traffic lights, narrow road, steep hill. Drawn from the 2012 plates, so "Being checked".
 - **Not added:** the phone amendment G.S.R. 586(E) of 2020 was seen only in search results. The phone card uses regulations 5(11) and 37(1).
 - **Open question 5:** the speed limits card says what is not confirmed. Secondary reports: [LiveLaw, 2021](https://www.livelaw.in/news-updates/over-speeding-main-cause-for-road-accidents-madras-high-court-quashes-notification-increasing-speed-limits-181689), [LawChakra, 2024](https://lawchakra.in/supreme-court/speed-limits-on-highway-supreme-court/). On the sign changes: [TrafficInfraTech](https://trafficinfratech.com/whats-new-in-irc-67-2022/).
+
+## (f) Road markings compared with the plates, 2026-12-22
+Every line and symbol card was held next to IRC:35-2015: Table A.1 to A.7, Table B.1 (AM01 to AM19) and Figures 6.2, 7.1, 8.2, 8.3, 11.1, 11.3, 11.5, 13.3 to 13.6 and 14.1.
+- **Corrected:** vulnerable stretch, no-parking lines and zigzag, school wording, speed hump, painted island, deflection arrow, give-way line and triangle, zebra stop lines, auto-rickshaw bay, stripes on a low beam. See C59 to C64 in [CONTENT_REPORT.md](../CONTENT_REPORT.md).
+- **Redrawn to the plate, meaning unchanged:** all lane arrows (Table B.1).
+- **Matched already:** broken, solid, double, combined and edge lines, stop line, yellow bars, yellow box, black and white kerb, painted words, speed roundel, bus and bicycle lanes.

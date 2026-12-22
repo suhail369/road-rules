@@ -7,7 +7,7 @@ import type { RegionTokens } from "../../content/schema";
  * 10 ft of line and 30 ft of gap, dotted lane lines 3 ft and 9 ft (Section 3A.04).
  */
 export const unitedStatesTokens: RegionTokens = {
-  side: "right", centre: "markYellow",
+  side: "right", centre: "markYellow", arrow: "swept",
   colours: {
     signRed: "#c1301c", signBlue: "#0a5c9e", signGreen: "#00704f", signYellow: "#ffc72c", signLime: "#c1d82f", signOrange: "#f7911e", signWhite: "#ffffff", signBlack: "#161616",
     asphalt: "#55585c", markWhite: "#fbfbf8", markYellow: "#fdc52f", markGreen: "#2f8f55", markRed: "#b8402a", markBlue: "#1f63a8",

@@ -7,6 +7,7 @@ import type { RegionTokens } from "../../content/schema";
  * Colours are screen approximations; the standards define them by reflective-sheeting colour, not hex.
  */
 export const indiaTokens: RegionTokens = {
+  arrow: "slim", zigzag: "strokes",
   colours: {
     signRed: "#c8102e", signBlue: "#1d3f94", signGreen: "#00684a", signWhite: "#ffffff", signBlack: "#161616",
     asphalt: "#55585c", markWhite: "#fbfbf8", markYellow: "#f7c600", markBlue: "#2f6fb5", markGreen: "#2f8f5b",
@@ -16,7 +17,7 @@ export const indiaTokens: RegionTokens = {
   widths: { line: 150, thin: 100, wide: 200, stop: 200 },
   dashes: {
     lane: { mark: 3000, gap: 6000 },
-    warning: { mark: 3000, gap: 1500 },
+    warning: { mark: 6000, gap: 3000 },
     combination: { mark: 1000, gap: 1000 },
     giveWay: { mark: 600, gap: 300 },
   },
