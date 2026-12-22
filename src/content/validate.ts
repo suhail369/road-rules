@@ -1,4 +1,4 @@
-import { COLOUR_TOKENS, ContentItem, RegionConfig, SUBCATEGORIES, type LocalText, type TabId } from "./schema";
+import { COLOUR_TOKENS, ContentItem, RegionConfig, StreetScene, SUBCATEGORIES, type LocalText, type TabId } from "./schema";
 
 export interface ValidationResult { errors: string[]; warnings: string[]; items: ContentItem[] }
 
@@ -85,6 +85,45 @@ export function validateRegion(rawConfig: unknown, rawItems: unknown[]): Validat
     for (const [field, t] of textsOf(item)) if (!t.hi) warn(`no Hindi for ${field}`);
   }
   return { errors, warnings, items };
+}
+
+/** Point & Learn: every question must rest on a card of the same region, and every button must be at least 24 px on a 320 px phone (54 units). */
+export function validateScene(rawConfig: unknown, items: ContentItem[], rawScene: unknown): Omit<ValidationResult, "items"> {
+  const errors: string[] = [], warnings: string[] = [];
+  const cfg = RegionConfig.safeParse(rawConfig), parsed = StreetScene.safeParse(rawScene);
+  if (!cfg.success) return { errors: ["scene: region config is not valid"], warnings };
+  if (!parsed.success) return { errors: parsed.error.issues.map((i) => `scene ${i.path.join(".")} ${i.message}`), warnings };
+  const { tokens, id } = cfg.data, { spots, parts, region, alt } = parsed.data;
+  const ids = new Map(items.map((i) => [i.id, i]));
+  if (region !== id) errors.push(`scene: region is ${region}, file is ${id}`);
+  if (new Set(spots.map((s) => s.id)).size !== spots.length) errors.push(`${id} scene: duplicate hotspot id`);
+  for (const p of parts) {
+    if ("colour" in p && !tokens.colours[p.colour]) errors.push(`${id} scene: colour ${p.colour} is not in the region tokens`);
+    if (p.type === "line" && p.dash && !tokens.dashes[p.dash]) errors.push(`${id} scene: unknown dash ${p.dash}`);
+    if (p.type === "sign") {
+      const v = ids.get(p.item)?.visual;
+      if (v?.kind !== "sign" || !v.spec.faces[p.face ?? 0]) errors.push(`${id} scene: no sign ${p.item}`);
+    }
+  }
+  if (!alt.hi) warnings.push(`${id} scene: no Hindi for alt`);
+  spots.forEach((s, n) => {
+    const at = `${id} scene/${s.id}`;
+    if (!ids.has(s.item)) errors.push(`${at}: no card ${s.item}`);
+    if (s.answer >= s.options.length) errors.push(`${at}: answer is not one of the options`);
+    if (s.x < 0 || s.y < 0 || s.x + s.w > 640 || s.y + s.h > 640) errors.push(`${at}: outside the picture`);
+    if (Math.min(s.w, s.h) < 54) errors.push(`${at}: button is too small`);
+    for (const o of spots.slice(n + 1)) if (s.x < o.x + o.w && o.x < s.x + s.w && s.y < o.y + o.h && o.y < s.y + s.h) errors.push(`${at}: overlaps ${o.id}`);
+    const texts: [string, LocalText][] = [["label", s.label], ["question", s.question], ["right", s.right], ["hint", s.hint], ...s.options.map((o, i): [string, LocalText] => [`option ${i + 1}`, o])];
+    for (const [field, { en, hi }] of texts) {
+      if (countSentences(en) > 2) warnings.push(`${at}: ${field} has ${countSentences(en)} sentences`);
+      if (countWords(en) > 30) warnings.push(`${at}: ${field} has ${countWords(en)} words`);
+      for (const w of BANNED_EN) if (new RegExp(`\\b${w}\\b`, "i").test(en)) warnings.push(`${at}: ${field} uses "${w}"`);
+      if (!hi) { warnings.push(`${at}: no Hindi for ${field}`); continue; }
+      if (countSentences(hi) > 2) warnings.push(`${at}: Hindi ${field} has ${countSentences(hi)} sentences`);
+      for (const w of BANNED_HI) if (hi.includes(w)) warnings.push(`${at}: Hindi ${field} uses "${w}"`);
+    }
+  });
+  return { errors, warnings };
 }
 
 export function countStatus(items: ContentItem[], tab: TabId) {

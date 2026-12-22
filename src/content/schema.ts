@@ -187,6 +187,50 @@ export const SceneSpec = z.strictObject({
   animated: z.boolean().default(false),
 });
 
+// ---------------------------------------------------------------- Point & Learn
+
+const XY = z.tuple([z.number(), z.number()]);
+const Lamp = z.enum(["red", "green", "red_arrow_right"]);
+/** One thing drawn on the 640 by 640 street plan. Positions are written per region; nothing is ever flipped. */
+export const StreetPart = z.discriminatedUnion("type", [
+  /** A sign from one of the region's own cards, so the scene can never show a different design. */
+  z.strictObject({ type: z.literal("sign"), item: z.string(), face: z.number().int().optional(), x: z.number(), y: z.number(), size: z.number() }),
+  z.strictObject({ type: z.literal("line"), a: XY, b: XY, colour: ColourToken, w: z.number().optional(), count: z.union([z.literal(1), z.literal(2)]).optional(), /** Name of a broken-line pattern in the region tokens. */ dash: z.string().optional(), zigzag: z.boolean().optional() }),
+  z.strictObject({ type: z.literal("zebra"), x: z.number(), y: z.number(), w: z.number(), h: z.number(), colour: ColourToken }),
+  z.strictObject({ type: z.literal("box"), x: z.number(), y: z.number(), w: z.number(), h: z.number(), colour: ColourToken, fill: z.enum(["hatch", "cross"]) }),
+  z.strictObject({ type: z.literal("area"), x: z.number(), y: z.number(), w: z.number(), h: z.number(), colour: ColourToken }),
+  z.strictObject({ type: z.literal("words"), x: z.number(), y: z.number(), rotate: z.number().optional(), lines: z.array(z.string()).min(1), lang: z.string(), size: z.number(), colour: ColourToken }),
+  z.strictObject({ type: z.literal("bicycle"), x: z.number(), y: z.number(), k: z.number() }),
+  z.strictObject({ type: z.literal("motorcycle"), x: z.number(), y: z.number(), k: z.number(), colour: ColourToken }),
+  z.strictObject({ type: z.literal("beacon"), x: z.number(), y: z.number() }),
+  z.strictObject({ type: z.literal("signal"), x: z.number(), y: z.number(), lamp: Lamp }),
+  z.strictObject({ type: z.literal("vehicle"), kind: VehicleKind, x: z.number(), y: z.number(), rotate: z.number().optional(), focus: z.boolean().optional(), stopArm: z.boolean().optional(), k: z.number().optional() }),
+]);
+
+export const Hotspot = z.strictObject({
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  /** Name of the button over the object. */
+  label: LocalText,
+  /** Card the question is about. Its sources stand behind the answer. */
+  item: z.string(),
+  x: z.number(), y: z.number(), w: z.number(), h: z.number(),
+  question: LocalText,
+  /** Two (yes or no) or three. */
+  options: z.array(LocalText).min(2).max(3),
+  answer: z.number().int().min(0),
+  /** Shown after the right answer. */
+  right: LocalText,
+  /** Shown after a wrong answer. Helps without giving the answer away. */
+  hint: LocalText,
+});
+
+export const StreetScene = z.strictObject({
+  region: z.enum(REGION_IDS),
+  alt: LocalText,
+  parts: z.array(StreetPart),
+  spots: z.array(Hotspot).min(6).max(10),
+});
+
 export const VisualSpec = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("sign"), spec: SignSpec }),
   z.strictObject({ kind: z.literal("road"), spec: RoadSegmentSpec }),
@@ -289,4 +333,8 @@ export type SourceRef = z.infer<typeof SourceRef>;
 export type ContentItem = z.input<typeof ContentItem>;
 export type RegionTokens = z.input<typeof RegionTokens>;
 export type RegionConfig = z.input<typeof RegionConfig>;
+export type StreetPart = z.infer<typeof StreetPart>;
+export type Hotspot = z.infer<typeof Hotspot>;
+export type StreetScene = z.infer<typeof StreetScene>;
 export interface RegionContent { config: RegionConfig; items: ContentItem[] }
+export interface RegionBundle extends RegionContent { scene: StreetScene }

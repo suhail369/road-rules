@@ -1,16 +1,17 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { TAB_IDS } from "../src/content/constants";
 import { regions } from "../src/content/registry";
-import { countStatus, validateRegion } from "../src/content/validate";
+import { countStatus, validateRegion, validateScene } from "../src/content/validate";
 
 const built = regions;
 const errors: string[] = [], warnings: string[] = [], table: string[] = [], gaps: string[] = [];
 const concepts = new Map<string, Set<string>>();
 
 for (const r of built) {
-  const { config, items } = await r.load();
+  const { config, items, scene } = await r.load();
   const res = validateRegion(config, items);
-  errors.push(...res.errors); warnings.push(...res.warnings);
+  const street = validateScene(config, items, scene);
+  errors.push(...res.errors, ...street.errors); warnings.push(...res.warnings, ...street.warnings);
   for (const i of res.items) concepts.set(i.conceptId, (concepts.get(i.conceptId) ?? new Set()).add(r.id));
   for (const tab of TAB_IDS) { const c = countStatus(res.items, tab); table.push(`| ${r.id} | ${tab} | ${c.verified} | ${c.needsReview} | ${c.hiDraft} |`); }
 }

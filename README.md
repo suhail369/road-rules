@@ -1,6 +1,6 @@
 # World Road Rules
 
-A picture-led guide to road signs, street lines, painted symbols and core traffic rules, in English and Hindi. All six regions are built: India, the United States, Australia, Singapore, Continental Europe and Malaysia.
+A picture-led guide to road signs, street lines, painted symbols and core traffic rules, in English and Hindi. All six regions are built: India, the United States, Australia, Singapore, Continental Europe and Malaysia. The Core rules page of each region starts with Point and learn: a street to explore, with a question for each numbered object.
 
 A learning guide, not legal advice.
 
@@ -25,6 +25,7 @@ Needs Node 20.19 or newer (`.nvmrc` says 22).
 - `src/content/schema.ts`: content and drawing specs. Start here.
 - `src/content/author.ts`: short forms used to write cards.
 - `src/content/regions/<region>/`: rules and wording, English and Hindi side by side.
+- `src/content/scenes/<region>.ts`: the street and questions of Point and learn. Every question names the card it rests on. Positions are written for left traffic; `kit("right")` moves them, and nothing is flipped.
 - `src/render/`: SVG drawing. Colours and line sizes come from `src/render/tokens/<region>.ts`.
 - `src/features/`: pages, cards, audio, language and detail switches.
 - `docs/`: sources, decisions, conflicts, style guide.
@@ -33,7 +34,8 @@ Needs Node 20.19 or newer (`.nvmrc` says 22).
 
 1. Add its drawing colours and sizes in `src/render/tokens/<region>.ts`.
 2. Write `src/content/regions/<region>/` using Singapore as the model.
-3. Add its `load` line in `src/content/registry.ts`, and its name to the loops in `tests/`.
+3. Write `src/content/scenes/<region>.ts` with 6 to 10 questions.
+4. Add its `load` line in `src/content/registry.ts`, and its name to the loops in `tests/`.
 
 Browser tests and screenshots cannot run at the same time: Vite allows one preview server per project.
 

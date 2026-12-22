@@ -5,7 +5,7 @@ import { Vehicle } from "./Vehicle";
 
 type Lamp = NonNullable<SceneSpec["signals"]>[number];
 
-function SignalHead({ lamp, x, y, k = 1 }: { lamp: Lamp; x: number; y: number; k?: number }) {
+export function SignalHead({ lamp, x, y, k = 1 }: { lamp: Lamp; x: number; y: number; k?: number }) {
   const turn = lamp.lamp.endsWith("arrow_left") ? 0 : 180;
   const arrow = lamp.lamp.includes("arrow");
   const lit = lamp.lamp === "bus_b" || lamp.lamp.startsWith("red") ? 0 : lamp.lamp.startsWith("amber") ? 1 : 2;

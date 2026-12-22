@@ -84,6 +84,17 @@ Choices made while building it (open to change):
 - **The "coming later" page was removed**, because every region is now built.
 - **The region menu is a little wider**, so "Continental Europe (EUR)" is not cut off.
 
+### D10. Phase 3: Point and learn
+Go-ahead given 2026-12-22. Work stops for review after it.
+
+Choices made while building it (open to change):
+- **It sits at the top of Core rules**, because the spec lists it under that tab. A button on every page, "Explore a street", leads to it.
+- **One crossroads per region, 8 questions each.** The junction is different where the rules are: traffic lights in India, Singapore, Malaysia and Australia, an all-way stop in the United States, no lights or signs in Europe.
+- **No new facts.** Every question names a card of the same region, links to it, and shows "Being checked" or "Local rules vary" when the card does. Signs are drawn from the cards themselves.
+- **"Explored" means the right answer was found.** A wrong answer gives a hint and can be tried again. Nothing is counted against anyone. Progress is kept until the page is closed or reloaded; it is not saved.
+- **"Show as list" is remembered** on the device, so people who use it do not have to press it on each visit.
+- **The streets are drawn close together to fit a phone.** Distances between lines, signs and crossings are not to scale, and the signs are shown flat and larger than life.
+
 ### Defaults applied in Phase 1
 The recommended defaults were offered and not objected to, so they are in use:
 - "Look first" for India teaches "look both ways", marked as being checked.

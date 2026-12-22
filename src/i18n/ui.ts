@@ -22,6 +22,18 @@ export const ui = {
   heroLead: { en: "Signs, street lines, painted symbols and core rules, each with a picture and a short explanation.", hi: "सड़क के निशान, लाइनें, सड़क पर बने चिह्न और मुख्य नियम। हर एक तस्वीर और छोटी सी जानकारी के साथ।" },
   start: { en: "Start learning", hi: "सीखना शुरू करें" },
   seeSources: { en: "Official sources", hi: "आधिकारिक स्रोत" },
+  tryStreet: { en: "Explore a street", hi: "सड़क पर घूमकर देखें" },
+  explore: { en: "Point and learn", hi: "देखें और सीखें" },
+  exploreLead: { en: "You are the purple car. Pick a number in the picture to get a question about it.", hi: "बैंगनी कार आपकी है। तस्वीर में कोई नंबर चुनें और उससे जुड़ा सवाल देखें।" },
+  exploreList: { en: "Every question about this street, without the picture.", hi: "इस सड़क के सारे सवाल, बिना तस्वीर के।" },
+  asList: { en: "Show as list", hi: "सूची में दिखाएँ" },
+  pickSpot: { en: "Pick a number in the picture to start.", hi: "शुरू करने के लिए तस्वीर में कोई नंबर चुनें।" },
+  answered: { en: "explored", hi: "देख लिया" },
+  thatsRight: { en: "That's right.", hi: "सही जवाब।" },
+  tryAgain: { en: "Not quite. Try again.", hi: "यह सही नहीं है। फिर कोशिश करें।" },
+  nextSpot: { en: "Next number", hi: "अगला नंबर" },
+  backToPicture: { en: "Back to the picture", hi: "वापस तस्वीर पर" },
+  seeCard: { en: "See the card", hi: "कार्ड देखें" },
   topics: { en: "Topics", hi: "विषय" },
   listen: { en: "Listen", hi: "सुनें" },
   stop: { en: "Stop", hi: "रोकें" },
@@ -47,6 +59,7 @@ export const ui = {
 } satisfies Record<string, LocalText>;
 
 export const showing = (name: string, lang: Lang) => (lang === "hi" ? `${name} दिखाया जा रहा है` : `Showing ${name}`);
+export const explored = (n: number, of: number, lang: Lang) => (lang === "hi" ? `आपने ${of} में से ${n} देख लिए` : `You've explored ${n} of ${of}`);
 export const heroTitle = (name: string, lang: Lang) => (lang === "hi" ? `${name} की सड़कों को समझें` : `Read the road in ${name}`);
 
 export const tabNames: Record<TabId, LocalText> = {

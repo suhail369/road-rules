@@ -2,24 +2,25 @@ import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { SUBCATEGORIES, TAB_IDS } from "../content/constants";
 import { regions } from "../content/registry";
-import type { ContentItem, RegionConfig, RegionContent, SignFace, Subcategory, TabId } from "../content/schema";
+import type { ContentItem, RegionBundle, RegionConfig, SignFace, Subcategory, TabId } from "../content/schema";
 import { heroTitle, showing, subNames, tabNames, ui } from "../i18n/ui";
 import { TokensContext } from "../render/shared";
 import { Sign } from "../render/Sign";
 import { Card, Source } from "./Card";
+import { Explore } from "./Explore";
 import { FactStrip, Footer, Header } from "./Header";
 import { store, usePrefs } from "./prefs";
 import { Reveal } from "./Reveal";
 import { SpeechProvider } from "./speech";
 
-const cache = new Map<string, RegionContent>();
+const cache = new Map<string, RegionBundle>();
 
 export function RegionPage() {
   const { region = "", tab = "" } = useParams();
   const { t, lang, search } = usePrefs();
   const location = useLocation();
   const entry = regions.find((r) => r.id === region);
-  const [data, setData] = useState<RegionContent | null>(() => cache.get(region) ?? null);
+  const [data, setData] = useState<RegionBundle | null>(() => cache.get(region) ?? null);
   const [said, setSaid] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const validTab = (TAB_IDS as readonly string[]).includes(tab);
@@ -40,6 +41,14 @@ export function RegionPage() {
   }, [region, focusHeading, Boolean(data)]);
 
   useEffect(() => { document.title = entry && validTab ? `${t(entry.name)}: ${t(tabNames[tab as TabId])} | ${t(ui.app)}` : t(ui.app); }, [entry, tab, lang]);
+
+  // Links to a card or to the street scene: go there once the content is on the page, and take keyboard focus along.
+  useEffect(() => {
+    const el = location.hash && data ? document.getElementById(location.hash.slice(1)) : null;
+    if (!el?.matches(".card, #street")) return;
+    el.scrollIntoView();
+    el.focus({ preventScroll: true });
+  }, [location.key, Boolean(data)]);
 
   // On narrow screens the pill bar scrolls sideways; keep the current topic in view.
   const topics = useRef<HTMLUListElement>(null);
@@ -72,12 +81,13 @@ export function RegionPage() {
                 <h1 ref={heading} tabIndex={-1}>{heroTitle(t(config.name), lang)}</h1>
                 <p className="lead">{t(ui.heroLead)}</p>
                 {config.scopeNote && <p className="lead">{t(config.scopeNote)}</p>}
-                <div className="acts"><a className="btn solid" href="#topic">{t(ui.start)}</a><a className="btn" href="#sources">{t(ui.seeSources)}</a></div>
+                <div className="acts"><a className="btn solid" href="#topic">{t(ui.start)}</a><Link className="btn" to={`/${region}/rules${search}#street`}>{t(ui.tryStreet)}</Link><a className="btn" href="#sources">{t(ui.seeSources)}</a></div>
               </div>
               <nav className="tabs" aria-label={t(ui.topics)} id="topic"><ul ref={topics}>
                 {TAB_IDS.map((x) => <li key={x}><Link to={`/${region}/${x}${search}`} aria-current={x === tab ? "page" : undefined} preventScrollReset>{t(tabNames[x])}</Link></li>)}
               </ul></nav>
               <div className="wrap" key={tab}>
+                {data && current === "rules" && <Explore key={region} data={data} />}
                 {SUBCATEGORIES[current].map((sub) => <Section key={sub} sub={sub} items={items.filter((i) => i.tab === current && i.subcategory === sub)} config={config} />)}
                 <section className="refs" id="sources">
                   <h2>{t(ui.seeSources)}</h2>

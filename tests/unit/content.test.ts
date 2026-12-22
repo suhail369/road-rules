@@ -6,7 +6,8 @@ import malaysia from "../../src/content/regions/malaysia";
 import singapore from "../../src/content/regions/singapore";
 import us from "../../src/content/regions/us";
 import type { ContentItem } from "../../src/content/schema";
-import { validateRegion } from "../../src/content/validate";
+import { regions } from "../../src/content/registry";
+import { validateRegion, validateScene } from "../../src/content/validate";
 import { roundaboutPath } from "../../src/features/Roundabout";
 import { pickVoice } from "../../src/features/speech";
 
@@ -23,6 +24,38 @@ describe.each([["India", india], ["Singapore", singapore], ["Malaysia", malaysia
     expect(r.items).toHaveLength(items.length);
   });
   it("covers all four tabs", () => expect(new Set(items.map((i) => i.tab)).size).toBe(4));
+});
+
+describe.each(regions.map((r) => [r.id, r] as const))("%s street scene", (_id, r) => {
+  it("has no errors or warnings, and 6 to 10 questions with two or three options", async () => {
+    const { config, items, scene } = await r.load();
+    expect(validateScene(config, items as ContentItem[] as never, scene)).toEqual({ errors: [], warnings: [] });
+  });
+  it("puts your car on the side this region drives on", async () => {
+    const { config, scene } = await r.load();
+    const you = scene.parts.filter((p) => p.type === "vehicle" && p.focus);
+    expect(you).toHaveLength(1);
+    expect((you[0] as { x: number }).x < 320).toBe(config.trafficKeeps === "left");
+  });
+});
+
+describe("scene validator catches", () => {
+  const bad = async (change: (s: Awaited<ReturnType<(typeof regions)[0]["load"]>>["scene"]) => void) => {
+    const { config, items, scene } = await regions[0]!.load();
+    const copy = structuredClone(scene); change(copy);
+    const r = validateScene(config, items as never, copy);
+    return [...r.errors, ...r.warnings].join("\n");
+  };
+  it.each<[string, Parameters<typeof bad>[0], RegExp]>([
+    ["a question with no card behind it", (s) => { s.spots[0]!.item = "india-rules-nothing"; }, /no card/],
+    ["an answer that is not an option", (s) => { s.spots[0]!.answer = 5; }, /not one of the options/],
+    ["a button too small to press", (s) => { s.spots[0]!.w = 20; }, /too small/],
+    ["buttons on top of each other", (s) => { Object.assign(s.spots[1]!, { x: s.spots[0]!.x, y: s.spots[0]!.y }); }, /overlaps/],
+    ["a sign the region does not have", (s) => { s.parts.push({ type: "sign", item: "us-signs-stop-sign", x: 1, y: 1, size: 9 }); }, /no sign/],
+    ["a colour the region does not have", (s) => { s.parts.push({ type: "area", x: 0, y: 0, w: 1, h: 1, colour: "signOrange" }); }, /signOrange/],
+    ["too few questions", (s) => { s.spots.length = 5; }, /spots/],
+    ["a formal word", (s) => { s.spots[0]!.hint.en = "Look at the vehicle."; }, /"vehicle"/],
+  ])("%s", async (_n, change, msg) => expect(await bad(change)).toMatch(msg));
 });
 
 describe("evidence", () => {
