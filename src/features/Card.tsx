@@ -60,6 +60,7 @@ export function Card({ item, config, level, place }: { item: ContentItem; config
             {item.localRulesVary && <button type="button" className="btn small" aria-expanded={note} aria-controls={noteId} onClick={() => setNote((v) => !v)}><Icon d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 8v4" />{t(ui.vary)}</button>}
           </div>
         )}
+        {speech.failed === item.id && <p className="speech-help" role="alert">{t(ui.noVoice)}</p>}
         {item.localNote && <div id={noteId} className={`fold${note ? " open" : ""}`}><div><p className="rule note">{t(item.localNote)}</p></div></div>}
       </div>
     </article>

@@ -8,12 +8,12 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && npm run validate && vite build",
+    "build": "tsc --noEmit && npm run validate && vite build && tsx scripts/prerender.tsx",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate-content.ts",
     "test": "vitest run",
-    "test:e2e": "vite build && playwright test"
+    "test:e2e": "npm run build && playwright test"
   },
   "dependencies": {
     "@fontsource-variable/google-sans": "^5.3.5",

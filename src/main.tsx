@@ -1,27 +1,23 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoration } from "react-router-dom";
-import { regions } from "./content/registry";
-import { About } from "./features/About";
-import { Compare } from "./features/ComparePage";
-import { PrefsProvider, store, usePrefs } from "./features/prefs";
-import { RegionPage } from "./features/RegionPage";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { loadRegion } from "./features/useRegion";
+import { loadCompare, routes } from "./routes";
 import "./styles.css";
 
-/** First visit opens India; later visits open the last region used. */
-function Home() {
-  const { search } = usePrefs();
-  const last = regions.find((r) => r.id === store.get("region"));
-  return <Navigate to={`/${last?.id ?? "india"}/signs${search}`} replace />;
-}
+const root = document.getElementById("root")!, page = document.documentElement;
+const path = location.pathname.replace(/\/+$/, ""), parts = path.split("/").slice(1);
 
-const router = createBrowserRouter([{
-  element: <PrefsProvider><Outlet /><ScrollRestoration /></PrefsProvider>,
-  children: [
-    { path: "/", element: <Home /> }, { path: "/about", element: <About /> },
-    { path: "/compare/:from?/:to?/:tab?", element: <Compare /> },
-    { path: "/:region", element: <RegionPage /> }, { path: "/:region/:tab", element: <RegionPage /> }, { path: "*", element: <Home /> },
-  ],
-}]);
+declare global { interface Window { /** Set by a ready-made page while it swaps in the version for this reader's choices. */ swapped?: Promise<void> } }
 
-createRoot(document.getElementById("root")!).render(<StrictMode><RouterProvider router={router} /></StrictMode>);
+/** Have the content ready before the first drawing, so the page never shows "Loading" and then jumps. */
+const ready = parts[0] === "compare" ? loadCompare() : loadRegion(parts[0] ?? "");
+if (parts[0] === "compare") parts.slice(1, 3).forEach((id) => void loadRegion(id));
+
+Promise.allSettled([ready, window.swapped]).then(() => {
+  const app = <StrictMode><RouterProvider router={createBrowserRouter(routes)} /></StrictMode>;
+  // Take over a ready-made page (scripts/prerender.tsx) only if it is exactly what the app would draw.
+  if (root.dataset.page === path && root.dataset.view === (page.dataset.want ?? "")) hydrateRoot(root, app);
+  else createRoot(root).render(app); // Replaces what is there in one go.
+  page.classList.remove("wait");
+});

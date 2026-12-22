@@ -6,6 +6,23 @@
     <meta name="description" content="A picture-led guide to road signs, road markings and core traffic rules." />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>World Road Rules</title>
+    <script>
+      // Runs before anything is drawn. "/" goes straight to a region. Ready-made pages are in English with Simple text.
+      // Readers with another choice (data-want) do not see that one: it stays hidden until theirs has arrived.
+      (function () {
+        var html = document.documentElement, query = new URLSearchParams(location.search), path = location.pathname;
+        var saved = function (key) { try { return localStorage.getItem("wrr." + key); } catch (e) { return null; } };
+        if (path === "/") {
+          var last = saved("region");
+          return location.replace("/" + (/^(india|us|australia|singapore|europe|malaysia)$/.test(last) ? last : "india") + "/signs" + location.search);
+        }
+        var hindi = (query.get("lang") || saved("lang")) === "hi", full = (query.get("mode") || saved("mode")) === "full";
+        var want = [hindi && "hi", full && "full", /\/rules\/?$/.test(path) && saved("view") === "list" && "list"].filter(Boolean).join("-");
+        if (hindi) html.lang = "hi";
+        if (want) { html.dataset.want = want; html.classList.add("wait"); }
+        /*preload*/
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

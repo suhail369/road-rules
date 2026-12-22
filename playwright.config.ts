@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-/** Serves the finished build in dist/, so run `vite build` first (npm run test:e2e does). */
+/** Serves the finished build in dist/, so run `npm run build` first (npm run test:e2e does). */
 const port = Number(process.env.PORT ?? 4173);
 
 export default defineConfig({

@@ -60,7 +60,7 @@ export function Compare() {
           </div>
           {[a, b].map((r) => r?.config.scopeNote && <p key={r.config.id} className="lead small">{t(r.config.scopeNote)}</p>)}
         </div>
-        {!a || !b ? <p className="hero" role="status">{t(ui.loading)}</p> : (
+        {!a || !b ? <p className="hero loading" role="status">{t(ui.loading)}</p> : (
           <SpeechProvider lang={lang} resetKey={`${from}/${to}/${tab}`}>
             <Changes from={a} to={b} />
             <Topics base={`/compare/${from}/${to}`} tab={tab} />

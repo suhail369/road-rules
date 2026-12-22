@@ -21,9 +21,11 @@ export function Roundabout({ config, alt }: { config: RegionConfig; alt: string 
   const { t } = usePrefs();
   const id = useId();
   const path = useRef<SVGPathElement>(null);
-  const [playing, setPlaying] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [playing, setPlaying] = useState(true);
   const [at, setAt] = useState(STEPS[1]!);
   const [pose, setPose] = useState({ x: 107, y: 150, a: 0 });
+
+  useLayoutEffect(() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false); }, []);
 
   useEffect(() => {
     if (!playing) return;

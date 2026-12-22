@@ -70,6 +70,7 @@ export const ui = {
   next: { en: "Next step", hi: "अगला कदम" },
   about: { en: "About this guide", hi: "इस गाइड के बारे में" },
   disclaimer: { en: "A learning guide, not legal advice. Road rules change and differ by place. Check your local road authority.", hi: "यह सीखने की गाइड है, कानूनी सलाह नहीं। सड़क के नियम बदलते रहते हैं और जगह के हिसाब से अलग होते हैं। अपने स्थानीय सड़क प्राधिकरण से जाँच लें।" },
+  noVoice: { en: "This browser could not speak English. Add an English voice in your device's speech settings, or try another browser.", hi: "यह ब्राउज़र हिंदी नहीं बोल पाया। डिवाइस की स्पीच सेटिंग में हिंदी आवाज़ जोड़ें, या दूसरा ब्राउज़र आज़माएँ।" },
   loading: { en: "Loading…", hi: "लोड हो रहा है…" },
   notFound: { en: "Page not found", hi: "पेज नहीं मिला" },
 } satisfies Record<string, LocalText>;

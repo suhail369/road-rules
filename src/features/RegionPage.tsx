@@ -54,7 +54,7 @@ export function RegionPage() {
       <p className="sr" role="status">{said}</p>
       {config && <FactStrip config={config} />}
       <main id="main" tabIndex={-1}>
-        {!config || !items ? <p className="hero" role="status">{t(ui.loading)}</p> : (
+        {!config || !items ? <p className="hero loading" role="status">{t(ui.loading)}</p> : (
           <TokensContext.Provider value={config.tokens}>
             <SpeechProvider lang={lang} resetKey={`${region}/${tab}`}>
               <div className="wrap hero">

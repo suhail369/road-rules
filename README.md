@@ -12,13 +12,17 @@ Needs Node 20.19 or newer (`.nvmrc` says 22).
 |---|---|
 | `npm install` | Install |
 | `npm run dev` | Start locally |
-| `npm run build` | Type-check, validate content, build to `dist/` |
+| `npm run build` | Type-check, validate content, build to `dist/`, write the ready-made pages |
 | `npm run validate` | Check all content, then rewrite the generated sections of three files in `docs/` (see [Where the sources are](#where-the-sources-are)) |
 | `npm test` | Unit tests |
 | `npm run test:e2e` | Build, then browser and accessibility tests |
 | `npx playwright test -c playwright.shots.ts` | Review screenshots of the last build, in `screenshots/`. Put `REGION=singapore,malaysia` in front for other regions (default is India), and `PAIRS=india/us,europe/malaysia` for comparisons |
 
-`dist/` is a static site. The host must serve `index.html` for unknown paths such as `/india/lines`.
+`dist/` is a static site. The host must:
+
+- serve `/india/lines` from `india/lines.html` (most static hosts do), so that readers get the ready-made page;
+- serve `index.html` for paths that have no file, such as `/compare/india/us/signs`;
+- compress text files, and let browsers keep `/assets/` for a year, since those names change with their content.
 
 ## Where things are
 
@@ -27,6 +31,7 @@ Needs Node 20.19 or newer (`.nvmrc` says 22).
 - `src/content/regions/<region>/`: rules and wording, English and Hindi side by side.
 - `src/content/scenes/<region>.ts`: the street and questions of Point and learn. Every question names the card it rests on. Positions are written for left traffic; `kit("right")` moves them, and nothing is flipped.
 - `src/render/`: SVG drawing. Colours and line sizes come from `src/render/tokens/<region>.ts`.
+- `scripts/prerender.tsx`: writes the ready-made pages after a build. A page must draw the same there as in the browser, so read screen size, saved settings and the like in effects, not while drawing.
 - `src/features/`: pages, cards, audio, language and detail switches.
 - `docs/`: sources, decisions, conflicts, style guide.
 
